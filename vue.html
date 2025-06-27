@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My first Vue page</title>
+  <style>
+    #app ,.pinkBG, .textColor{
+      margin: 10px;
+      padding: 10px;
+      border: solid black 1px;
+      
+    }
+
+    .pinkBG{
+      background-color: lightgreen;
+    }
+	.textColor{
+	color:#ff7300;
+	}
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <div :class="colors">Welcome to healthy</div>
+  <div :class="vueClass">You can't buy good health But you can buy good health information.</div>
+
+</div>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+<script>
+  const app = Vue.createApp({
+   data() {
+    return {
+     vueClass: "pinkBG",
+	 colors: "textColor"
+    }
+	}
+  })
+  
+  app.mount('#app')
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1597 @@
+{# Set up configuration variables #}
+{% set blog_id = "3771238275" %}
+{% set whitepaper_table = "103453724" %}
+{% set stellavision_table = "103463732" %}
+{% set news_blog = "4988589933" %}
+
+{# Get timestamp for Jan 1, 2022 00:00:00 GMT #}
+{% set cutoff_timestamp = 1640995200000 %}
+
+{# Fetch all types of posts #}
+{% set all_blog_posts = blog_recent_posts(blog_id, 50) %}
+{% set infographic_posts = blog_recent_tag_posts(blog_id, ["infographic"], 50) %}
+{% set news_posts = blog_recent_posts(news_blog, 50) %}
+
+{# Fetch HubDB data with timestamp filter #}
+{% set white_papers = hubdb_table_rows(whitepaper_table, "publish_date__gte=" ~ cutoff_timestamp) %}
+{% set stella_vision = hubdb_table_rows(stellavision_table, "publish_date__gte=" ~ cutoff_timestamp) %}
+
+{# Filter posts by date #}
+{% set filtered_blog_posts = [] %}
+{% set filtered_infographic_posts = [] %}
+{% set filtered_news_posts = [] %}
+
+{# Pre-filter regular blog posts - excluding infographics #}
+{% for post in all_blog_posts %}
+  {% if post.publish_date and post.publish_date|date('Y-m-d') >= '2022-01-01' %}
+    {% set is_infographic = false %}
+    {% for tag in post.tag_list %}
+      {% if tag|lower == 'infographic' %}
+        {% set is_infographic = true %}
+      {% endif %}
+    {% endfor %}
+    {% if not is_infographic %}
+      {% do filtered_blog_posts.append(post) %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+
+{# Pre-filter infographic posts #}
+{% for post in infographic_posts %}
+  {% if post.publish_date and post.publish_date|date('Y-m-d') >= '2022-01-01' %}
+    {% do filtered_infographic_posts.append(post) %}
+  {% endif %}
+{% endfor %}
+
+{# Pre-filter news posts #}
+{% for post in news_posts %}
+  {% if post.publish_date and post.publish_date|date('Y-m-d') >= '2022-01-01' %}
+    {% do filtered_news_posts.append(post) %}
+  {% endif %}
+{% endfor %}
+
+<script>
+window.resourceData = {
+  blog: [
+    {% for post in filtered_blog_posts %}
+    {
+      title: "{{ post.name|escapejson }}",
+      description: "{{ post.meta_description|escapejson }}",
+      image: "{{ post.featured_image|escapejson }}",
+      date: "{{ post.publish_date|escapejson }}",
+      link: "{{ post.absolute_url|escapejson }}",
+      topics: [{% for tag in post.tag_list %}"{{ tag|escapejson }}"{% if not loop.last %},{% endif %}{% endfor %}],
+      type: "Blog Post"
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ],
+  
+  infographics: [
+    {% for post in filtered_infographic_posts %}
+    {
+      title: "{{ post.name|escapejson }}",
+      description: "{{ post.meta_description|escapejson }}",
+      image: "{{ post.featured_image|escapejson }}",
+      date: "{{ post.publish_date|escapejson }}",
+      link: "{{ post.absolute_url|escapejson }}",
+      topics: [{% for tag in post.tag_list %}"{{ tag|escapejson }}"{% if not loop.last %},{% endif %}{% endfor %}],
+      type: "Infographic"
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ],
+  
+  whitepapers: [
+    {% for item in white_papers %}
+    {
+      title: "{{ item.title|escapejson }}",
+      description: "{{ item.summary|escapejson }}",
+      image: "{{ item.image.url|escapejson }}",
+      date: "{{ item.publish_date|date('%m/%d/%y') }}",
+      link: "{{ item.page_link|escapejson }}",
+      topics: [{% for topic in item.topics %}"{{ topic|escapejson }}"{% if not loop.last %},{% endif %}{% endfor %}],
+      type: "White Paper"
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ],
+  
+  stellavision: [
+    {% for item in stella_vision %}
+    {
+      title: "{{ item.title|escapejson }}",
+      description: "{{ item.summary|escapejson }}",
+      image: "{{ item.image.url|escapejson }}",
+      date: "{{ item.publish_date|date('%m/%d/%y') }}",
+      link: "{{ item.page_link|escapejson }}",
+      topics: [{% for topic in item.topics %}"{{ topic|escapejson }}"{% if not loop.last %},{% endif %}{% endfor %}],
+      type: "StellaVision"
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ],
+  
+  news: [
+    {% for post in filtered_news_posts %}
+    {
+      title: "{{ post.name|escapejson }}",
+      description: "{{ post.meta_description|escapejson }}",
+      image: "{{ post.featured_image|escapejson }}",
+      date: "{{ post.publish_date|escapejson }}",
+      link: "{{ post.absolute_url|escapejson }}",
+      topics: [{% for tag in post.tag_list %}"{{ tag|escapejson }}"{% if not loop.last %},{% endif %}{% endfor %}],
+      type: "News"
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+};
+</script>
+
+ 
+<div class="resource-main" style="margin-top:100px;">
+  <div class="content-wrapper">
+    <div class="resource-outer">
+      <div class="resource-left-side">
+        
+        <div class="clear-filters">
+          <a href="#" class="clear-filters-link">
+            
+            Clear Filters
+          </a>
+        </div>
+        
+        <div class="filter-search-wrap">
+          
+          {# TYPE FILTERS #}
+          <div class="resource-menu-wrap">
+            
+            <div class="single-menu type-filter active" data-type="latest">
+              <button 
+                      type="button"
+                      aria-pressed="true"
+                      aria-label="Show latest resources"
+                      aria-current="true"
+                      >
+                The Latest
+              </button>
+            </div>
+
+            <div class="single-menu type-filter" data-type="infographics">
+              <button 
+                      type="button"
+                      aria-pressed="false"
+                      aria-label="Show infographic resources"
+                      >
+                Infographics
+              </button>
+            </div>
+
+            <div class="single-menu type-filter" data-type="whitepapers">
+              <button 
+                      type="button"
+                      aria-pressed="false"
+                      aria-label="Show white paper resources"
+                      >
+                White Papers
+              </button>
+            </div>
+
+            <div class="single-menu type-filter" data-type="blog">
+              <button 
+                      type="button"
+                      aria-pressed="false"
+                      aria-label="Show blog post resources"
+                      >
+                Blog Posts
+              </button>
+            </div>
+
+            <div class="single-menu type-filter" data-type="stellavision">
+              <button 
+                      type="button"
+                      aria-pressed="false"
+                      aria-label="Show StellaVision resources"
+                      >
+                StellaVision
+              </button>
+            </div>
+
+            <div class="single-menu type-filter" data-type="news">
+              <button 
+                      type="button"
+                      aria-pressed="false"
+                      aria-label="Show news resources"
+                      >
+                In the News
+              </button>
+            </div>
+            
+          </div>
+          
+          {# TOPIC FILTER #}
+          <div class="filter-box">
+            <div id="FilterSelect">
+              <div><a href="javascript:;" class="listDropper"><span>{{ module.filter_title_text }}</span></a>
+                <div class="dropdownList" style="display: none;">
+                  {% for item in module.filter_tag_select %}
+                  <div class="single-item">{% set href = item.add_link.url.href %}
+                    {% if item.add_link.url.type is equalto "EMAIL_ADDRESS" %}
+                    {% set href = "mailto:" + href %}
+                    {% endif %}
+                    <a
+                       {% if item.add_link.url.type is equalto "CALL_TO_ACTION"  %}
+                       href="{{ href }}" {# The href here is not escaped as it is not editable and functions as a JavaScript call to the associated CTA #}
+                       {% else %}
+                       href="{{ href|escape_url }}"
+                       {% endif %}
+                       {% if item.add_link.open_in_new_tab %}
+                       target="_blank"
+                       {% endif %}
+                       {% if item.add_link.rel %}
+                       rel="{{ item.add_link.rel|escape_attr }}"
+                       {% endif %}
+                       >{{ item.add_tags_text }}</a></div>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          
+          <div class="search-wrapper">
+            {# Need help setting up site search?
+   Start here: https://knowledge.hubspot.com/articles/kcs_article/cos-general/how-do-i-set-up-a-results-page-for-my-search-field-in-hubspot #}
+
+            {% set search_page = module.results.use_custom_search_results_template is truthy and module.results.path_id ? content_by_id(module.results.path_id).absolute_url : site_settings.content_search_results_page_path %}
+
+            {% unless (search_page is string_containing "//") %}
+            {% set search_page = "/" ~ search_page %}
+            {% endunless %}
+
+            {% set search_page = search_page|regex_replace("http:", "") %}
+
+            {% set content_types = [
+  {
+    field_name: "website_pages",
+    content_type: "SITE_PAGE"
+  },
+  {
+    field_name: "landing_pages",
+    content_type: "LANDING_PAGE"
+  },
+  {
+    field_name: "blog_posts",
+    content_type: "BLOG_POST"
+  },
+  {
+    field_name: "listing_pages",
+    content_type: "LISTING_PAGE"
+  },
+  {
+    field_name: "knowledge_articles",
+    content_type: "KNOWLEDGE_ARTICLE"
+  },
+  {
+    field_name: "case_studies",
+    content_type: "HS_CASE_STUDY"
+  }
+] %}
+
+            {% require_head %}
+            <script id="hs-search-input__valid-content-types" type="application/json">
+    [
+      {% for type in content_types %}
+        "{{ type.content_type }}"{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+            </script>
+            {% end_require_head %}
+
+            <div id="search_bar" class="hs-search-field" style="display:none;">
+
+              <div class="hs-search-field__bar">
+                <form data-hs-do-not-collect="true" action="{{ search_page|escape_url }}">
+                  {% if module.field_label %}
+                  <label for="term">{{ module.field_label|sanitize_html }}</label>
+                  {% endif %}
+                  <input type="text" class="hs-search-field__input" name="term" autocomplete="off" aria-label="{{ module.field_label|escape_attr || "Search" }}" placeholder="{{ module.placeholder|escape_attr }}">
+
+                  {% for type in content_types %}
+                  {% if module.content_types[type.field_name] is truthy %}
+                  <input type="hidden" name="type" value="{{ type.content_type }}">
+                  {% endif %}
+                  {% endfor %}
+
+                  {% if module.include_search_button %}
+                  <button aria-label="Search">{% icon name="search" style="solid" %}</button>
+                  {% endif %}
+                </form>
+              </div>
+              <ul class="hs-search-field__suggestions"></ul>
+            </div>
+            <div class="search_icon_main">
+              <img src="https://www.stellarising.com/hubfs/Website%20Redesign%202024/Icons/search-icon.svg" alt-search-icon height="40px" width="40px">
+            </div>
+          </div>
+        </div>
+        
+        {# RESOURCE CARD SECTION #}
+        <div class="resource-button-wrap">
+          <div class="resource-multi-box-wrap" id="resourceContainer">
+            {# Content will be populated by JavaScript #}
+          </div>
+          <button id="loadMore" style="display: none;">Show More</button>
+        </div>
+
+      </div>
+      
+      
+      <div class="resource-right-side">
+        <div class="form-title-wrap">
+          <div class="title-text">
+            {{ module.right_side_content.title_text }}
+          </div>
+          <div class="form-wrap">
+            {% form
+	form_to_use="{{ module.right_side_content.form_group.add_form.form_id }}"
+	response_response_type="{{ module.right_side_content.form_group.add_form.response_type }}"
+	response_message="{{ module.right_side_content.form_group.add_form.message }}"
+	response_redirect_id="{{ module.right_side_content.form_group.add_form.redirect_id }}"
+	response_redirect_url="{{module.right_side_content.form_group.add_form.redirect_url}}"
+	gotowebinar_webinar_key="{{ module.right_side_content.form_group.add_form.gotowebinar_webinar_key }}"
+%}
+          </div>
+        </div>
+        <div class="trending-wrap">
+          <div class="title-text">
+            {{ module.right_side_content.trending_title_text }}
+          </div>
+          <div class="image">
+            {% if module.right_side_content.add_image.src %}
+            {% set sizeAttrs = 'width="{{ module.right_side_content.add_image.width|escape_attr }}" height="{{ module.right_side_content.add_image.height|escape_attr }}"' %}
+            {% if module.right_side_content.add_image.size_type == 'auto' %}
+            {% set sizeAttrs = 'width="{{ module.right_side_content.add_image.width|escape_attr }}" height="{{ module.right_side_content.add_image.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+            {% elif module.right_side_content.add_image.size_type == 'auto_custom_max' %}
+            {% set sizeAttrs = 'width="{{ module.right_side_content.add_image.max_width|escape_attr }}" height="{{ module.right_side_content.add_image.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+            {% endif %}
+            {% set loadingAttr = module.right_side_content.add_image.loading != 'disabled' ? 'loading="{{ module.right_side_content.add_image.loading|escape_attr }}"' : '' %}
+            <img src="{{ module.right_side_content.add_image.src|escape_url }}" alt="{{ module.right_side_content.add_image.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+            {% endif %}
+          </div>
+          <div class="btn">
+            {% set href = module.right_side_content.button_link.url.href %}
+            {% if module.right_side_content.button_link.url.type is equalto "EMAIL_ADDRESS" %}
+            {% set href = "mailto:" + href %}
+            {% endif %}
+            <a
+               {% if module.right_side_content.button_link.url.type is equalto "CALL_TO_ACTION"  %}
+               href="{{ href }}" {# The href here is not escaped as it is not editable and functions as a JavaScript call to the associated CTA #}
+               {% else %}
+               href="{{ href|escape_url }}"
+               {% endif %}
+               {% if module.right_side_content.button_link.open_in_new_tab %}
+               target="_blank"
+               {% endif %}
+               {% if module.right_side_content.button_link.rel %}
+               rel="{{ module.right_side_content.button_link.rel|escape_attr }}"
+               {% endif %}
+               >
+              {{ module.right_side_content.button_text }}
+            </a>
+          </div>
+        </div>
+        {% if module.right_side_content.enable_quick_links %}
+        <div class="quick-links-wrapper">
+          <div class="quick-links-title">
+            {{ module.right_side_content.quick_links.quick_links_title }}
+          </div>
+          <div class="quick-links-nav">
+            {% simple_menu menu_tree="{{ module.right_side_content.quick_links.quick_links_nav }}" %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<style>
+
+/*--- SEARCH ---*/
+.hs-search-field {
+  position: relative;
+}
+.hs-search-field__input {
+  box-sizing: border-box;
+  width: 100%;
+}
+.hs-search-field__bar button svg {
+  height: 10px;
+}
+.hs-search-field__suggestions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hs-search-field--open .hs-search-field__suggestions {
+  border: 1px solid #000;
+}
+.hs-search-field__suggestions li {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+.hs-search-field__suggestions #results-for {
+  font-weight: bold;
+}
+.hs-search-field__suggestions a,
+.hs-search-field__suggestions #results-for {
+  display: block;
+}
+.hs-search-field__suggestions a:hover,
+.hs-search-field__suggestions a:focus {
+  background-color: rgba(0, 0, 0, 0.1);
+  outline: none;
+}
+/*--- END SEARCH ---*/
+
+
+
+/*--- GRID LAYOUT ----*/
+.resource-main .content-wrapper {
+  max-width: 1400px;
+}
+.resource-outer {
+  display: flex;
+  gap: 60px;
+}
+
+
+
+/*--- FILTER WRAP ---*/
+.resource-main .filter-search-wrap {
+  display: flex;
+  gap: 15px;
+/*   align-items: center; */
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.resource-main .resource-menu-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+
+
+/*--- TYPE FILTER ---*/
+.resource-main .single-menu a {
+  font-size: 14px;
+  font-weight: bold;
+  display: inline-block;
+  color: #06060c;
+}
+.resource-main .filter-box {
+  margin-left: auto;
+  max-width: 170px;
+  flex: 0 0 100%;
+  background-color: #d70c7e;
+  border-radius: 28px;
+  /*   padding: 2px 25px; */
+  position: relative;
+  background-image: url(https://448827.fs1.hubspotusercontent-na1.net/hubfs/448827/Website%20Redesign%202024/Images/dropdown-arrow.png);
+  background-repeat: no-repeat;
+  background-position: 92% 50%;
+
+}
+.resource-main .single-menu.active a {
+  color: #d70c7e;
+}
+.resource-main .single-menu button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  letter-spacing: .8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor:pointer;
+  text-transform:uppercase;
+}
+
+.single-menu.type-filter.active {
+  border-bottom: 2px solid #d70c7e;
+}
+
+/*--- END TYPE FILTER ---*/
+
+
+/* TOPIC FILTER */
+.resource-main .filter-box a.listDropper {
+  display: inline-block;
+  border-radius: 28px;
+  font-size: 14px;
+  color: #fff;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 24px;
+  width: 100%;
+}
+.resource-main .dropdownList.show-filterList {
+  display: block !important;
+}
+.resource-main .dropdownList {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  top: calc(100% + 10px);
+  background-color: #eef0f0;
+  padding: 10px 15px 10px;
+  max-height: 200px;
+  overflow-y: auto;
+  text-align: center;
+  z-index: 1;
+}
+.resource-main .dropdownList > * {
+  margin-bottom: 10px;
+}
+.resource-main .dropdownList > *:last-child {
+  margin-bottom: 0;
+}
+.resource-main .dropdownList::-webkit-scrollbar {
+  width: 10px;
+}
+.resource-main .dropdownList::-webkit-scrollbar-track {
+  background: #eef0f0;
+}
+.resource-main .dropdownList::-webkit-scrollbar-thumb {
+  background: #75797c;
+  border-radius: 8px;
+}
+.resource-main .dropdownList a {
+  color: #06060c;
+  font-weight: bold;
+  font-size: 16px;
+  line-height: 22px;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.resource-main .dropdownList a:hover {
+  color:#d70c7e;
+}
+/* END TOPIC FILTER */
+
+
+/* CLEAR FILTER */
+.clear-filters {
+text-align: right;
+    margin-bottom: 5px;
+    margin-right: 45px;
+}
+.clear-filters a {text-transform: uppercase;font-size:12px;}
+
+
+/* SEARCH */
+.resource-main .search-wrapper .search_icon_main img {
+  width: 24px;
+  height: auto;
+  vertical-align: bottom;
+}
+
+
+
+
+.resource-button-wrap {
+  margin-top: 40px;
+}
+.resource-outer .resource-left-side {
+  max-width: 66%;
+  flex: 0 0 100%;
+  padding: 60px 0;
+}
+.resource-outer .resource-right-side {
+  max-width: calc(100% - 60% - 60px);
+  flex: 0 0 100%;
+  padding: 122px 60px 80px;
+  background-color: #eef0f0;
+  font-family: 'Century Gothic';
+  box-shadow: 0 0 0 100vmax #eef0f0;
+  clip-path: inset(0 -50vw 0 0);
+}
+.resource-multi-box-wrap {
+  display: flex;
+  gap: 40px 20px;
+  flex-wrap: wrap;
+}
+.resource-multi-box-wrap > * {
+  max-width: calc(100% / 3 - 14px);
+  flex: 0 0 100%;
+}
+
+
+
+/* CARD STYLES */
+.single-box-wrap {
+  background-color: #000;
+  border-radius: 12px;
+  position:relative;
+}
+.single-box-wrap .image img {
+  width: 100%;
+  vertical-align: bottom;
+  border-radius: 12px 12px 0 0;
+  height: 180px;
+  object-fit:cover;
+  object-position: top;
+}
+.single-box-wrap .description-wrap {
+  padding: 35px 25px 60px;
+  position: relative;
+  font-family: 'Century Gothic';
+  color: #fff;
+}
+.single-box-wrap .description-wrap .tag {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  background-color: #d70c7e;
+  width: 120px;
+  padding: 2px 10px;
+  text-align: center;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -10px;
+  border-radius: 12px;
+  text-transform:uppercase;
+}
+.single-box-wrap .description-wrap .date-author {
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing:1px;
+}
+.single-box-wrap .description-wrap .title {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.single-box-wrap .description-wrap .description p {
+  margin-top: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.single-box-wrap .btn a {
+  font-size: 14px;
+  line-height: 16px;
+  font-weight: 700;
+  color: #fff;
+  padding: 0 20px 0 0;
+  position: absolute;
+  left:25px;
+  bottom:40px;
+}
+.single-box-wrap .btn a::before {
+  position: absolute;
+  content: '';
+  display: block;
+  width: 13px;
+  height: 7px;
+  right: 0;
+  background-image: url('https://448827.fs1.hubspotusercontent-na1.net/hubfs/448827/Website%20Redesign%202024/Images/read-more-arrow.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  top: 7px;
+}
+/* END CARD STYLES */
+
+
+
+.resource-button-wrap button#loadMore {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #06060c;
+  text-transform: uppercase;
+  width: 180px;
+  height: 50px;
+  border: 2px solid;
+  background-color: transparent;
+  margin: 40px auto 0;
+  display: block;
+  cursor: pointer;
+  font-family: 'Century Gothic';
+  padding: 10px 20px;
+}
+
+
+/* NO RESULTS MESSAGE */
+.no-results-message {max-width: 100%;}
+.no-results-message p {font-weight:bold;color:#d70c7e;}
+
+
+/* RIGHT COLUMN */
+.form-title-wrap p {
+  margin-top: 0;
+}
+.form-title-wrap .title-text p {
+  font-size: 16px;
+  letter-spacing: 1.6px;
+  color: #06060c;
+  display: inline-block;
+  margin-bottom: 0px;
+}
+.form-title-wrap .title-text h3 {
+  font-size: 18px;
+  color: #06060c;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-family: 'Century Gothic';
+  margin-top: 5px;
+}
+.form-title-wrap .title-text h3 span {
+  color: #d70c7e;
+}
+.resource-outer .form-wrap .form-title {
+  display: none;
+}
+.resource-outer .form-wrap {
+  margin-top: 30px;
+}
+.resource-outer form .hs-form-field > label {
+  font-size: 16px;
+  font-family: 'Century Gothic';
+  color: #06060c !important;!i;!;
+  margin-bottom: 5px;
+  display: inline-block;
+}
+.resource-outer form .hs-form-field .hs-input {
+  background-color: #bfc4c4;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px;
+  height: 50px;
+  font-size: 16px;
+  font-family: 'Century Gothic';
+}
+.resource-outer form .hs-form-field {
+  margin-bottom: 20px;
+  padding: 0 !important;!i;!;
+}
+.resource-outer .form-wrap form fieldset.form-columns-2 {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.resource-outer .form-wrap form fieldset.form-columns-2 > * {
+  max-width: calc(100% / 2 - 15px);
+  flex: 0 0 100%;
+}
+.resource-outer .form-wrap form fieldset {
+  width: 100%;
+}
+.resource-outer .form-wrap form .hs-submit {
+  margin-top: 30px;
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  border-radius: 0;
+}
+.resource-outer .form-wrap form .hs-submit::before, 
+.resource-outer .form-wrap form .hs-submit::after {
+  display: none;
+}
+.resource-outer .form-wrap form .hs-submit .hs-button {
+  padding: 10px 20px;
+  font-size: 14px;
+  color: #06060c;
+  font-weight: bold;
+  font-family: "Century Gothic";
+  border: 2px solid;
+  border-radius: 0 !important;
+  min-width: 180px;
+  height: 50px;
+}
+.resource-outer .form-wrap form .hs_error_rollup {
+  display: none;
+}
+.resource-outer .form-wrap form label.hs-error-msg {
+  font-size: 14px;
+  color: red;
+}
+.resource-outer .form-wrap form ul.hs-error-msgs {
+  margin: 10px 0 0;
+}
+.resource-outer .form-wrap .submitted-message {
+  text-align: left;
+  font-weight: 400;
+}
+
+.resource-outer .trending-wrap {
+  margin-top: 100px;
+}
+.trending-wrap .title-text p {
+  margin-top: 0;
+  font-size: 16px;
+  letter-spacing: 1.6px;
+  color: #06060c;
+  display: inline-block;
+  margin-bottom: 0px;
+}
+.trending-wrap .title-text h3 {
+  font-size: 18px;
+  color: #06060c;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-family: 'Century Gothic';
+  margin-top: 5px;
+}
+.trending-wrap .title-text h3 span {
+  color: #d70c7e;
+}
+.trending-wrap .image {
+  margin-top: 30px;
+}
+.trending-wrap .image img {
+  width: 100%;
+  vertical-align: bottom;
+}
+.trending-wrap .btn a {
+  margin-top: 60px;
+  display: inline-block;
+  width: 180px;
+  height: 50px;
+  padding: 10px 20px;
+  font-size: 14px;
+  color: #06060c;
+  font-weight: bold;
+  font-family: "Century Gothic";
+  border: 2px solid;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.quick-links-wrapper {margin-top:100px;}
+
+.quick-links-wrapper .quick-links-title p {
+  margin-top: 0;
+  font-size: 16px;
+  letter-spacing: 1.6px;
+  color: #06060c;
+  display: inline-block;
+  margin-bottom: 0px;
+}
+.quick-links-wrapper .quick-links-title h3 {
+  font-size: 18px;
+  color: #06060c;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-family: 'Century Gothic';
+  margin-top: 5px;
+}
+.quick-links-nav ul {margin-top:20px;display:flex;flex-direction:column;list-style: disc;padding-left: 20px;}
+.quick-links-nav ul li a {padding: 0;}
+.quick-links-nav ul li {padding:10px 0;}
+.quick-links-nav ul li a:hover,
+.quick-links-nav ul li a:focus {color: #d70c7e;}
+
+/*--- search bar ----*/
+.resource-main .search-wrapper .search_icon_main {
+  z-index: 9;
+}
+.resource-main .filter-search-wrap .search-wrapper {
+  position: relative;
+  display: flex;
+}
+.resource-main .search-wrapper .hs-search-field{
+  display: block !important;
+  width: 0;
+  opacity:0;
+  transition: 0.3s;
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.resource-main .search-wrapper .hs-search-field.show_search_bar {
+  width: 300px;
+  opacity: 1;
+}
+.resource-main .search-wrapper .hs-search-field form input {
+  background-color: #bfc4c4;
+  border: 1px solid;
+  padding: 10px;
+  font-size: 14px;
+  font-family: 'Century Gothic';
+  color: #000;
+  letter-spacing: 1px;
+}
+.resource-main .search-wrapper .hs-search-field form input::placeholder {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+
+/*---- responsive ----*/
+
+@media(max-width: 1480px){
+  .resource-main .content-wrapper {
+    max-width: calc(100% - 80px);
+    padding: 0;
+  }
+  .resource-outer > *:nth-child(1) {
+    max-width: 60%;
+  }
+  .resource-outer > *:nth-child(2) {
+    max-width: calc(100% - 60% - 60px);
+  }
+}
+@media(max-width: 1400px){
+  .stella_resource_2024 .dnd-section {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .resource-outer > *:nth-child(1) {
+    max-width: 65%;
+  }
+  .resource-outer {
+    gap: 50px;
+  }
+  .resource-outer > *:nth-child(2) {
+    max-width: calc(100% - 65% - 50px);
+    padding: 100px 40px;
+  }
+  .resource-main .filter-box {
+    max-width: 180px;
+  }
+  .resource-main .filter-search-wrap {
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .resource-main .resource-menu-wrap {
+    flex-wrap: wrap;
+  }
+}
+@media(max-width: 1200px){
+  .resource-outer > *:nth-child(1) {
+    max-width: 60%;
+  }
+  .resource-outer > *:nth-child(2) {
+    max-width: calc(100% - 60% - 50px);
+  }
+  .resource-multi-box-wrap {
+    flex-wrap: wrap;
+  }
+  .resource-multi-box-wrap > * {
+    max-width: calc(100% / 2 - 10px);
+  }
+}
+
+@media(max-width: 991px){
+  .resource-outer {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .resource-outer > *:nth-child(1) {
+    max-width: 100%;
+  }
+  .resource-outer > *:nth-child(2) {
+    max-width: 100%;
+    box-shadow: none;
+    clip-path: unset;
+  }
+}
+
+@media(max-width: 767px){
+  .resource-multi-box-wrap > * {
+    max-width: 100%;
+  }
+  .resource-outer > *:nth-child(2) {
+    padding: 60px 20px;
+  }
+  .resource-outer .trending-wrap {
+    margin-top: 40px;
+  }
+}
+@media(max-width: 580px){
+  .resource-main .content-wrapper {
+    max-width: calc(100% - 40px);
+  }
+}
+</style>
+
+
+
+<script>
+/* START SEARCH */
+var hsSearch = function (_instance) {
+  var TYPEAHEAD_LIMIT = 3;
+  var KEYS = {
+    TAB: 'Tab',
+    ESC: 'Esc', // IE11 & Edge 16 value for Escape
+    ESCAPE: 'Escape',
+    UP: 'Up', // IE11 & Edge 16 value for Arrow Up
+    ARROW_UP: 'ArrowUp',
+    DOWN: 'Down', // IE11 & Edge 16 value for Arrow Down
+    ARROW_DOWN: 'ArrowDown',
+  };
+  var searchTerm = '';
+  var searchForm = _instance;
+  var searchField = _instance.querySelector('.hs-search-field__input');
+  var searchResults = _instance.querySelector('.hs-search-field__suggestions');
+
+  const addTypeParamsFromUrl = function (formParams) {
+    const validContentTypesElement = document.getElementById('hs-search-input__valid-content-types');
+
+    if (validContentTypesElement) {
+      try {
+        const validContentTypes = Object.freeze(JSON.parse(validContentTypesElement.textContent));
+        const urlParams = new URLSearchParams(window.location.search);
+        const typeParams = urlParams.getAll('type');
+        let newParams = [];
+
+        typeParams.forEach(function (typeValue) {
+          // Skip if the type is not in the valid content types
+          if (!validContentTypes.includes(typeValue)) {
+            return;
+          }
+
+          // Add the type param if it's not already in the form params
+          const typeParam = 'type=' + encodeURIComponent(typeValue);
+          newParams.push(typeParam);
+        });
+
+        return newParams.length > 0 ? newParams : formParams;
+      } catch (e) {
+        console.warn('Error parsing valid content types:', e); // eslint-disable-line no-
+      }
+    }
+
+    /*
+     * If no valid content types, return the original form params
+     * Ensures that the search still works if the valid content types element is not present
+     */
+
+    return formParams;
+  };
+
+  const searchOptions = function () {
+    let formParams = [];
+    const form = _instance.querySelector('form');
+    for (let i = 0; i < form.querySelectorAll('input[type=hidden]').length; i++) {
+      const e = form.querySelectorAll('input[type=hidden]')[i];
+      if (e.name !== 'limit') {
+        formParams.push(encodeURIComponent(e.name) + '=' + encodeURIComponent(e.value));
+      }
+    }
+
+    const newParams = addTypeParamsFromUrl(formParams);
+
+    return newParams.join('&');
+  };
+
+  var debounce = function (func, wait, immediate) {
+    var timeout;
+    return function () {
+      var context = this;
+      var args = arguments;
+      var later = function () {
+        timeout = null;
+        if (!immediate) {
+          func.apply(context, args);
+        }
+      };
+      var callNow = immediate && !timeout;
+      clearTimeout(timeout);
+      timeout = setTimeout(later, wait || 200);
+      if (callNow) {
+        func.apply(context, args);
+      }
+    };
+  };
+  var emptySearchResults = function () {
+    searchResults.innerHTML = '';
+    searchField.focus();
+    searchForm.classList.remove('hs-search-field--open');
+  };
+  var fillSearchResults = function (response) {
+    var items = [];
+    items.push("<li id='results-for'>Results for \"" + response.searchTerm + '"</li>');
+    response.results.forEach(function (val, index) {
+      items.push("<li id='result" + index + "'><a href='" + val.url + "'>" + val.title + '</a></li>');
+    });
+
+    emptySearchResults();
+    searchResults.innerHTML = items.join('');
+    searchForm.classList.add('hs-search-field--open');
+  };
+  var getSearchResults = function () {
+    var request = new XMLHttpRequest();
+    var requestUrl =
+        '/_hcms/search?&term=' +
+        encodeURIComponent(searchTerm) +
+        '&limit=' +
+        encodeURIComponent(TYPEAHEAD_LIMIT) +
+        '&autocomplete=true&analytics=true&' +
+        searchOptions();
+
+    request.open('GET', requestUrl, true);
+    request.onload = function () {
+      if (request.status >= 200 && request.status < 400) {
+        var data = JSON.parse(request.responseText);
+        if (data.total > 0) {
+          fillSearchResults(data);
+          trapFocus();
+        } else {
+          emptySearchResults();
+        }
+      } else {
+        console.error('Server reached, error retrieving results.');
+      }
+    };
+    request.onerror = function () {
+      console.error('Could not reach the server.');
+    };
+    request.send();
+  };
+  var trapFocus = function () {
+    var tabbable = [];
+    tabbable.push(searchField);
+    var tabbables = searchResults.getElementsByTagName('A');
+    for (var i = 0; i < tabbables.length; i++) {
+      tabbable.push(tabbables[i]);
+    }
+    var firstTabbable = tabbable[0];
+    var lastTabbable = tabbable[tabbable.length - 1];
+    var tabResult = function (e) {
+      if (e.target == lastTabbable && !e.shiftKey) {
+        e.preventDefault();
+        firstTabbable.focus();
+      } else if (e.target == firstTabbable && e.shiftKey) {
+        e.preventDefault();
+        lastTabbable.focus();
+      }
+    };
+    var nextResult = function (e) {
+      e.preventDefault();
+      if (e.target == lastTabbable) {
+        firstTabbable.focus();
+      } else {
+        tabbable.forEach(function (el) {
+          if (el == e.target) {
+            tabbable[tabbable.indexOf(el) + 1].focus();
+          }
+        });
+      }
+    };
+    var lastResult = function (e) {
+      e.preventDefault();
+      if (e.target == firstTabbable) {
+        lastTabbable.focus();
+      } else {
+        tabbable.forEach(function (el) {
+          if (el == e.target) {
+            tabbable[tabbable.indexOf(el) - 1].focus();
+          }
+        });
+      }
+    };
+
+    searchForm.addEventListener('keydown', function (e) {
+      switch (e.key) {
+        case KEYS.TAB:
+          tabResult(e);
+          break;
+        case KEYS.ESC:
+        case KEYS.ESCAPE:
+          emptySearchResults();
+          break;
+        case KEYS.UP:
+        case KEYS.ARROW_UP:
+          lastResult(e);
+          break;
+        case KEYS.DOWN:
+        case KEYS.ARROW_DOWN:
+          nextResult(e);
+          break;
+      }
+    });
+  };
+  var isSearchTermPresent = debounce(function () {
+    searchTerm = searchField.value;
+    if (searchTerm.length > 2) {
+      getSearchResults();
+    } else if (searchTerm.length == 0) {
+      emptySearchResults();
+    }
+  }, 250);
+  var init = (function () {
+    searchField.addEventListener('input', function (e) {
+      if (searchTerm != searchField.value) {
+        isSearchTermPresent();
+      }
+    });
+
+    searchForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const form = e.target;
+      const searchInput = form.querySelector('.hs-search-field__input');
+      const searchTerm = encodeURIComponent(searchInput.value);
+
+      // Get the action URL from the form
+      let redirectUrl = form.getAttribute('action');
+
+      // Append the search term to the URL
+      redirectUrl += (redirectUrl.includes('?') ? '&' : '?') + 'term=' + searchTerm;
+
+      // Get the current form parameters
+      const currentParams = searchOptions();
+
+      // Append the current parameters to the redirect URL
+      if (currentParams) {
+        redirectUrl += '&' + currentParams;
+      }
+
+      // Redirect to the search results page
+      window.location.href = redirectUrl;
+    });
+  })();
+};
+/* END SEARCH */
+
+
+
+// Resource center functionality
+const ResourceCenter = {
+  init() {
+    console.log('ResourceCenter.init() called');
+    // Check if required elements exist
+    this.container = document.getElementById('resourceContainer');
+    this.loadMoreBtn = document.getElementById('loadMore');
+    
+    if (!this.container || !this.loadMoreBtn) {
+      console.log('Missing elements:', {
+            container: !!this.container,
+            loadMoreBtn: !!this.loadMoreBtn
+        });
+      return;
+    }
+    console.log('Required elements found');
+
+    // Initialize default values
+    this.itemsPerPage = 9;
+    this.increment = 3;
+    this.currentPage = 1;
+    this.currentType = 'latest';
+    this.currentTopic = null;
+    this.currentContent = [];
+
+    // Ensure resourceData exists with blog array
+    if (typeof window.resourceData === 'undefined') {
+      console.error('Resource data not found. Initializing empty data structure.');
+      window.resourceData = {
+        infographics: [],
+        whitepapers: [],
+        stellavision: [],
+        news: [],
+        blog: []  // Added blog array
+      };
+    }
+    
+    this.bindEvents();
+    this.loadContent('latest'); // Start with latest content
+  },
+  
+  
+  clearFilters() {
+    console.log('Clearing all filters');
+    // Reset to default state
+    this.currentType = 'latest';
+    this.currentTopic = null;
+    this.currentPage = 1;
+    
+    // Reset type filter buttons
+    document.querySelectorAll('.type-filter').forEach(f => {
+      f.classList.remove('active');
+      f.querySelector('button').setAttribute('aria-pressed', 'false');
+      f.querySelector('button').removeAttribute('aria-current');
+    });
+    
+    // Set 'Latest' as active
+    const latestFilter = document.querySelector('.type-filter[data-type="latest"]');
+    if (latestFilter) {
+      latestFilter.classList.add('active');
+      latestFilter.querySelector('button').setAttribute('aria-pressed', 'true');
+      latestFilter.querySelector('button').setAttribute('aria-current', 'true');
+    }
+    
+    // Reset topic filter dropdown if it exists
+    const dropdownList = document.querySelector('.dropdownList');
+    if (dropdownList) {
+      dropdownList.classList.remove('show-filterList');
+    }
+    
+    // Load default content
+    this.loadContent('latest');
+    
+    // Announce to screen readers
+    this.announceToScreenReader('Filters cleared, showing latest resources');
+  },
+  
+  
+  displayContent() {
+    console.log('displayContent called');
+    const initialContent = this.currentContent.slice(0, this.itemsPerPage);
+    console.log(`Displaying ${initialContent.length} of ${this.currentContent.length} total items`);
+    
+    // Check if there's any content
+    if (initialContent.length === 0) {
+      this.container.innerHTML = `
+        <div class="no-results-message" style="width: 100%; text-align: center; padding: 40px;">
+          <p>No resources found for the selected filters.</p>
+        </div>
+      `;
+      this.loadMoreBtn.style.display = 'none';
+      return;
+    }
+
+    const contentHTML = initialContent.map(item => {
+      // Convert topics to classes for filtering
+      const topicClasses = item.topics ? item.topics
+        .map(topic => `topic-${topic.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`)
+        .join(' ') : '';
+        
+      return `
+        <div class="single-box-wrap ${topicClasses}">
+            ${item.image ? `<div class="image"><img src="${item.image}" alt="${item.title}"></div>` : ''}
+            <div class="description-wrap">
+                <div class="tag">${item.type}</div>
+                <div class="date-author">${new Date(item.date).toLocaleDateString()}</div>
+                <div class="title">${item.title}</div>
+                <div class="description"><p>${item.description}</p></div>
+            </div>
+            <div class="btn">
+              <a href="${item.link}">Read More</a>
+            </div>
+        </div>
+      `;
+    }).join('');
+
+    this.container.innerHTML = contentHTML;
+
+    const remainingItems = this.currentContent.length - this.itemsPerPage;
+    console.log(`Remaining items: ${remainingItems}`);
+    this.loadMoreBtn.style.display = remainingItems > 0 ? 'block' : 'none';
+  },
+  
+  
+  loadMore() {
+        console.log('Load more clicked');
+        const currentDisplayCount = this.currentPage * this.itemsPerPage;
+        const nextItems = this.currentContent.slice(
+            currentDisplayCount,
+            currentDisplayCount + this.increment
+        );
+        
+        console.log(`Loading ${nextItems.length} more items`);
+        
+        if (nextItems.length > 0) {
+            const newContentHTML = nextItems.map(item => `
+                <div class="single-box-wrap" style="display: none;">
+                    ${item.image ? `<div class="image"><img src="${item.image}" alt="${item.title}"></div>` : ''}
+                    <div class="description-wrap">
+                        <div class="tag">${item.type}</div>
+                        <div class="date-author">${new Date(item.date).toLocaleDateString()}</div>
+                        <div class="title">${item.title}</div>
+                        <div class="description"><p>${item.description}</p></div>
+                        <div class="btn">
+                            <a href="${item.link}">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Create temporary container and add new items
+            const temp = document.createElement('div');
+            temp.innerHTML = newContentHTML;
+            
+            // Add each new item with animation
+            Array.from(temp.children).forEach(child => {
+                this.container.appendChild(child);
+                // Animate height from 0 to actual height
+                const height = child.scrollHeight;
+                child.style.overflow = 'hidden';
+                child.style.height = '0px';
+                child.style.display = 'block';
+                child.style.transition = 'height 0.3s ease-out';
+                
+                requestAnimationFrame(() => {
+                    child.style.height = `${height}px`;
+                    // Remove inline styles after animation
+                    setTimeout(() => {
+                        child.style.removeProperty('overflow');
+                        child.style.removeProperty('height');
+                        child.style.removeProperty('transition');
+                    }, 300);
+                });
+            });
+
+            this.currentPage++;
+            
+            // Update load more button visibility
+            const remainingItems = this.currentContent.length - (this.currentPage * this.itemsPerPage);
+            console.log(`Items remaining after load more: ${remainingItems}`);
+            this.loadMoreBtn.style.display = remainingItems > 0 ? 'block' : 'none';
+        }
+    },
+  
+
+  bindEvents() {
+    
+    // Clear filters click handler
+    const clearFiltersLink = document.querySelector('.clear-filters-link');
+    if (clearFiltersLink) {
+      clearFiltersLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.clearFilters();
+      });
+    }
+    
+    
+    
+    // Type filter clicks
+    document.querySelectorAll('.type-filter').forEach(filter => {
+      filter.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        // Update visual state
+        document.querySelectorAll('.type-filter').forEach(f => {
+          f.classList.remove('active');
+          f.querySelector('button').setAttribute('aria-pressed', 'false');
+          f.querySelector('button').removeAttribute('aria-current');
+        });
+
+        filter.classList.add('active');
+        filter.querySelector('button').setAttribute('aria-pressed', 'true');
+        filter.querySelector('button').setAttribute('aria-current', 'true');
+
+        this.currentType = filter.dataset.type;
+        this.currentPage = 1;
+        this.loadContent(this.currentType);
+
+        // Announce to screen readers
+        this.announceToScreenReader(`Showing ${filter.querySelector('button').textContent.trim()} resources`);
+      });
+    });
+
+    // Load more button
+    this.loadMoreBtn.addEventListener('click', () => this.loadMore());
+
+    // Search icon click handler
+    const searchIcon = document.querySelector('.search_icon_main');
+    if (searchIcon) {
+      searchIcon.addEventListener('click', () => {
+        document.getElementById('search_bar').classList.toggle('show_search_bar');
+      });
+    }
+    
+    
+    // Dropdown toggle
+    const dropdownToggle = document.querySelector('.listDropper');
+    const dropdownList = document.querySelector('.dropdownList');
+    if (dropdownToggle && dropdownList) {
+      dropdownToggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        dropdownList.classList.toggle('show-filterList');
+        e.stopPropagation();
+      });
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.listDropper, .dropdownList')) {
+          dropdownList.classList.remove('show-filterList');
+        }
+      });
+    }
+    
+    
+
+    // Topic filter dropdown
+    const listDropper = document.querySelector('.listDropper span');
+    document.querySelectorAll('.dropdownList .single-item a').forEach(filter => {
+      filter.addEventListener('click', (e) => {
+        e.preventDefault();
+        const topic = filter.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        
+        // Toggle topic filter
+        if (this.currentTopic === topic) {
+          this.currentTopic = null;
+          listDropper.textContent = 'Filter by topic';
+        } else {
+          this.currentTopic = topic;
+          listDropper.textContent = filter.textContent.trim();
+        }
+        
+        this.currentPage = 1;
+        this.loadContent(this.currentType);
+        
+        // Close dropdown
+        document.querySelector('.dropdownList').classList.remove('show-filterList');
+        
+        this.announceToScreenReader(
+          this.currentTopic ? 
+          `Filtered by topic: ${filter.textContent.trim()}` : 
+          'Topic filter cleared'
+        );
+      });
+    });
+  },
+
+  announceToScreenReader(message) {
+    const announce = document.createElement('div');
+    announce.setAttribute('aria-live', 'polite');
+    announce.setAttribute('aria-atomic', 'true');
+    announce.classList.add('sr-only');
+    announce.textContent = message;
+    document.body.appendChild(announce);
+    setTimeout(() => announce.remove(), 3000);
+  },
+
+  loadContent(type) {
+    console.log('loadContent called with type:', type);
+    console.log('Current resourceData:', window.resourceData);
+    let content = [];
+    
+    if (type === 'latest') {
+      console.log('Loading latest content');
+      content = [
+        ...(window.resourceData.blog || []),
+        ...(window.resourceData.infographics || []),
+        ...(window.resourceData.whitepapers || []),
+        ...(window.resourceData.stellavision || []),
+        ...(window.resourceData.news || [])
+      ].sort((a, b) => new Date(b.date) - new Date(a.date));
+    } else {
+      content = window.resourceData[type] || [];
+    }
+    
+    console.log('Content before topic filter:', content.length);
+    
+    // Apply topic filter if active
+    if (this.currentTopic) {
+      content = content.filter(item => 
+        item.topics && item.topics.some(topic => 
+          topic.toLowerCase().replace(/[^a-z0-9]+/g, '-') === this.currentTopic
+        )
+      );
+    }
+
+    this.currentContent = content;
+    console.log('Final content length:', content.length);
+    this.displayContent();
+  }
+};
+
+// Initialize everything when DOM is ready
+document.addEventListener('DOMContentLoaded', () => {
+  // Initialize search functionality
+  document.querySelectorAll('.hs-search-field').forEach(el => {
+    hsSearch(el);
+  });
+
+  // Initialize resource center
+  ResourceCenter.init();
+});
+</script>
