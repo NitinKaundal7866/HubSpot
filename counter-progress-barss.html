@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Counter Bars</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.pipe-wrap {
+display: flex;
+flex-direction: column;
+
+}
+.pipe-desc {
+line-height: 30px;
+}
+
+.pipes-bars {
+display: flex;
+align-items: center;
+gap:30px;
+}
+
+.bars {
+height: 60px;
+width: 0; /* Initial width for animation */
+}
+
+.bar1 {
+animation: fillBar1 10s forwards;
+background-color:#80cfee;
+}
+
+.bar2 {
+animation: fillBar2 10s forwards;
+background-color:#41abde;
+}
+
+.bar3 {
+animation: fillBar3 10s forwards;
+background-color:#3986c7;
+}
+
+@keyframes fillBar1 {
+from { width: 0; }
+to { width: 14.3%; } /* Adjust width as needed */
+}
+
+@keyframes fillBar2 {
+from { width: 0; }
+to { width: 38.212%; } /* Adjust width as needed */
+}
+
+@keyframes fillBar3 {
+from { width: 0; }
+to { width: 145%; } /* Adjust width as needed */
+}
+
+.counter-bar-section .heading-content {
+margin: 0 0 52.8px;
+}
+
+.content-wrapper {
+margin: 0 auto;
+padding: 0 0rem;
+width: calc(100vw - 30px);
+}
+.counter-bar-section .heading-content h3 {
+text-align: center;
+font-size: 40px;
+margin: 0 0 13.6px;
+letter-spacing: -0.4px;
+}
+.counter-bar-section .heading-content p {
+font-size: 22px;
+text-align: center;
+}
+
+.counter-bar-section {
+padding: 70px 0;
+background-color: #15262e;
+color:#fff;
+}
+.counter-bar-section .heading-content span{
+color:#ffa500;
+}
+.counter-bar-section .content-wrapper {
+max-width: 1200px;
+}
+
+
+@media (max-width: 767px) {
+body, p {
+	font-size: 18px !important;
+	line-height: 1.4 !important;
+}
+	.counter-bar-section .pipes-bars {
+	display: block;
+}
+.pipes-bars .bars {
+	height: 47px;
+	margin-bottom: 5px;
+}
+
+@keyframes fillBar1 {
+from { width: 0; }
+to { width: 32.3%; } /* Adjust width as needed */
+}
+
+@keyframes fillBar2 {
+from { width: 0; }
+to { width: 69%; } /* Adjust width as needed */
+}
+
+@keyframes fillBar3 {
+from { width: 0; }
+to { width: 100%; } /* Adjust width as needed */
+}
+
+	.counter-bar-section .pipe-wrap .pipes-bars + .pipes-bars {
+	margin-top: 28px;
+}
+
+ h3 {
+	font-size: 30px !important;
+	line-height: 1.3 !important;
+}
+}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const counters = [
+        { id: "count1", value: 40000, duration: 8000 },
+        { id: "count2", value: 40, duration: 8000 },
+        { id: "count3", value: 130000000, duration: 8000 },
+    ];
+
+    counters.forEach(counter => {
+        animateCounter(counter.id, counter.value, counter.duration);
+    });
+
+    function animateCounter(id, endValue, duration) {
+        const element = document.getElementById(id);
+        let startValue = 0;
+        const increment = endValue / (duration / 16.67);
+
+        function formatNumber(number) {
+            return number.toLocaleString();
+        }
+
+        function updateCounter() {
+            startValue += increment;
+            if (startValue < endValue) {
+                element.innerText = formatNumber(Math.ceil(startValue));
+                requestAnimationFrame(updateCounter);
+            } else {
+                element.innerText = formatNumber(endValue);
+            }
+        }
+
+        requestAnimationFrame(updateCounter);
+    }
+});
+
+
+</script>
+</head>
+<body>
+<div class="counter-bar-section">
+<div class="content-wrapper">
+<div class="inner-counter-bar">
+<div class="heading-content">
+<h3><span>Millions served.</span> Billions saved.</h3>
+<p>SewerAI is trusted by utilities across the nation for good reason.</p>
+</div>
+<div class="pipe-wrap">
+<div class="pipes-bars">
+<div class="bars bar1" id="bar1"> </div>
+<div class="pipe-desc">
+<span id="count1">0</span> Manholes Assessed
+</div>
+</div>
+<div class="pipes-bars">
+<div class="bars bar2" id="bar2"> </div>
+<div class="pipe-desc">
+<span id="count2">0</span>+ Million Linear Feet Assessed
+</div>
+</div>
+<div class="pipes-bars">
+<div class="bars bar3" id="bar3"> </div>
+<div class="pipe-desc">
+<span id="count3">0</span> Feet of Pipe Data Managed
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

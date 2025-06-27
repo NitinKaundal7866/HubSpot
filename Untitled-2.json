@@ -1,0 +1,36 @@
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Matt Hodkinson",
+    "jobTitle": "Founder and Chief MEHscapologist",
+    "worksFor": {
+    "@type": "Organization",
+    "name": "Total Growth Ownership",
+    "url": "https://totalgrowthownership.com"
+    },
+    "description": "Matt Hodkinson is the Founder and Chief MEHscapologist at TGO (Total Growth Ownership). He has worked with over 250 consultancies and other B2B organizations over 13+ years, helping them realize their marketing potential. Matt is also a coach, consultant, and author of the bestseller MEHscapology.",
+    "url": "https://totalgrowthownership.com/about-matt-hodkinson",
+    "sameAs": [
+    "https://www.linkedin.com/in/matthodkinson",
+    "https://www.amazon.com/Matt-Hodkinson/e/B00J8RZMY4",
+    "https://youtube.com/@MattHodkinson"
+    ],
+    "homeLocation": {
+    "@type": "Place",
+    "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Surrey",
+    "addressCountry": "UK"
+    }
+    },
+    "knowsAbout": [
+    "B2B marketing",
+    "growth strategy",
+    "consulting",
+    "positioning",
+    "differentiation"
+    ],
+    "honorificSuffix": "Author of MEHscapology"
+    }
+</script>

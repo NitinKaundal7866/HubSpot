@@ -1,0 +1,71 @@
+<script>
+    window.addEventListener('message', event => {
+      if (event.data.type === 'hsFormCallback' && event.data.eventName === 'onFormSubmitted') {
+        console.log('Form Submitted');
+        console.log(event.data);
+        var company_employee_size = event.data.data.submissionValues['company_employee_size'];
+        var url = '';
+        var showThankYouMessage = false;
+  
+        if (company_employee_size === '1-5') {
+          showThankYouMessage = true;
+        } else if (company_employee_size === '6-25') {
+          url = "https://schedule.cience.com/team/cience/cience-discovery-6-25";
+        } else if (company_employee_size === '26-50') {
+          url = "https://schedule.cience.com/team/cience/cience-discovery-26-50";
+        } else if (company_employee_size === '51-100') {
+          url = "https://schedule.cience.com/team/cience/cience-discovery-51-100";
+        } else if (company_employee_size === '101-249') {
+          url = "https://schedule.cience.com/team/cience/cience-discovery-101-249";
+        } else if (company_employee_size === '501-1000') {
+          url = "https://schedule.cience.com/team/cience/cience-discovery-501-1000";
+        } else if (company_employee_size === '1001-5000') {
+          url = "https://schedule.cience.com/team/cience/cience-discovery-1001-5000";
+        } else if (company_employee_size === '5000+') {
+          url = "https://schedule.cience.com/team/cience/cience-discovery-5001-plus";
+        } else {
+          url = "https://schedule.cience.com/team/cience/cience-discovery-250-500";
+        }
+  
+        // Create popup elements
+        var popupOverlay = document.createElement('div');
+        popupOverlay.classList.add('popup-overlay');
+  
+        var popupContent = document.createElement('div');
+        popupContent.classList.add('popup-content');
+  
+        var closeButton = document.createElement('button');
+        closeButton.classList.add('popup-close');
+        closeButton.innerHTML = '&times;';
+  
+        // Close button event listener
+        closeButton.addEventListener('click', () => {
+          document.body.removeChild(popupOverlay);
+        });
+  
+        if (showThankYouMessage) {
+          // Show Thank You message
+          var thankYouMessage = document.createElement('div');
+          thankYouMessage.innerHTML = '<h4 style="text-align: center; color: #000;">Thank you!</h4><p style="color: #000; text-align: center; margin: 0 0 40px;">Your submission has been received.</p>';
+          popupContent.appendChild(thankYouMessage);
+        } else {
+          // Show iframe with the scheduling link
+          var iframe = document.createElement('iframe');
+          iframe.src = url;
+          popupContent.appendChild(iframe);
+        }
+  
+        popupContent.appendChild(closeButton);
+        popupOverlay.appendChild(popupContent);
+        document.body.appendChild(popupOverlay);
+  
+        $("body").removeClass("show-popup-new");
+        $('.modal-header .btn-close').trigger('click');
+        $('body').addClass('modal-open');
+  
+        $('.popup-close').click(function () {
+          $('body').removeClass('modal-open');
+        });
+      }
+    });
+  </script>

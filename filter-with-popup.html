@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+$(document).ready(function(){
+var $filterCheckboxes = $('input[type="checkbox"]');
+var filterFunc = function() {
+
+var selectedFilters = {};
+
+$filterCheckboxes.filter(':checked').each(function() {
+
+if (!selectedFilters.hasOwnProperty(this.name)) {
+selectedFilters[this.name] = [];
+}
+
+selectedFilters[this.name].push(this.value);
+});
+
+// create a collection containing all of the filterable elements
+var $filteredResults = $('.single-user-wrap');
+
+// loop over the selected filter name -> (array) values pairs
+$.each(selectedFilters, function(name, filterValues) {
+
+// filter each .single-user-wrap element
+$filteredResults = $filteredResults.filter(function() {
+
+var matched = false,
+currentFilterValues = $(this).data('category').split(' ');
+
+// loop over each category value in the current .single-user-wrap's data-category
+$.each(currentFilterValues, function(_, currentFilterValue) {
+
+// if the current category exists in the selected filters array
+// set matched to true, and stop looping. as we're ORing in each
+// set of filters, we only need to match once
+
+if ($.inArray(currentFilterValue, filterValues) != -1) {
+matched = true;
+return false;
+}
+});
+
+// if matched is true the current .single-user-wrap element is returned
+return matched;
+
+});
+});
+
+$('.single-user-wrap').hide().filter($filteredResults).show();
+}
+
+$filterCheckboxes.on('change', filterFunc);
+
+
+// filter tab popup
+$('.popup-filter').click(function(){
+$('.filter-tabbing-wrapper').show();
+$('body').addClass('Show-popup');
+});
+$('.close-Btn').click(function(){
+$('.filter-tabbing-wrapper').hide();
+$('body').removeClass('Show-popUp');
+});
+
+
+// therapist profile Open
+$('.therapist-profile-wrapper').click(function(){
+$(this).siblings('.therapist-profile-popup').show();
+$('body').addClass('Show-profile__PopUp');
+});
+
+$('.cLose__Btn').click(function(){
+$(this).parent('.therapist-profile-popup').hide();
+$('body').removeClass('Show-profile__PopUp');
+});
+
+});
+</script>
+<style>
+
+.Show-popUp .filter-tabbing-wrapper {position: fixed;right: 0;top: 0;bottom: 0;left: 0;overflow-x: hidden;z-index: 999;overflow-y: auto;}
+
+.filter-tabbing-wrapper {
+background-color: #2196F3;
+width: 10%;
+height: 40%;
+margin-left: 158px;
+padding-left: 64px;
+}
+</style>
+</head>
+<body>
+<div class="popup-filter">filter</div>
+<div class="filter-tabbing-wrapper" style="display:none;">
+<div class="inner-tab-wrapper">
+<div class="inner-title-text">Filter</div>
+<div class="close-Btn"><img src="C:\Users\swapit\Desktop\VsCode\close_2976286.png" height="13px"; width="13px"; alt="close-btn"></div>
+<div class="filter-tab-wrap">
+<div class="inner-single-tab">Red <input type="checkbox" value="red"/> </div>
+<div class="inner-single-tab">Yellow <input type="checkbox" value="yellow"/></div>
+<div class="inner-single-tab">Pink <input type="checkbox" value="pink"/></div>                     
+<div class="inner-single-tab">Purple <input type="checkbox" value="purple"/></div>
+<div class="inner-single-tab">Green <input type="checkbox" value="green"/></div>
+</div>
+</div>
+</div>  
+
+
+<div class="therapist-users-wrap">
+<div class="single-user-wrap" data-category="green">
+<div class="therapist-profile-wrapper">Aloe</div>
+<div class="therapist-profile-popup" style="display: none;">
+<div class="cLose__Btn"><img src="C:\Users\swapit\Desktop\VsCode\close_2976286.png" height="13px"; width="13px"; alt="close-btn"></div>
+<div class="inner-profile-content">profile</div>
+</div>
+</div>
+<div class="single-user-wrap" data-category="purple green">
+<div class="therapist-profile-wrapper">Lavender</div>
+<div class="therapist-profile-popup" style="display: none;">
+<div class="cLose__Btn"><img src="C:\Users\swapit\Desktop\VsCode\close_2976286.png" height="13px"; width="13px"; alt="close-btn"></div>
+<div class="inner-profile-content">profile</div>
+</div>
+</div>
+<div class="single-user-wrap" data-category="green">Stinging Nettle</div>
+<div class="single-user-wrap" data-category="green">Gorse</div>  
+<div class="single-user-wrap" data-category="green">Hemp</div>  
+<div class="single-user-wrap" data-category="purple">Titan Arum</div>  
+<div class="single-user-wrap" data-category="green">Golden Wattle</div>  
+<div class="single-user-wrap" data-category="purple">Purple Prairie Clover</div> 
+<div class="single-user-wrap" data-category="pink">Camellia</div> 
+<div class="single-user-wrap" data-category="red">Scarlet Carnation</div> 
+<div class="single-user-wrap" data-category="red">Indian Paintbrush</div>  
+<div class="single-user-wrap" data-category="purple">Moss Verbena</div>  
+<div class="single-user-wrap" data-category="blue">Climbing Dayflower</div>  
+<div class="single-user-wrap" data-category="green yellow">Antarctic Pearlwort</div>                 	
+</div>
+</body>
+</html>

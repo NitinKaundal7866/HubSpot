@@ -1,0 +1,342 @@
+	//var cUrl = "https://24g7ft3hb9.execute-api.eu-west-1.amazonaws.com/Prod/?country_code=US";
+	var currentUrl = "https://24g7ft3hb9.execute-api.eu-west-1.amazonaws.com/Prod/";
+	//console.log(currentUrl);
+	var productsI, pIndex1I, pIndex2I,pIndex3I, pIndex4I, OutputI = "";
+		fetch(currentUrl)
+			.then(response => response.json())
+			.then((data) => {
+			console.log(data);
+			let productsI = data;
+			console.log(productsI.responseData);
+			var separator = "";
+			for (pIndex1I in productsI.responseData) {
+				for (pIndex2I in productsI.responseData[pIndex1I].data.responseData) {
+					for (pIndex3I in productsI.responseData[pIndex1I].data.responseData[pIndex2I].data) {
+						OutputI += "<div class='product-row-list'>";
+						OutputI += "<div class='brand-name'>" + productsI.responseData[pIndex1I].data.responseData[pIndex2I].data[pIndex3I].name + '</div>';
+						OutputI += "<div class='brand-category'>";
+						for (pIndex4I in productsI.responseData[pIndex1I].data.responseData[pIndex2I].data[pIndex3I].categories) {
+							OutputI += "<span>" + productsI.responseData[pIndex1I].data.responseData[pIndex2I].data[pIndex3I].categories[pIndex4I].name + "</span>";
+						}
+						OutputI += "</div>";
+						OutputI += "<div class='brand-currency'></div>";
+						OutputI += "<div class='brand-country'>"+  productsI.responseData[pIndex1I].country +"</div>";
+						OutputI += "</div>";
+					}
+
+				}
+			}
+
+			document.getElementById("product-box").innerHTML = OutputI;
+
+
+			$('#product-box div.product-row-list').each(function() {
+				/******* category *************/
+				var texts = [];
+				$(this).find('.brand-category span').each(function( index ) {
+					texts.push($( this ).text());
+				});
+				//console.log(texts);
+				$(this).addClass(texts.join(', ').replaceAll(" ","-").replaceAll("&","").replaceAll("--","-").toLowerCase().replaceAll(",-"," "));
+
+				/********** Country ************/
+				var countryText = $(this).find('.brand-country').text();
+				var countryR = countryText.substring(countryText.indexOf("-") + 1);
+				var countryO = countryR.substring(countryR.indexOf("-") + 1);
+				$(this).find('.brand-country').text(countryO);
+
+				/*********** Currency ******************/
+				if(countryO == 'US')
+				{
+					$(this).find('.brand-currency').text('USD');
+				}
+				else if(countryO == 'GB')
+				{
+					$(this).find('.brand-currency').text('GBP');
+				}
+				else if(countryO == 'AU')
+				{
+					$(this).find('.brand-currency').text('AUD');
+				}
+				else if(countryO == 'CA')
+				{
+					$(this).find('.brand-currency').text('CAD');
+				}
+				else if(countryO == 'CZ')
+				{
+					$(this).find('.brand-currency').text('CZK');
+				}
+				else if(countryO == 'DK')
+				{
+					$(this).find('.brand-currency').text('DKK');
+				}
+				else if(countryO == 'HU')
+				{
+					$(this).find('.brand-currency').text('HUF');
+				}
+				else if(countryO == 'JA')
+				{
+					$(this).find('.brand-currency').text('JPY');
+				}
+				else if(countryO == 'MX')
+				{
+					$(this).find('.brand-currency').text('MXN');
+				}
+				else if(countryO == 'NZD')
+				{
+					$(this).find('.brand-currency').text('NZD');
+				}
+				else if(countryO == 'NO')
+				{
+					$(this).find('.brand-currency').text('NOK');
+				}
+				else if(countryO == 'PL')
+				{
+					$(this).find('.brand-currency').text('PLN');
+				}
+				else if(countryO == 'RO')
+				{
+					$(this).find('.brand-currency').text('RON');
+				}
+				else if(countryO == 'SG')
+				{
+					$(this).find('.brand-currency').text('SGD');
+				}
+				else if(countryO == 'ZA')
+				{
+					$(this).find('.brand-currency').text('ZAR');
+				}
+				else if(countryO == 'SE')
+				{
+					$(this).find('.brand-currency').text('SEK');
+				}
+				else if(countryO == 'CH')
+				{
+					$(this).find('.brand-currency').text('CHF');
+				}
+				else if(countryO == 'AT' || countryO == 'BE' || countryO == 'DE' || countryO == 'FI' || countryO == 'FR' || countryO == 'NL' || countryO == 'LU' || countryO == 'GR' || countryO == 'IT' || countryO == 'ES' || countryO == 'PT' || countryO == 'SI')
+				{
+					$(this).find('.brand-currency').text('EUR');
+				}
+			});
+
+
+		})
+			.catch(function(error) {
+			console.log(error);
+		});
+	
+		// Filter by pre-select country code
+	$(document).ready(function() {
+		// Delay the execution of setPreselectedCountry to ensure all elements are loaded
+    setTimeout(function() {
+        setPreselectedCountry();
+    }, 500);
+	});
+	
+		function setPreselectedCountry() {
+			var defaultCountry = '{{ module.pre_select_country }}'; // HubL variable for default country
+			var countrySelect = document.querySelector('select[name="country"]');
+			if (defaultCountry) {
+				countrySelect.value = defaultCountry;
+				countrySelect.dispatchEvent(new Event('change'));
+			}
+		}
+		
+		
+	
+	$('select[name="country"]').change(function(){
+		var cVal = $(this).find(":selected").val();
+		//console.log(cVal);
+		var url = new URL(currentUrl);
+		//console.log(url);
+		url.searchParams.set("country_code", cVal); // setting your param
+		var newUrl = url.href;
+		//console.log(newUrl);
+		var products, pIndex1, pIndex2,pIndex3, Output = "";
+		fetch(newUrl)
+			.then(response => response.json())
+			.then((data) => {
+			let products = data;
+			//console.log(products.responseData);
+			var separator = "";
+			for (pIndex1 in products.responseData) {
+				//console.log(products.responseData[pIndex1].data);
+				for (pIndex2 in products.responseData[pIndex1].data) {
+					//console.log(products.responseData[pIndex1].data[pIndex2].name);
+				
+						Output += "<div class='product-row-list'>";
+						Output += '<div class="brand-name">' + products.responseData[pIndex1].data[pIndex2].name + '</div>';
+						Output += "<div class='brand-category'>";
+						for (pIndex3 in products.responseData[pIndex1].data[pIndex2].categories) {
+							Output += "<span>" + products.responseData[pIndex1].data[pIndex2].categories[pIndex3].name + "</span>";
+						}
+						Output += "</div>";
+						Output += "<div class='brand-currency'></div>";
+						Output += "<div class='brand-country'>"+cVal+"</div>";
+						Output += "</div>";
+					}
+			}
+
+			document.getElementById("product-box").innerHTML = Output;
+
+
+			$('#product-box div.product-row-list').each(function() {
+				/******* category *************/
+				var texts = [];
+				$(this).find('.brand-category span').each(function( index ) {
+					texts.push($( this ).text());
+				});
+				//console.log(texts);
+				$(this).addClass(texts.join(', ').replaceAll(" ","-").replaceAll("&","").replaceAll("--","-").toLowerCase().replaceAll(",-"," "));
+
+				/********** Country ************/
+				var countryText = $(this).find('.brand-country').text();
+				var countryR = countryText.substring(countryText.indexOf("-") + 1);
+				var countryO = countryR.substring(countryR.indexOf("-") + 1);
+				//$(this).find('.brand-country').text(countryO);
+
+				/*********** Currency ******************/
+				if(countryO == 'US')
+				{
+					$(this).find('.brand-currency').text('USD');
+				}
+				else if(countryO == 'GB')
+				{
+					$(this).find('.brand-currency').text('GBP');
+				}
+				else if(countryO == 'AU')
+				{
+					$(this).find('.brand-currency').text('AUD');
+				}
+				else if(countryO == 'CA')
+				{
+					$(this).find('.brand-currency').text('CAD');
+				}
+				else if(countryO == 'CZ')
+				{
+					$(this).find('.brand-currency').text('CZK');
+				}
+				else if(countryO == 'DK')
+				{
+					$(this).find('.brand-currency').text('DKK');
+				}
+				else if(countryO == 'HU')
+				{
+					$(this).find('.brand-currency').text('HUF');
+				}
+				else if(countryO == 'JA')
+				{
+					$(this).find('.brand-currency').text('JPY');
+				}
+				else if(countryO == 'MX')
+				{
+					$(this).find('.brand-currency').text('MXN');
+				}
+				else if(countryO == 'NZ')
+				{
+					$(this).find('.brand-currency').text('NZD');
+				}
+				else if(countryO == 'NO')
+				{
+					$(this).find('.brand-currency').text('NOK');
+				}
+				else if(countryO == 'PL')
+				{
+					$(this).find('.brand-currency').text('PLN');
+				}
+				else if(countryO == 'RO')
+				{
+					$(this).find('.brand-currency').text('RON');
+				}
+				else if(countryO == 'SG')
+				{
+					$(this).find('.brand-currency').text('SGD');
+				}
+				else if(countryO == 'ZA')
+				{
+					$(this).find('.brand-currency').text('ZAR');
+				}
+				else if(countryO == 'SE')
+				{
+					$(this).find('.brand-currency').text('SEK');
+				}
+				else if(countryO == 'CH')
+				{
+					$(this).find('.brand-currency').text('CHF');
+				}
+				else if(countryO == 'AT' || countryO == 'BE' || countryO == 'DE' || countryO == 'FI' || countryO == 'FR' || countryO == 'NL' || countryO == 'LU' || countryO == 'GR' || countryO == 'IT' || countryO == 'ES' || countryO == 'PT' || countryO == 'SI')
+				{
+					$(this).find('.brand-currency').text('EUR');
+				}
+			});
+			
+			$thisC = $('.filter-select[name="category"]').find(":selected");
+			
+		$('.product-row-list').hide();
+		$('.'+$thisC.val()).show();
+
+
+		})
+			.catch(function(error) {
+			console.log(error);
+		});
+		
+		
+		
+	
+	});
+
+	/************** Filter ***********/
+	$('.filter-select[name="category"]').on('change',function(){
+		$this = $(this);
+		$('.product-row-list').hide();
+		$('.'+$this.val()).show();
+		
+	});
+
+	/*********** Search **************/
+	$(".quicksearch").on("keyup", function() {
+		var value = $(this).val().toLowerCase();
+		$(".products-listing-data .product-row-list").filter(function() {
+			$(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+		});
+	});
+
+	/*********** Name Sort ***************/
+	var ascending = false;
+	$('.product-row-head').on('click','.brand-name',function(){
+		var sorted = $('.product-row-list').sort(function(a,b){
+			return (ascending ==
+							(convertToNumber($(a).find('.brand-name').html()) < 
+							 convertToNumber($(b).find('.brand-name').html()))) ? 1 : -1;
+		});
+		ascending = ascending ? false : true;
+		$('.products-listing-data').html(sorted);
+	});
+	var convertToNumber = function(value){
+		return parseFloat(value.replace('$',''));
+	}
+
+	/******************** Sticky Head Row on Scroll ***************/
+	$('.rewards-catalog-module').parent().addClass('reward-section');
+	
+	$(window).scroll(function () {
+	var fixSidebar = $('.rewards-catalog-module').parents().parents().parents().parents().parents().parents().parents().prev().height() + 300;
+	var contentHeight = $('.rewards-catalog-module').innerHeight() + 200;
+	var sidebarHeight = $('.catalog-listing-row').height();
+  var sidebarBottomPos = contentHeight - sidebarHeight; 
+  var trigger = $(window).scrollTop() - fixSidebar;
+
+      	if ($(window).scrollTop() >= fixSidebar) {
+          	$('.category-table-head').addClass('sticky-head');
+      	} else {
+          	$('.category-table-head').removeClass('sticky-head');
+      	}
+
+      	if (trigger >= sidebarBottomPos) {
+          	$('.category-table-head').addClass('bottom');
+      	} else {
+          	$('.category-table-head').removeClass('bottom');
+      	}
+});

@@ -1,0 +1,74 @@
+<script>
+    window.addEventListener('message', event => {
+      // Check if the message is related to the correct form
+      if (event.data.type === 'hsFormCallback' && event.data.eventName === 'onFormSubmitted' && event.data.id === '1668a8ce-cc35-4eb5-8ee1-1780f5134213') {
+        console.log('Form Submitted');
+        console.log(event.data.formGuid);
+        console.log(event.data);
+        console.log('employee' + event.data.data.submissionValues['company_employee_size']);
+        
+        var company_employee_size = event.data.data.submissionValues['company_employee_size'];
+        var url = '';
+  
+          if(company_employee_size == '1-5'){
+          url = "https://schedule.cience.com/team/cience/cience-discovery-1-5";
+        } 
+        else if(company_employee_size == '6-25'){
+          url = "https://schedule.cience.com/team/cience/cience-discovery-6-25";
+        }
+        else if(company_employee_size == '26-50'){
+          url = "https://schedule.cience.com/team/cience/cience-discovery-26-50";
+        }
+        else if(company_employee_size == '51-100'){
+          url = "https://schedule.cience.com/team/cience/cience-discovery-51-100";
+        }
+        else if(company_employee_size == '101-249'){
+          url = "https://schedule.cience.com/team/cience/cience-discovery-101-249";
+        }
+        else if(company_employee_size == '501-1000'){
+          url = "https://schedule.cience.com/team/cience/cience-discovery-501-1000";
+        }
+        else if(company_employee_size == '1001-5000'){
+          url = "https://schedule.cience.com/team/cience/cience-discovery-1001-5000";
+        }
+        else if(company_employee_size == '5000+'){
+          url = "https://schedule.cience.com/team/cience/cience-discovery-5001-plus";
+        }
+        else{
+          url = "https://schedule.cience.com/team/cience/cience-discovery-250-500";
+        }
+  
+        // Create popup elements
+        var popupOverlay = document.createElement('div');
+        popupOverlay.classList.add('popup-overlay');
+  
+        var popupContent = document.createElement('div');
+        popupContent.classList.add('popup-content');
+  
+        var closeButton = document.createElement('button');
+        closeButton.classList.add('popup-close');
+        closeButton.innerHTML = '&times;';
+  
+        // Close button event listener
+        closeButton.addEventListener('click', () => {
+          document.body.removeChild(popupOverlay);
+        });
+  
+        var iframe = document.createElement('iframe');
+        iframe.src = url;
+  
+        popupContent.appendChild(closeButton);
+        popupContent.appendChild(iframe);
+        popupOverlay.appendChild(popupContent);
+        document.body.appendChild(popupOverlay);
+  
+        $("body").removeClass("show-popup-new");
+        $('.modal-header .btn-close').trigger('click');
+        $('body').addClass('modal-open');
+  
+        $('.popup-close').click(function() {
+          $('body').removeClass('modal-open');
+        });
+      }
+    });
+  </script>

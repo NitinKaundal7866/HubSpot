@@ -1,0 +1,1986 @@
+<div class='main-banner-class free_MVA_Lead-banner banner-custom-form-main growthl-home-new{% if module.left_content_spacing %} mva-left-content-spacing{% endif %} {% if module.change_font_family %}playfair-display-font{% endif %}' style="background-image:url({{ module.add_bannner_background_.background_image.src }});">
+    <div class='content-wrapper'>
+      <div class='main-banner-class-inner'>
+        <div class='main-banner-class-left'>
+          {{ module.left_side_content }}
+  
+          <div class="three-box__btn-wrap">
+            {% if module.box_heading_text %}
+            <div class="three-box_heading">
+              {{ module.box_heading_text }}
+            </div>
+            {% endif %}
+            <div class="multi_box_wrap">
+              {% for item in module.three_box_group %}
+              <div class="single-box-content">
+                <div class="inner-img-single">
+                  {% if item.image_field.src %}
+                  {% set sizeAttrs = 'width="{{ item.image_field.width|escape_attr }}" height="{{ item.image_field.height|escape_attr }}"' %}
+                  {% if item.image_field.size_type == 'auto' %}
+                  {% set sizeAttrs = 'width="{{ item.image_field.width|escape_attr }}" height="{{ item.image_field.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+                  {% elif item.image_field.size_type == 'auto_custom_max' %}
+                  {% set sizeAttrs = 'width="{{ item.image_field.max_width|escape_attr }}" height="{{ item.image_field.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+                  {% endif %}
+                  {% set loadingAttr = item.image_field.loading != 'disabled' ? 'loading="{{ item.image_field.loading|escape_attr }}"' : '' %}
+                  <img src="{{ item.image_field.src|escape_url }}" alt="{{ item.image_field.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+                </div>
+                {% endif %}
+                <div class="inner-text-single">
+                  {{ item.content }}  
+                </div>
+              </div>
+              {% endfor %} 
+            </div>
+            {% if module.add_button_text %}
+            <div class='banner-cta main-cta {% if module.show_popup_on_cta %}pop-with-metting{% endif %}' >
+              {#{% if module.add_button_link %}#}
+              {% set href = module.button_link.url.href %}
+              {% if module.button_link.url.type is equalto "EMAIL_ADDRESS" %}
+              {% set href = "mailto:" + href %}
+              {% endif %}
+              <a href="{{ href }}"
+                 {% if module.button_link.open_in_new_tab %}target="_blank"{% endif %}
+                 {% if module.button_link.rel %}rel="{{ module.button_link.rel }}"{% endif %}
+                 >
+                {{ module.add_button_text }}
+              </a>
+              {# {% else %}
+            <a class="banner-cta main-cta pop" href="javascript:;">
+              {{ module.add_button_text }}
+            </a>
+            {% endif %}#}
+            </div>
+            {% endif %}
+          </div>
+  
+        </div>
+        <div class='main-banner-class-right desktop-img growthl-meeting-form  {% if module.open_meeting_popup_after_form_submission %}show_metting_popup{% endif %}'>
+          {#  {% if module.add_meetin_form %}#}
+          <div class="form-heading">
+            {{ module.add_form_heading }}
+          </div>
+  
+          {% form
+      form_to_use="{{ module.form.form_id }}"
+      response_response_type="{{ module.form.response_type }}"
+      response_message="{{ module.form.message }}"
+      response_redirect_id="{{ module.form.redirect_id }}"
+      response_redirect_url="{{module.form.redirect_url}}"
+      gotowebinar_webinar_key="{{ module.form.gotowebinar_webinar_key }}"
+  %}
+  
+          {#  <form id="register-form" class="form-main-sec">
+            <div class="form-group work-form-group">
+              <div class="group-wrapper ">
+                <label for="email">Your email address</label></div>
+              <input class="form-control workemail" type="email" name="workemail" id="email"  placeholder="Enter your email address">
+              <label id="workemail-errorr" class="errorr" style="display:none;">Please enter a valid email address.</label>
+            </div>
+            <div class="form-group " >               
+              <input class="btn btn-primary book-a-demo" type="button" name="submit" value="Submit">
+            </div>
+            <div id="register-form-outer" class="form-main-sec" style="display:none;">
+              <div class="two-col-wrapper">
+                <div class="form-group">
+                  <div class="group-wrapper">
+                    <label for="name">First Name</label> </div>
+                  <input class="form-control firstname" type="text" name="firstname" placeholder="Enter your first name">
+  
+                </div>
+                <div class="form-group">
+                  <div class="group-wrapper">
+                    <label for="name">Surname</label></div>
+                  <input class="form-control lastname" type="text" name="lastname" placeholder="Enter your last name">
+  
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="group-wrapper">
+  
+                  <label>Mobile phone number</label> </div>
+                <input class="form-control phone" type="tel" name="phone" id="tel" placeholder="Enter your first name" placeholder="Enter your phone number">
+  
+              </div>
+              <div class="form-group">
+                <div class="group-wrapper select">
+                  <label class="new_prospect">Select State</label>
+                  <div class="select-state-outer select-wrapper1"> #}
+          {#  {{ module.state_value_of_options }}#}
+          {# </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="group-wrapper">
+  
+                  <label>Area Of Practice*</label></div>
+                <div class="area-of-practice">
+  
+                </div>
+  
+              </div>
+  
+  
+              <div class="form-group">
+                <div class="group-wrapper select">
+                  <label class="team_size {% if module.add_redirection_for_1_500_value %}redirect-link{% endif %}">How many leads do you currently purchase each month?</label>
+                  <div class="select-wrapper1">
+                    {{ module.add_leads_options }}
+                  </div>
+                </div>
+              </div>
+                 <div class="form-group">
+                <label class="hs-form-booleancheckbox-display">
+                  <input class="hs-input hs_legal" type="checkbox" name="LEGAL_CONSENTT" value="true">
+                  <span><p>I agree to the privacy policy including Meera using my contact details to contact me for marketing purposes.&nbsp;</p></span>
+                </label>
+              </div>
+              <div class="form-group " >               
+                <input class="btn btn-primary" type="submit" name="submit" value="Submit">
+              </div>
+            </div>
+          </form> 
+  
+          <div class="thanks-msg" style="display:none;">
+            <h4>
+              Thanks for submitting the form.
+            </h4>
+          </div>#}
+          {# {% else %}
+  
+          {% if module.add_form %}#}
+          <div class="meeting-form-inner" style="display:none;">
+            <!-- Start of Meetings Embed Script -->
+            <div class="meetings-iframe-container" data-src=" {{ module.selectmeeting }}?embed=true"></div>
+            <script type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
+            <!-- End of Meetings Embed Script -->
+  
+          </div>
+          {#{% else %}
+          {% if module.select_image.src %}
+          {% set sizeAttrs = 'width="{{ module.select_image.width }}" height="{{ module.select_image.height }}"' %}
+          {% if module.select_image.size_type == 'auto' %}
+          {% set sizeAttrs = 'width="{{ module.select_image.width }}" height="{{ module.select_image.height }}" style="max-width: 100%; height: auto;"' %}
+          {% elif module.select_image.size_type == 'auto_custom_max' %}
+          {% set sizeAttrs = 'width="{{ module.select_image.max_width }}" height="{{ module.select_image.max_height }}" style="max-width: 100%; height: auto;"' %}
+          {% endif %}
+          {% set loadingAttr = module.select_image.loading != 'disabled' ? 'loading="{{ module.select_image.loading }}"' : '' %}
+          <img src="{{ module.select_image.src }}" alt="{{ module.select_image.alt }}" {{ loadingAttr }} {{ sizeAttrs }}>
+          {% endif %}
+          {% endif %}
+  
+          {% endif %}#}
+  
+        </div>
+      </div>
+    </div>
+  </div>
+  {#
+  <div class="hidden-form" style="display:none;">
+  
+    {% form
+      form_to_use="{{ module.form.form_id }}"
+      response_response_type="{{ module.form.response_type }}"
+      response_message="{{ module.form.message }}"
+      response_redirect_id="{{ module.form.redirect_id }}"
+      response_redirect_url="{{module.form.redirect_url}}"
+      gotowebinar_webinar_key="{{ module.form.gotowebinar_webinar_key }}"
+  %}
+  </div>#}
+  <!--- styling start ----->
+  
+  <style>
+    .main-banner-class {
+      background-position: center;
+      background-size: cover;
+      padding: 123px 0 112px;
+      background-repeat: no-repeat;
+      background-repeat:no-repeat;
+      background-position:bottom;
+    }
+    .main-banner-class-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .main-banner-class-left {
+      max-width: 51%;
+      padding-top: 60px;
+      flex-basis: 51%;
+    }
+    .main-banner-class-right {
+      flex-basis: 42%;
+      max-width: 42%;
+    }
+    .main-banner-class-right img {
+      display: block;
+      width:100%;
+    }
+    .main-banner-class-right img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 485px;
+      margin-bottom: -121px;
+    }
+    .main-banner-class-left > * {
+      color: #fff;
+    }
+    .main-banner-class-left p {
+      padding-right: 46px;
+      margin: 0 0 36px;
+    }
+    .banner-cta.main-cta a {
+      background-color: #0ea8fb;
+      color: #ffff;
+      border-radius: 5px;
+      display: inline-block;
+      padding: 15.5px 58.6px;
+      font-weight: bold;
+      border: 1px solid #0ea8fb;
+      transition:all 0.3s linear;
+    }
+    .banner-cta.main-cta a:hover{
+      background-color:transparent;
+      color:#0ea8fb;
+    }
+  
+  
+    /** css for the lead genration page ****/
+  
+    .playfair-display-font .main-banner-class-left {
+      max-width: 50%;
+      flex-basis: 50%;
+    }
+  
+  
+    .playfair-display-font .main-banner-class-left p {
+      padding-right: 0;
+      max-width: 397px;
+    }
+  
+    .main-banner-class.playfair-display-font h1 {
+      font-size: 42px;
+    }
+    .main-banner-class.playfair-display-font .main-banner-class-right {
+      flex-basis: 55%;
+      max-width: 55%;
+    }
+  
+    .main-banner-class.playfair-display-font .main-banner-class-right img {
+      height: auto;
+      margin-bottom: -140px;
+      max-width: 100%;
+    }
+    .main-banner-class.playfair-display-font {
+      padding-bottom: 100px;
+      padding-top: 75px;
+    }
+    .main-banner-class.playfair-display-font .main-banner-class-inner {
+      align-items: center;
+    }
+  
+  
+    /**** responsive start 
+    ***********************************/
+  
+    @media (min-width:1920px){
+      .main-banner-class {
+        min-height: 1151.3px;
+        padding-bottom: 0;
+        display: flex;
+        align-items: center;
+      }
+  
+      .main-banner-class-right {
+        flex-basis: 55%;
+        max-width: 55%;
+        padding-top:0;
+      }
+      .main-banner-class-right img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 456px;
+        margin-bottom: 46px;
+        margin-left: auto;
+      }
+      .main-banner-class.playfair-display-font .main-banner-class-right img {
+        margin-right: -99px;
+      }
+      .main-banner-class.playfair-display-font .main-banner-class-right {
+        flex-basis: 70%;
+        max-width: 70%;
+      }
+      .main-banner-class-left {
+        padding-top: 120px;
+        flex-basis: 56%;
+        max-width: 56%;
+      }
+    }
+  
+  
+  
+    @media (max-width:1700px){
+      .main-banner-class-right img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 290px;
+        margin-bottom: -20px;
+      }
+      .main-banner-class {
+        padding: 150px 0 79px;
+      }
+    }
+  
+    @media (max-width:1199px){
+      .playfair-display-font .main-banner-class-left {
+        max-width: 60%;
+        flex-basis: 60%;
+        padding: 0px;
+      }
+      .main-banner-class-right img {
+        height:auto;
+      }
+      .main-banner-class-left {
+        padding: 0 0 100px;
+      }
+  
+    }
+  
+    /** 991px ***/
+    @media (max-width:991px){
+      .main-banner-class-left p {
+        padding-right: 0px;
+      }
+      .main-banner-class-right img {
+        margin: 0 0 -85px;
+      }
+    }  
+  
+  
+    @media (max-width:767px){
+  
+      .main-banner-class{
+        background-image:url({{module.add_bannner_background_.mobile_background_image.src}}) !important;
+        padding: 133px 0 108px;
+      }
+      .main-banner-class-inner {
+        flex-direction: column;
+        gap: 50px;
+        align-items:normal;
+      }
+  
+      .main-banner-class-left {
+        max-width: 100%;
+      }
+  
+      .main-banner-class-right {
+        max-width: 100%;
+        flex-basis: 100%;
+      }
+      .playfair-display-font .main-banner-class-left p {
+        padding-right: 0px;
+      }
+      .main-banner-class {
+        position: relative;
+        isolation: isolate;
+      }
+  
+      .main-banner-class-left {
+        padding: 0 0 0px;
+      }  
+      .banner-cta.main-cta a {
+        text-align: center;
+        width: 100%;
+        border-radius:5px;
+        padding-inline:0;
+      }
+  
+      /*** lead genration page ****/
+      .playfair-display-font .main-banner-class-left {
+        max-width: 100%;
+        flex-basis: 100%;
+      }
+      .playfair-display-font .main-banner-class-left {
+        max-width: 100%;
+        flex-basis: 100%;
+      }  
+      .main-banner-class.playfair-display-font {
+        padding: 159px 0 135px;
+      }
+  
+      .main-banner-class.playfair-display-font h1 {
+        font-size: 42px;
+        line-height: 51px;
+      }
+      .main-banner-class.playfair-display-font .main-banner-class-right {
+        flex-basis: 100%;
+        max-width: 100%;
+      }
+      .main-banner-class.playfair-display-font .main-banner-class-right img {
+        margin-bottom: -125px;
+        width: 485px;
+      }
+  
+      .main-banner-class.playfair-display-font{
+        overflow:hidden;
+      }
+      .main-banner-class-right img {
+        max-width: 88%;
+        margin: 0 auto;
+        margin-bottom: -49px;
+      }
+    }
+  
+  
+    /*** 639px ****/
+    @media (max-width:639px){
+      .main-banner-class::after {
+        clip-path: polygon(43% 21%, 0 98%, 102% 100%);
+        background-color: #ffff;
+        bottom: -4px;
+        height: 96px;
+      }
+      .main-banner-class.playfair-display-font .main-banner-class-right img {
+        margin-bottom: -175px;
+      }
+    }
+  
+  
+    /*** 479px ****/
+    @media (max-width:479px){
+      .main-banner-class.playfair-display-font h1 {
+        font-size: 29px;
+        line-height: 40px;
+      }
+      .main-banner-class.playfair-display-font {
+        padding: 159px 0 188px;
+      }
+      .main-banner-class.playfair-display-font .main-banner-class-right img {
+        margin-bottom: -169px;
+        width: 315px;
+      }
+  
+    }
+  
+  
+    /**** css for the without footer banner image ****/
+    .page-without-footer  .main-banner-class {
+      padding: 150px 0 0px;
+      min-height:auto;
+    }
+    .page-without-footer .main-banner-class .main-banner-class-inner {
+      align-items: flex-end;
+    }
+    .page-without-footer .main-banner-class-left {
+      padding-top: 91px;
+      padding-bottom: 130px;
+      max-width: 42%;
+      flex:0 0 42%;
+      min-height:auto;
+    }
+  
+    .page-without-footer .main-banner-class-right {
+      flex-basis: 47%;
+      max-width: 47%;
+    }
+  
+    .page-without-footer .main-banner-class-right img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 340px;
+      margin-right: auto;
+      margin-bottom: -58px;
+    }
+  
+    .page-without-footer .main-banner-class-left h1 span {
+      color: #0EA8FB;
+    }
+  
+    @media (max-width:1199px){
+      .page-without-footer .main-banner-class {
+        padding: 111px 0 0px;
+      }
+      .page-without-footer .banner-cta.main-cta.pop a {
+        padding-inline:23.6px !important;
+      }
+    }
+    @media (max-width:767px){
+      .page-without-footer .main-banner-class {
+        padding: 120px 0 0px;
+      }
+      .page-without-footer .main-banner-class .main-banner-class-inner {
+        align-items: normal;
+      }
+      .page-without-footer .main-banner-class-left{
+        flex-basis: 100%;
+        max-width: 100%;
+        padding:0;
+      }
+      .page-without-footer .main-banner-class-right {
+        flex-basis: 100%;
+        max-width: 100%;
+      }
+      .page-without-footer .main-banner-class-right img {
+        margin-bottom: -90px;
+      }
+      .page-without-footer .banner-cta.main-cta.pop a {
+        padding-inline: 0 !important;
+      }
+    }
+  
+  
+  
+    /****** css for the right form *******/
+    .meeting-form-heading>* {
+      color: #fff;
+    }
+  
+    .meeting-form-inner  form label:not(.hs-error-msg) {
+      color: #fff !important;
+    }
+  
+    .meeting-form-inner {
+      padding-bottom: 0px;
+    }
+    .meeting-form-heading h3 {
+      margin: 0 0 11px;
+      text-align:center;
+    }
+    .growthl-home-new form .main-head {
+      font-size: 21px;
+      font-weight: 900;
+      margin: 0 0 10px;
+    }
+  
+    .growthl-home-new .hs-main-font-element p {
+      text-align:center;
+    }
+    /** fields **/
+  
+    .meeting-form-inner  .form-columns-2 {
+      gap: 16px;
+      display: flex;
+    }
+    .meeting-form-inner iframe {
+      height: 606px !important;
+      min-width: 100% !important;
+    }
+  
+    @media (max-width:767px){
+      .meeting-form-inner .form-columns-2 {
+        display: block;
+      }
+    }
+  
+  
+  
+    /**** new page with form *****/
+  
+    .growthl-home-new {
+      padding-bottom: 100px !important;
+      background-position: initial !important;;
+    }
+    .growthl-home-new .main-banner-class-inner {
+      align-items: normal;
+    }
+  
+    .growthl-home-new h1 {
+      margin-bottom: 22px !important;
+    }
+  
+    .growthl-home-new h1 + p {
+      margin-bottom: 40px !important;
+      max-width:487px;
+    }
+  
+    .growthl-home-new .main-banner-class-left p:nth-child(3) {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 0 !important;
+      position:relative;
+    }
+    .growthl-home-new .main-banner-class-left p:nth-child(3)::after {
+      position: absolute;
+      content: "";
+      background-image: url(https://5573705.fs1.hubspotusercontent-na1.net/hubfs/5573705/Growth%20Legal/Growth%20legal%20website%20images/arrrw.svg);
+      width: 123px;
+      height: 121px;
+      right: 0;
+      top: -40px;
+    }
+    .growthl-home-new  .form-heading h3 {
+      font-size: 28px;
+      margin: 0 0 13px;
+      color: #fff;
+      line-height:33px;
+    }
+    .growthl-home-new .form-heading h3 span {
+      color: #0ea8fb !important;
+    }
+    .growthl-home-new  form {
+      background-color: #ffffff;
+      border-radius: 15px;
+      padding: 32px 33px 28px 32px;
+    }
+  
+    .growthl-home-new  form fieldset.form-columns-2 {
+      display: flex;
+      gap: 26px;
+    }
+  
+  
+    .growthl-home-new form .hs-form-field > label {
+      font-weight: bold;
+      font-family: 'Lato';
+      color: #06152d !important;
+    }
+  
+    .growthl-home-new form .hs-form-field {
+      margin: 0 0 16px;
+    }
+    .growthl-home-new form li.hs-form-checkbox label {
+      display: grid;
+      align-items: center;
+      grid-template-columns: 30px auto;
+    }
+  
+  
+    .growthl-home-new form .hs-fieldtype-checkbox .input > ul {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+    }
+  
+    .growthl-home-new form li.hs-form-checkbox input {
+      width: auto !important;
+      appearance: none;
+      width: 21px !important;
+      height: 21px !important;
+      padding: 0 !important;
+      border: 1px solid #06152d  !important;
+      margin-right: 15px;
+      border-radius: 5px !important;
+    }
+  
+    .growthl-home-new form li.hs-form-checkbox label span {
+      color: #06152d !important;
+    }
+  
+    .growthl-home-new form .hs-form-field > label span.hs-form-required {
+      color: #06152d  !important;
+    }
+  
+    .growthl-home-new form .hs-button, form input[type=submit] {
+      width: 100%;
+      text-align: center !important;
+      background-color: #53b0f9 !important;
+      justify-content: center;
+      margin-top: 22px;
+    }
+  
+    .growthl-home-new form .hs-fieldtype-select .input select {
+      appearance: none;
+      color: #06152D !important;
+    }
+  
+    .growthl-home-new form .hs-fieldtype-select .input {
+      position: relative;
+    }
+    .growthl-home-new form .hs-fieldtype-select .input::after {
+      position: absolute;
+      content: "";
+      background-image: url(https://5573705.fs1.hubspotusercontent-na1.net/hubfs/5573705/Growth%20Legal/Growth%20legal%20website%20images/select-arrow.svg);
+      width: 16px;
+      height: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      background-size: contain;
+      background-repeat: no-repeat;
+      right: 14.96px;
+      pointer-events: none;
+    }
+  
+    .growthl-home-new form .hs-input {
+      border: 1px solid #B4B4B4 !important;
+      padding-inline: 21px !important;
+    }
+    .growthl-home-new form .hs-input::placeholder {
+      color: #C9C9C9 !important;
+    }
+  
+    .growthl-home-new .main-banner-class-left {
+      padding-top: 0px; /** 200px **/
+      max-width: 51%;
+      flex-basis: 51%;
+    }
+    .growthl-home-new .submitted-message {
+      color: #fff;
+  }
+    .growthl-home-new  .growthl-meeting-form {
+      flex-basis: 42%;
+      max-width: 42%;
+      margin:0;
+      padding:5px 0 0;
+    }
+    /***** css for circle arrow *******/
+    .growthl-home-new .main-banner-class-left p:nth-child(3) span {
+      position: relative;
+      display: inline-block;
+      padding-left: 10px;
+    }
+  
+    .growthl-home-new .main-banner-class-left p:nth-child(3) span::after {
+      background-image: url(https://5573705.fs1.hubspotusercontent-na1.net/hubfs/5573705/Growth%20Legal/Growth%20legal%20website%20images/around%20circle.svg);
+      position: absolute;
+      content: "";
+      width: 269px;
+      height: 80px;
+      left: -2px;
+      top: -29px;
+      background-repeat: no-repeat;
+      background-size: contain;
+    }
+    .growthl-home-new form >*:nth-last-child(4) label {
+      margin: 0 0 16px;
+    }
+  
+    .growthl-home-new form li.hs-form-checkbox label + span {
+      position: relative;
+      display: block;
+    }
+  
+    .growthl-home-new form li.hs-form-checkbox label + span::after {
+      position: absolute;
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-top: 1px solid #0EA8FB;
+      border-right: 1px solid #0EA8FB;
+      top: 0;
+      left: 0;
+    }
+  
+    .growthl-home-new form li.hs-form-checkbox input + span {
+      position: relative;
+    }
+  
+    .growthl-home-new form li.hs-form-checkbox input + span::after {
+      position: absolute;
+      content: "";
+      width: 11px;
+      border-top: 2px solid #0EA8FB;
+      height: 7px;
+      border-right: 2px solid #0EA8FB;
+      transform: rotate(128deg);
+      left: -25px;
+      top: 8px;
+      opacity: 0;
+    }
+  
+    .growthl-home-new form li.hs-form-checkbox input:checked + span::after {
+      opacity: 1;
+    }
+  
+    /**** new form style ****/
+    .growthl-home-new .group-wrapper >label {
+      font-weight: bold;
+      font-family: 'Lato';
+      color: #06152d !important;
+      margin-bottom: 0.35rem;
+    }
+  
+    .growthl-home-new input.form-control,
+    .growthl-home-new slect,
+    .select-wrapper1 select {
+      border-radius: 5px;
+      color: #1f2f5f!important;
+      font-size: 16px;
+      height: 45px;
+      padding: 0 16px;
+      width: 100%!important;
+      border: 1px solid #B4B4B4 !important;
+      padding-inline: 21px !important;
+    }
+    .growthl-home-new input.form-control::placeholder {
+      color: #B4B4B4 !important;
+    }
+    .growthl-home-new .form-group {
+      margin: 0 0 16px;
+    }
+    .growthl-home-new ul.inputs-list.multi-container {
+      display: grid;
+      grid-template-columns: 53% auto;
+    }
+  
+    .growthl-home-new ul.inputs-list.multi-container li.hs-form-checkbox {
+      margin: 0;
+    }
+    .growthl-home-new ul.inputs-list.multi-container li.hs-form-checkbox > label {
+      margin: 0 0 15px;
+    }
+  
+    .growthl-home-new .form-group input.btn {
+      width: 100%;
+      text-align: center !important;
+      background-color: #53b0f9 !important;
+  
+      justify-content: center;
+      margin-top: 5px;
+      border: 0 !important;
+      color: #fff;
+      padding-block: 15px;
+      border-radius: 5px;
+      border:1px solid #53b0f9 !important;
+      cursor:pointer;
+    }
+    .growthl-home-new .form-group input.btn:hover{
+      background-color:transparent  !important;
+      color: #53b0f9 !important;
+    }
+    .errorr,.error {
+      color: red !important;
+      font-size: 14px !important;
+      margin: 10px 0 0 !important;
+      line-height: 1.3;
+    }
+    .growthl-home-new .two-col-wrapper {
+      display: flex;
+      gap: 26px;
+    }
+    .select-wrapper1 select {
+      appearance: none;
+    }
+  
+    .select-wrapper1 {
+      position: relative;
+    }
+  
+    .select-wrapper1::after {
+      position: absolute;
+      content: "";
+      background-image: url(https://growth.legal/hubfs/Growth%20Legal/Growth%20legal%20website%20images/select-arrow.svg);
+      width: 16px;
+      height: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      background-size: contain;
+      background-repeat: no-repeat;
+      right: 14.96px;
+      pointer-events:none !important;
+    }
+    .thanks-msg h4 {
+      color: #fff;
+      margin: 0;
+      border: 1px solid #53b0f9;
+      padding: 19px;
+      font-size: 20px;
+      text-align: center;
+      line-height: 1;
+    }
+  
+  
+    
+   /*** newpage 18-03-2024 ****/
+    
+    .free_MVA_Lead-banner {
+      padding: 199px 0 90px;
+  }
+    .free_MVA_Lead-banner .hs-richtext .main-head {
+      color: #1F2F5F;
+      font-size: 28px;
+      text-align: left;
+      line-height: 33px;
+      margin: 0 0 16px;
+      text-transform: capitalize;
+  }
+  
+  .free_MVA_Lead-banner .hs-main-font-element p {
+      font-size: 18px;
+      text-align: left;
+  }
+    
+    
+   .free_MVA_Lead-banner .main-banner-class-left {
+      max-width: 47%;
+      flex-basis: 47%;
+      padding-top:0px;
+  }
+  
+  .free_MVA_Lead-banner .main-banner-class-left h1 span {
+      color: #53B0F9;
+  }
+  
+  .free_MVA_Lead-banner .main-banner-class-left h1 {
+      max-width: 476px;
+    margin-bottom: 20px !important;
+  }
+  
+  .free_MVA_Lead-banner .main-banner-class-left p {
+      padding: 0;
+      max-width: 100%;
+      margin: 0 0 19px;
+  }
+    
+    
+   .three-box__btn-wrap {
+      background-color: #1E376A;
+      border-radius: 34px;
+      padding: 40px 40.02px 46.02px 26px;
+  }
+  
+  .three-box__btn-wrap .three-box_heading h2 {
+      color: #FFFFFF;
+      font-size: 25px !important;
+      text-align: center;
+      line-height:1.3 !important;
+  }
+  
+  .multi_box_wrap {display: flex;justify-content: space-between;flex-wrap: wrap;justify-content: center;}
+  
+  .multi_box_wrap .single-box-content {
+      flex: 0 0 calc(100% / 2);
+      text-align: center;
+      max-width: calc(100% / 2);
+  }
+  
+  .multi_box_wrap  h3 {
+      font-size: 18px;
+      color: #FFFFFF;
+      line-height: 1;
+      margin: 0 0 10px;
+  }
+  
+  .multi_box_wrap .inner-text-single p {
+      max-width: 223px;
+      margin-inline: auto;
+  }
+  
+  .multi_box_wrap .inner-img-single img {
+      margin: 0 0 14px;
+      max-height: 46px;
+      object-fit: contain;
+  }
+    
+  .free_MVA_Lead-banner  .pop-with-metting a {
+      width: 100%;
+      text-align: center;
+      margin: 25px 0 0;
+  }
+   .mva-left-content-spacing .banner-cta.main-cta a {
+      display: none;
+  }
+    .free_MVA_Lead-banner .growthl-meeting-form form {
+      padding-top: 47px;
+  }
+    .free_MVA_Lead-banner .growthl-meeting-form {
+      flex-basis: 41.37%;
+      max-width: 41.37%;
+  }
+    /*** responsive *****/
+  
+    @media (min-width:1442px){
+      .box-text-single h3{
+        font-size:27px;
+      }
+    }
+  
+    @media (max-width:1199px){
+      .growthl-home-new .main-banner-class-left p:nth-child(3) span::after, 
+      .growthl-home-new .main-banner-class-left p:nth-child(3)::after {
+        display: none;
+      }
+    }
+    @media (max-width:991px){
+        .free_MVA_Lead-banner {
+      padding: 199px 0 90px;
+  }
+      .growthl-home-new .main-banner-class-left p:nth-child(3) span::after, 
+      .growthl-home-new .main-banner-class-leftp:nth-child(3)::after {
+        display: none;
+      }
+      .growthl-home-new form .hs-fieldtype-checkbox .input > ul {
+        grid-template-columns: repeat(1,1fr);
+      }
+      .growthl-home-new .main-banner-class-left {
+        padding-top: 60px;
+      }
+      .growthl-home-new ul.inputs-list.multi-container {
+        display: grid;
+        grid-template-columns: auto;
+      }
+      
+      
+     .free_MVA_Lead-banner .growthl-meeting-form {
+      flex-basis: 45.37%;
+      max-width: 45.37%;
+  }
+    .free_MVA_Lead-banner .main-banner-class-left {
+      max-width: 50%;
+      flex-basis: 50%;
+      }
+      .three-box__btn-wrap {
+      padding: 40px 26.02px 46.02px 21px;
+  }
+      
+    .multi_box_wrap {gap:10px}
+  
+  .multi_box_wrap .single-box-content {
+      flex: 0 0 calc(100% / 2 - 10px);
+      text-align: center;
+      max-width: calc(100% / 2 - 10px);
+  }
+    .multi_box_wrap h3 {
+      font-size: 16px;
+      }
+     .multi_box_wrap .inner-text-single p {
+      font-size: 16px;
+  }
+    }
+  
+    @media (max-width:767px){
+      body .free_MVA_Lead-banner {
+      padding-top: 106px !important;
+      background:#06152D !important;
+  }
+      .growthl-home-new {
+        padding-top: 120px !important;
+        padding-bottom:50px !important;
+      }
+      .growthl-home-new .main-banner-class-left {
+        padding: 0;
+        flex-basis: 100%;
+        max-width: 100%;
+      }
+      .growthl-home-new h1 + p {
+        margin-bottom: 10px !important;
+      }
+      .growthl-home-new .growthl-meeting-form {
+        max-width: 100%;
+        flex-basis: 100%;
+        padding:0;
+      }
+      .growthl-home-new h1 {
+        margin-bottom: 25px !important;
+      }
+      .growthl-home-new {
+        padding-top: 170px !important;
+      }
+      .growthl-home-new .main-banner-class-left p:nth-child(3) span {
+        padding: 0;
+      }
+      .growthl-home-new form .main-head{
+        font-size:24px;
+      }
+      .growthl-home-new .growthl-meeting-form {
+      display: none;
+  }
+      
+    .mva-left-content-spacing .banner-cta.main-cta a {
+      display: block;
+      padding: 11.5px 38px !important;
+      margin-top:17px;
+        border-radius: 0;
+      width: calc(100% + 20px);
+      margin-left: -6px;
+      margin-right: -5px;
+  }
+  
+  .multi_box_wrap h3 {
+      font-size: 16px !important;
+      line-height: 1 !important;
+  }
+      .three-box__btn-wrap {
+      border-radius: 31px;
+      padding: 29px 15.02px 33.02px 7px;
+  }
+  .free_MVA_Lead-banner .main-banner-class-left h1 span {
+      color: #fff;
+  }
+      .free_MVA_Lead-banner .main-banner-class-left  p strong{
+      font-weight:normal;
+      }
+    }
+  
+    @media (max-width:639px){
+  
+      .growthl-home-new form fieldset.form-columns-2 {
+        flex-direction: column;
+        gap: 0;
+      }
+      .growthl-home-new form .hs-button, form input[type=submit] {
+        margin-top: 7px;
+      }
+  
+  
+      .growthl-home-new .two-col-wrapper {
+        flex-direction: column;
+        gap: 0;
+      }
+    
+  
+  .multi_box_wrap .single-box-content:last-child {
+      flex: 0 0 100%;
+      max-width: 100%;
+  }
+  
+    }
+  
+  
+    @media(max-width:375px){
+    .multi_box_wrap .inner-text-single p {
+      font-size: 15px;
+     line-height: 23px !important;
+  }
+    .multi_box_wrap h3 {
+      font-size: 15px !important;
+      line-height: 1 !important;
+  }
+    }
+    /****** css for mva page **********/
+    .growthl-home-new .banner-cta.main-cta {
+      margin: 0 0 0  !important;
+    }
+    .mva-left-content-spacing h1 + p {
+      margin: 0 0 24px !important;
+    }
+  
+    .mva-left-content-spacing .banner-cta.main-cta a {
+      padding: 15.5px 38px;
+    }
+    .main-banner-class #email-error {
+      /*display: none !important;*/
+    }
+  </style>
+  {#<script type="text/javascript" src="https://ajax.aspnetcdn.com/ajax/jquery.validate/1.14.0/jquery.validate.js"></script>
+  
+  <script>
+  
+  </script>#}
+
+
+
+
+
+  /*! jQuery Validation Plugin - v1.14.0 - 6/30/2015
+ * http://jqueryvalidation.org/
+ * Copyright (c) 2015 JÃ¶rn Zaefferer; Licensed MIT */
+{#!function(a){"function"==typeof define&&define.amd?define(["jquery"],a):a(jQuery)}(function(a){a.extend(a.fn,{validate:function(b){if(!this.length)return void(b&&b.debug&&window.console&&console.warn("Nothing selected, can't validate, returning nothing."));var c=a.data(this[0],"validator");return c?c:(this.attr("novalidate","novalidate"),c=new a.validator(b,this[0]),a.data(this[0],"validator",c),c.settings.onsubmit&&(this.on("click.validate",":submit",function(b){c.settings.submitHandler&&(c.submitButton=b.target),a(this).hasClass("cancel")&&(c.cancelSubmit=!0),void 0!==a(this).attr("formnovalidate")&&(c.cancelSubmit=!0)}),this.on("submit.validate",function(b){function d(){var d,e;return c.settings.submitHandler?(c.submitButton&&(d=a("<input type='hidden'/>").attr("name",c.submitButton.name).val(a(c.submitButton).val()).appendTo(c.currentForm)),e=c.settings.submitHandler.call(c,c.currentForm,b),c.submitButton&&d.remove(),void 0!==e?e:!1):!0}return c.settings.debug&&b.preventDefault(),c.cancelSubmit?(c.cancelSubmit=!1,d()):c.form()?c.pendingRequest?(c.formSubmitted=!0,!1):d():(c.focusInvalid(),!1)})),c)},valid:function(){var b,c,d;return a(this[0]).is("form")?b=this.validate().form():(d=[],b=!0,c=a(this[0].form).validate(),this.each(function(){b=c.element(this)&&b,d=d.concat(c.errorList)}),c.errorList=d),b},rules:function(b,c){var d,e,f,g,h,i,j=this[0];if(b)switch(d=a.data(j.form,"validator").settings,e=d.rules,f=a.validator.staticRules(j),b){case"add":a.extend(f,a.validator.normalizeRule(c)),delete f.messages,e[j.name]=f,c.messages&&(d.messages[j.name]=a.extend(d.messages[j.name],c.messages));break;case"remove":return c?(i={},a.each(c.split(/\s/),function(b,c){i[c]=f[c],delete f[c],"required"===c&&a(j).removeAttr("aria-required")}),i):(delete e[j.name],f)}return g=a.validator.normalizeRules(a.extend({},a.validator.classRules(j),a.validator.attributeRules(j),a.validator.dataRules(j),a.validator.staticRules(j)),j),g.required&&(h=g.required,delete g.required,g=a.extend({required:h},g),a(j).attr("aria-required","true")),g.remote&&(h=g.remote,delete g.remote,g=a.extend(g,{remote:h})),g}}),a.extend(a.expr[":"],{blank:function(b){return!a.trim(""+a(b).val())},filled:function(b){return!!a.trim(""+a(b).val())},unchecked:function(b){return!a(b).prop("checked")}}),a.validator=function(b,c){this.settings=a.extend(!0,{},a.validator.defaults,b),this.currentForm=c,this.init()},a.validator.format=function(b,c){return 1===arguments.length?function(){var c=a.makeArray(arguments);return c.unshift(b),a.validator.format.apply(this,c)}:(arguments.length>2&&c.constructor!==Array&&(c=a.makeArray(arguments).slice(1)),c.constructor!==Array&&(c=[c]),a.each(c,function(a,c){b=b.replace(new RegExp("\\{"+a+"\\}","g"),function(){return c})}),b)},a.extend(a.validator,{defaults:{messages:{},groups:{},rules:{},errorClass:"error",validClass:"valid",errorElement:"label",focusCleanup:!1,focusInvalid:!0,errorContainer:a([]),errorLabelContainer:a([]),onsubmit:!0,ignore:":hidden",ignoreTitle:!1,onfocusin:function(a){this.lastActive=a,this.settings.focusCleanup&&(this.settings.unhighlight&&this.settings.unhighlight.call(this,a,this.settings.errorClass,this.settings.validClass),this.hideThese(this.errorsFor(a)))},onfocusout:function(a){this.checkable(a)||!(a.name in this.submitted)&&this.optional(a)||this.element(a)},onkeyup:function(b,c){var d=[16,17,18,20,35,36,37,38,39,40,45,144,225];9===c.which&&""===this.elementValue(b)||-1!==a.inArray(c.keyCode,d)||(b.name in this.submitted||b===this.lastElement)&&this.element(b)},onclick:function(a){a.name in this.submitted?this.element(a):a.parentNode.name in this.submitted&&this.element(a.parentNode)},highlight:function(b,c,d){"radio"===b.type?this.findByName(b.name).addClass(c).removeClass(d):a(b).addClass(c).removeClass(d)},unhighlight:function(b,c,d){"radio"===b.type?this.findByName(b.name).removeClass(c).addClass(d):a(b).removeClass(c).addClass(d)}},setDefaults:function(b){a.extend(a.validator.defaults,b)},messages:{required:"This field is required.",remote:"Please fix this field.",email:"Please enter a valid email address.",url:"Please enter a valid URL.",date:"Please enter a valid date.",dateISO:"Please enter a valid date ( ISO ).",number:"Please enter a valid number.",digits:"Please enter only digits.",creditcard:"Please enter a valid credit card number.",equalTo:"Please enter the same value again.",maxlength:a.validator.format("Please enter no more than {0} characters."),minlength:a.validator.format("Please enter at least {0} characters."),rangelength:a.validator.format("Please enter a value between {0} and {1} characters long."),range:a.validator.format("Please enter a value between {0} and {1}."),max:a.validator.format("Please enter a value less than or equal to {0}."),min:a.validator.format("Please enter a value greater than or equal to {0}.")},autoCreateRanges:!1,prototype:{init:function(){function b(b){var c=a.data(this.form,"validator"),d="on"+b.type.replace(/^validate/,""),e=c.settings;e[d]&&!a(this).is(e.ignore)&&e[d].call(c,this,b)}this.labelContainer=a(this.settings.errorLabelContainer),this.errorContext=this.labelContainer.length&&this.labelContainer||a(this.currentForm),this.containers=a(this.settings.errorContainer).add(this.settings.errorLabelContainer),this.submitted={},this.valueCache={},this.pendingRequest=0,this.pending={},this.invalid={},this.reset();var c,d=this.groups={};a.each(this.settings.groups,function(b,c){"string"==typeof c&&(c=c.split(/\s/)),a.each(c,function(a,c){d[c]=b})}),c=this.settings.rules,a.each(c,function(b,d){c[b]=a.validator.normalizeRule(d)}),a(this.currentForm).on("focusin.validate focusout.validate keyup.validate",":text, [type='password'], [type='file'], select, textarea, [type='number'], [type='search'], [type='tel'], [type='url'], [type='email'], [type='datetime'], [type='date'], [type='month'], [type='week'], [type='time'], [type='datetime-local'], [type='range'], [type='color'], [type='radio'], [type='checkbox']",b).on("click.validate","select, option, [type='radio'], [type='checkbox']",b),this.settings.invalidHandler&&a(this.currentForm).on("invalid-form.validate",this.settings.invalidHandler),a(this.currentForm).find("[required], [data-rule-required], .required").attr("aria-required","true")},form:function(){return this.checkForm(),a.extend(this.submitted,this.errorMap),this.invalid=a.extend({},this.errorMap),this.valid()||a(this.currentForm).triggerHandler("invalid-form",[this]),this.showErrors(),this.valid()},checkForm:function(){this.prepareForm();for(var a=0,b=this.currentElements=this.elements();b[a];a++)this.check(b[a]);return this.valid()},element:function(b){var c=this.clean(b),d=this.validationTargetFor(c),e=!0;return this.lastElement=d,void 0===d?delete this.invalid[c.name]:(this.prepareElement(d),this.currentElements=a(d),e=this.check(d)!==!1,e?delete this.invalid[d.name]:this.invalid[d.name]=!0),a(b).attr("aria-invalid",!e),this.numberOfInvalids()||(this.toHide=this.toHide.add(this.containers)),this.showErrors(),e},showErrors:function(b){if(b){a.extend(this.errorMap,b),this.errorList=[];for(var c in b)this.errorList.push({message:b[c],element:this.findByName(c)[0]});this.successList=a.grep(this.successList,function(a){return!(a.name in b)})}this.settings.showErrors?this.settings.showErrors.call(this,this.errorMap,this.errorList):this.defaultShowErrors()},resetForm:function(){a.fn.resetForm&&a(this.currentForm).resetForm(),this.submitted={},this.lastElement=null,this.prepareForm(),this.hideErrors();var b,c=this.elements().removeData("previousValue").removeAttr("aria-invalid");if(this.settings.unhighlight)for(b=0;c[b];b++)this.settings.unhighlight.call(this,c[b],this.settings.errorClass,"");else c.removeClass(this.settings.errorClass)},numberOfInvalids:function(){return this.objectLength(this.invalid)},objectLength:function(a){var b,c=0;for(b in a)c++;return c},hideErrors:function(){this.hideThese(this.toHide)},hideThese:function(a){a.not(this.containers).text(""),this.addWrapper(a).hide()},valid:function(){return 0===this.size()},size:function(){return this.errorList.length},focusInvalid:function(){if(this.settings.focusInvalid)try{a(this.findLastActive()||this.errorList.length&&this.errorList[0].element||[]).filter(":visible").focus().trigger("focusin")}catch(b){}},findLastActive:function(){var b=this.lastActive;return b&&1===a.grep(this.errorList,function(a){return a.element.name===b.name}).length&&b},elements:function(){var b=this,c={};return a(this.currentForm).find("input, select, textarea").not(":submit, :reset, :image, :disabled").not(this.settings.ignore).filter(function(){return!this.name&&b.settings.debug&&window.console&&console.error("%o has no name assigned",this),this.name in c||!b.objectLength(a(this).rules())?!1:(c[this.name]=!0,!0)})},clean:function(b){return a(b)[0]},errors:function(){var b=this.settings.errorClass.split(" ").join(".");return a(this.settings.errorElement+"."+b,this.errorContext)},reset:function(){this.successList=[],this.errorList=[],this.errorMap={},this.toShow=a([]),this.toHide=a([]),this.currentElements=a([])},prepareForm:function(){this.reset(),this.toHide=this.errors().add(this.containers)},prepareElement:function(a){this.reset(),this.toHide=this.errorsFor(a)},elementValue:function(b){var c,d=a(b),e=b.type;return"radio"===e||"checkbox"===e?this.findByName(b.name).filter(":checked").val():"number"===e&&"undefined"!=typeof b.validity?b.validity.badInput?!1:d.val():(c=d.val(),"string"==typeof c?c.replace(/\r/g,""):c)},check:function(b){b=this.validationTargetFor(this.clean(b));var c,d,e,f=a(b).rules(),g=a.map(f,function(a,b){return b}).length,h=!1,i=this.elementValue(b);for(d in f){e={method:d,parameters:f[d]};try{if(c=a.validator.methods[d].call(this,i,b,e.parameters),"dependency-mismatch"===c&&1===g){h=!0;continue}if(h=!1,"pending"===c)return void(this.toHide=this.toHide.not(this.errorsFor(b)));if(!c)return this.formatAndAdd(b,e),!1}catch(j){throw this.settings.debug&&window.console&&console.log("Exception occurred when checking element "+b.id+", check the '"+e.method+"' method.",j),j instanceof TypeError&&(j.message+=".  Exception occurred when checking element "+b.id+", check the '"+e.method+"' method."),j}}if(!h)return this.objectLength(f)&&this.successList.push(b),!0},customDataMessage:function(b,c){return a(b).data("msg"+c.charAt(0).toUpperCase()+c.substring(1).toLowerCase())||a(b).data("msg")},customMessage:function(a,b){var c=this.settings.messages[a];return c&&(c.constructor===String?c:c[b])},findDefined:function(){for(var a=0;a<arguments.length;a++)if(void 0!==arguments[a])return arguments[a];return void 0},defaultMessage:function(b,c){return this.findDefined(this.customMessage(b.name,c),this.customDataMessage(b,c),!this.settings.ignoreTitle&&b.title||void 0,a.validator.messages[c],"<strong>Warning: No message defined for "+b.name+"</strong>")},formatAndAdd:function(b,c){var d=this.defaultMessage(b,c.method),e=/\$?\{(\d+)\}/g;"function"==typeof d?d=d.call(this,c.parameters,b):e.test(d)&&(d=a.validator.format(d.replace(e,"{$1}"),c.parameters)),this.errorList.push({message:d,element:b,method:c.method}),this.errorMap[b.name]=d,this.submitted[b.name]=d},addWrapper:function(a){return this.settings.wrapper&&(a=a.add(a.parent(this.settings.wrapper))),a},defaultShowErrors:function(){var a,b,c;for(a=0;this.errorList[a];a++)c=this.errorList[a],this.settings.highlight&&this.settings.highlight.call(this,c.element,this.settings.errorClass,this.settings.validClass),this.showLabel(c.element,c.message);if(this.errorList.length&&(this.toShow=this.toShow.add(this.containers)),this.settings.success)for(a=0;this.successList[a];a++)this.showLabel(this.successList[a]);if(this.settings.unhighlight)for(a=0,b=this.validElements();b[a];a++)this.settings.unhighlight.call(this,b[a],this.settings.errorClass,this.settings.validClass);this.toHide=this.toHide.not(this.toShow),this.hideErrors(),this.addWrapper(this.toShow).show()},validElements:function(){return this.currentElements.not(this.invalidElements())},invalidElements:function(){return a(this.errorList).map(function(){return this.element})},showLabel:function(b,c){var d,e,f,g=this.errorsFor(b),h=this.idOrName(b),i=a(b).attr("aria-describedby");g.length?(g.removeClass(this.settings.validClass).addClass(this.settings.errorClass),g.html(c)):(g=a("<"+this.settings.errorElement+">").attr("id",h+"-error").addClass(this.settings.errorClass).html(c||""),d=g,this.settings.wrapper&&(d=g.hide().show().wrap("<"+this.settings.wrapper+"/>").parent()),this.labelContainer.length?this.labelContainer.append(d):this.settings.errorPlacement?this.settings.errorPlacement(d,a(b)):d.insertAfter(b),g.is("label")?g.attr("for",h):0===g.parents("label[for='"+h+"']").length&&(f=g.attr("id").replace(/(:|\.|\[|\]|\$)/g,"\\$1"),i?i.match(new RegExp("\\b"+f+"\\b"))||(i+=" "+f):i=f,a(b).attr("aria-describedby",i),e=this.groups[b.name],e&&a.each(this.groups,function(b,c){c===e&&a("[name='"+b+"']",this.currentForm).attr("aria-describedby",g.attr("id"))}))),!c&&this.settings.success&&(g.text(""),"string"==typeof this.settings.success?g.addClass(this.settings.success):this.settings.success(g,b)),this.toShow=this.toShow.add(g)},errorsFor:function(b){var c=this.idOrName(b),d=a(b).attr("aria-describedby"),e="label[for='"+c+"'], label[for='"+c+"'] *";return d&&(e=e+", #"+d.replace(/\s+/g,", #")),this.errors().filter(e)},idOrName:function(a){return this.groups[a.name]||(this.checkable(a)?a.name:a.id||a.name)},validationTargetFor:function(b){return this.checkable(b)&&(b=this.findByName(b.name)),a(b).not(this.settings.ignore)[0]},checkable:function(a){return/radio|checkbox/i.test(a.type)},findByName:function(b){return a(this.currentForm).find("[name='"+b+"']")},getLength:function(b,c){switch(c.nodeName.toLowerCase()){case"select":return a("option:selected",c).length;case"input":if(this.checkable(c))return this.findByName(c.name).filter(":checked").length}return b.length},depend:function(a,b){return this.dependTypes[typeof a]?this.dependTypes[typeof a](a,b):!0},dependTypes:{"boolean":function(a){return a},string:function(b,c){return!!a(b,c.form).length},"function":function(a,b){return a(b)}},optional:function(b){var c=this.elementValue(b);return!a.validator.methods.required.call(this,c,b)&&"dependency-mismatch"},startRequest:function(a){this.pending[a.name]||(this.pendingRequest++,this.pending[a.name]=!0)},stopRequest:function(b,c){this.pendingRequest--,this.pendingRequest<0&&(this.pendingRequest=0),delete this.pending[b.name],c&&0===this.pendingRequest&&this.formSubmitted&&this.form()?(a(this.currentForm).submit(),this.formSubmitted=!1):!c&&0===this.pendingRequest&&this.formSubmitted&&(a(this.currentForm).triggerHandler("invalid-form",[this]),this.formSubmitted=!1)},previousValue:function(b){return a.data(b,"previousValue")||a.data(b,"previousValue",{old:null,valid:!0,message:this.defaultMessage(b,"remote")})},destroy:function(){this.resetForm(),a(this.currentForm).off(".validate").removeData("validator")}},classRuleSettings:{required:{required:!0},email:{email:!0},url:{url:!0},date:{date:!0},dateISO:{dateISO:!0},number:{number:!0},digits:{digits:!0},creditcard:{creditcard:!0}},addClassRules:function(b,c){b.constructor===String?this.classRuleSettings[b]=c:a.extend(this.classRuleSettings,b)},classRules:function(b){var c={},d=a(b).attr("class");return d&&a.each(d.split(" "),function(){this in a.validator.classRuleSettings&&a.extend(c,a.validator.classRuleSettings[this])}),c},normalizeAttributeRule:function(a,b,c,d){/min|max/.test(c)&&(null===b||/number|range|text/.test(b))&&(d=Number(d),isNaN(d)&&(d=void 0)),d||0===d?a[c]=d:b===c&&"range"!==b&&(a[c]=!0)},attributeRules:function(b){var c,d,e={},f=a(b),g=b.getAttribute("type");for(c in a.validator.methods)"required"===c?(d=b.getAttribute(c),""===d&&(d=!0),d=!!d):d=f.attr(c),this.normalizeAttributeRule(e,g,c,d);return e.maxlength&&/-1|2147483647|524288/.test(e.maxlength)&&delete e.maxlength,e},dataRules:function(b){var c,d,e={},f=a(b),g=b.getAttribute("type");for(c in a.validator.methods)d=f.data("rule"+c.charAt(0).toUpperCase()+c.substring(1).toLowerCase()),this.normalizeAttributeRule(e,g,c,d);return e},staticRules:function(b){var c={},d=a.data(b.form,"validator");return d.settings.rules&&(c=a.validator.normalizeRule(d.settings.rules[b.name])||{}),c},normalizeRules:function(b,c){return a.each(b,function(d,e){if(e===!1)return void delete b[d];if(e.param||e.depends){var f=!0;switch(typeof e.depends){case"string":f=!!a(e.depends,c.form).length;break;case"function":f=e.depends.call(c,c)}f?b[d]=void 0!==e.param?e.param:!0:delete b[d]}}),a.each(b,function(d,e){b[d]=a.isFunction(e)?e(c):e}),a.each(["minlength","maxlength"],function(){b[this]&&(b[this]=Number(b[this]))}),a.each(["rangelength","range"],function(){var c;b[this]&&(a.isArray(b[this])?b[this]=[Number(b[this][0]),Number(b[this][1])]:"string"==typeof b[this]&&(c=b[this].replace(/[\[\]]/g,"").split(/[\s,]+/),b[this]=[Number(c[0]),Number(c[1])]))}),a.validator.autoCreateRanges&&(null!=b.min&&null!=b.max&&(b.range=[b.min,b.max],delete b.min,delete b.max),null!=b.minlength&&null!=b.maxlength&&(b.rangelength=[b.minlength,b.maxlength],delete b.minlength,delete b.maxlength)),b},normalizeRule:function(b){if("string"==typeof b){var c={};a.each(b.split(/\s/),function(){c[this]=!0}),b=c}return b},addMethod:function(b,c,d){a.validator.methods[b]=c,a.validator.messages[b]=void 0!==d?d:a.validator.messages[b],c.length<3&&a.validator.addClassRules(b,a.validator.normalizeRule(b))},methods:{required:function(b,c,d){if(!this.depend(d,c))return"dependency-mismatch";if("select"===c.nodeName.toLowerCase()){var e=a(c).val();return e&&e.length>0}return this.checkable(c)?this.getLength(b,c)>0:b.length>0},email:function(a,b){return this.optional(b)||/^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/.test(a)},url:function(a,b){return this.optional(b)||/^(?:(?:(?:https?|ftp):)?\/\/)(?:\S+(?::\S*)?@)?(?:(?!(?:10|127)(?:\.\d{1,3}){3})(?!(?:169\.254|192\.168)(?:\.\d{1,3}){2})(?!172\.(?:1[6-9]|2\d|3[0-1])(?:\.\d{1,3}){2})(?:[1-9]\d?|1\d\d|2[01]\d|22[0-3])(?:\.(?:1?\d{1,2}|2[0-4]\d|25[0-5])){2}(?:\.(?:[1-9]\d?|1\d\d|2[0-4]\d|25[0-4]))|(?:(?:[a-z\u00a1-\uffff0-9]-*)*[a-z\u00a1-\uffff0-9]+)(?:\.(?:[a-z\u00a1-\uffff0-9]-*)*[a-z\u00a1-\uffff0-9]+)*(?:\.(?:[a-z\u00a1-\uffff]{2,})).?)(?::\d{2,5})?(?:[/?#]\S*)?$/i.test(a)},date:function(a,b){return this.optional(b)||!/Invalid|NaN/.test(new Date(a).toString())},dateISO:function(a,b){return this.optional(b)||/^\d{4}[\/\-](0?[1-9]|1[012])[\/\-](0?[1-9]|[12][0-9]|3[01])$/.test(a)},number:function(a,b){return this.optional(b)||/^(?:-?\d+|-?\d{1,3}(?:,\d{3})+)?(?:\.\d+)?$/.test(a)},digits:function(a,b){return this.optional(b)||/^\d+$/.test(a)},creditcard:function(a,b){if(this.optional(b))return"dependency-mismatch";if(/[^0-9 \-]+/.test(a))return!1;var c,d,e=0,f=0,g=!1;if(a=a.replace(/\D/g,""),a.length<13||a.length>19)return!1;for(c=a.length-1;c>=0;c--)d=a.charAt(c),f=parseInt(d,10),g&&(f*=2)>9&&(f-=9),e+=f,g=!g;return e%10===0},minlength:function(b,c,d){var e=a.isArray(b)?b.length:this.getLength(b,c);return this.optional(c)||e>=d},maxlength:function(b,c,d){var e=a.isArray(b)?b.length:this.getLength(b,c);return this.optional(c)||d>=e},rangelength:function(b,c,d){var e=a.isArray(b)?b.length:this.getLength(b,c);return this.optional(c)||e>=d[0]&&e<=d[1]},min:function(a,b,c){return this.optional(b)||a>=c},max:function(a,b,c){return this.optional(b)||c>=a},range:function(a,b,c){return this.optional(b)||a>=c[0]&&a<=c[1]},equalTo:function(b,c,d){var e=a(d);return this.settings.onfocusout&&e.off(".validate-equalTo").on("blur.validate-equalTo",function(){a(c).valid()}),b===e.val()},remote:function(b,c,d){if(this.optional(c))return"dependency-mismatch";var e,f,g=this.previousValue(c);return this.settings.messages[c.name]||(this.settings.messages[c.name]={}),g.originalMessage=this.settings.messages[c.name].remote,this.settings.messages[c.name].remote=g.message,d="string"==typeof d&&{url:d}||d,g.old===b?g.valid:(g.old=b,e=this,this.startRequest(c),f={},f[c.name]=b,a.ajax(a.extend(!0,{mode:"abort",port:"validate"+c.name,dataType:"json",data:f,context:e.currentForm,success:function(d){var f,h,i,j=d===!0||"true"===d;e.settings.messages[c.name].remote=g.originalMessage,j?(i=e.formSubmitted,e.prepareElement(c),e.formSubmitted=i,e.successList.push(c),delete e.invalid[c.name],e.showErrors()):(f={},h=d||e.defaultMessage(c,"remote"),f[c.name]=g.message=a.isFunction(h)?h(b):h,e.invalid[c.name]=!0,e.showErrors(f)),g.valid=j,e.stopRequest(c,j)}},d)),"pending")}}});var b,c={};a.ajaxPrefilter?a.ajaxPrefilter(function(a,b,d){var e=a.port;"abort"===a.mode&&(c[e]&&c[e].abort(),c[e]=d)}):(b=a.ajax,a.ajax=function(d){var e=("mode"in d?d:a.ajaxSettings).mode,f=("port"in d?d:a.ajaxSettings).port;return"abort"===e?(c[f]&&c[f].abort(),c[f]=b.apply(this,arguments),c[f]):b.apply(this,arguments)})});
+
+{#$(document).ready(function(){
+
+
+  setTimeout(function(){
+    console.log("ok"+$('.hs_select_state input').html());
+    $('.select-state-outer').html($('.hs_select_state .input').html());
+    $('.select-state-outer option:first').prop('selected', true).change();
+    $('.area-of-practice').html($('.hs_area_of_practice_aop_ .input').html());
+
+
+    $(".area-of-practice input:checkbox").change(function() {
+      if($(this).is(':checked')) {
+        var a = $(this).val();
+    //    console.log("aaaa"+a);
+
+        $(".hidden-form .hs_area_of_practice_aop_ ").find('input').each(function()
+                                                                        {
+
+          var b =  $(this).val();
+          // console.log("bbbbb"+b);
+          if(a == b)
+          {
+            //  console.log("matched");
+            $(this).addClass('yy');
+            $(this).prop('checked', true).change();
+            $(this).attr('checked','checked').change();
+            $(this).attr("checked",true).change();
+          }
+        });
+      }
+      // });
+    });
+    $('.form-main-sec .select-state-outer select').change(function() {
+      var aa = $(this).val();
+     // console.log("select"+aa);
+      $('.hidden-form .hs_select_state  select').find('option').each(function()
+                                                                     {
+        //console.log("select2"+$(this).val());
+        if( $(this).text() == aa)
+        {
+          $(this).prop('selected', true).change();
+          $(this).attr('selected', 'selected').change();
+        }
+      });
+    });
+    $('.form-main-sec .how_many_leads').change(function() {
+      var aa = $(this).val();
+    //  console.log("select"+aa);
+      $('.hidden-form .hs_how_many_leads_do_you_currently_purchase_each_month_  select').find('option').each(function()
+                                                                                                             {
+         // console.log("select2"+$(this).val());
+        if( $(this).text() == aa)
+        {
+          $(this).prop('selected', true).change();
+          $(this).attr('selected', 'selected').change();
+        }
+      });
+    });
+
+  }, 1000);
+
+  const form = document.getElementById('register-form');
+  form.addEventListener('keypress', function(e) {
+    if (e.keyCode === 13) {
+      e.preventDefault();
+    }
+  });
+   $.validator.addMethod('noemail', function (value) {
+      return /^([\w-.]+@(?!gmail\.com)(?!yahoo\.com)(?!outlook\.com)(?!hotmail\.com)(?!mail\.ru)(?!yandex\.ru)(?!mail\.com)([\w-]+.)+[\w-]{2,4})?$/.test(value);
+    }, 'Free email addresses are not allowed.');
+
+  $.validator.addMethod('customphone', function (value, element) {
+    return this.optional(element) || /^[()\.\- ]{0,}[0-9]{3}[\(\)\.\- ]{0,}[0-9]{3}[\(\)\.\- ]{0,}[0-9]{4}[\(\)\.\- ]{0,}$/.test(value);
+  }, "Please enter a valid phone number");
+
+  $.validator.addMethod("alpha", function(value, element){
+    return this.optional(element) || value == value.match(/^[a-zA-Z\s]+$/);
+
+  }, "Alphabetic characters only");
+
+  /** Phone Pattern **/
+  $('#tel').keyup(function (e) {
+    var ph = this.value.replace(/\D/g, '').substring(0, 10);
+    var deleteKey = (e.keyCode == 8 || e.keyCode == 46);
+    var len = ph.length;
+    if (len == 0) {
+      ph = ph;
+    } else if (len < 3) {
+      ph = '(' + ph;
+    } else if (len == 3) {
+      ph = '(' + ph + (deleteKey ? '' : ') ');
+    } else if (len < 6) {
+      ph = '(' + ph.substring(0, 3) + ') ' + ph.substring(3, 6);
+    } else if (len == 6) {
+      ph ='(' + ph.substring(0, 3) + ') ' + ph.substring(3, 6) + (deleteKey ? '' : '-');
+    } else {
+      ph ='(' + ph.substring(0, 3) + ') ' + ph.substring(3, 6) + '-' + ph.substring(6, 10);
+    }
+    this.value = ph;
+  });
+
+  /** Keyup Validation **/
+  $('.workemail').keyup(function (e) {
+      $('.hidden-form .hs_email input').val( $(this).val()).change();
+    });
+  /*$('.workemail').keyup(function (e) {
+
+    var email = $('.workemail').val();
+    console.log("emaill"+email);
+    if(email== '')
+    {
+      console.log("okk");
+      //    $('#workemail-errorr').text($('.hs_email input').parent().next().find('.hs-error-msg').text());
+      $('#workemail-errorr').show();
+    }
+    $('.hidden-form .hs_email input').val( $(this).val()).change();
+    console.log("email"+email);
+
+    if((email.includes(".")) && (email.includes("@")))
+    {
+      $('#email-error').hide();
+      // if (/^([\w-.]+@(?!gmail\.com)(?!yahoo\.com)(?!outlook\.com)(?!hotmail\.com)(?!mail\.ru)(?!yandex\.ru)(?!mail\.com)([\w-]+.)+[\w-]{2,4})?$/.test(email)) 
+      //  {
+      $('.hidden-form .hs_email input').val( $(this).val()).change();
+      setTimeout(function() {
+        if($('.hs_email input').hasClass('error'))
+        {
+          console.log("errorr");
+          $('#workemail-errorr').text($('.hs_email input').parent().next().find('.hs-error-msg').text());
+          $('#workemail-errorr').show();
+        }
+        else
+        {
+          console.log("eeee"+email);
+          var emaill = $('.workemail').val();
+          //  if (/^([\w-.]+@(?!gmail\.com)(?!yahoo\.com)(?!outlook\.com)(?!hotmail\.com)(?!mail\.ru)(?!yandex\.ru)(?!mail\.com)([\w-]+.)+[\w-]{2,4})?$/.test(emaill)) 
+          //  {
+          console.log("correct");
+          $('.book-a-demo').hide();
+          $('#register-form-outer').slideDown();  
+          $('#workemail-errorr').hide();
+        }
+      }, 1000);
+    }
+  });*/
+
+  /** Button Validation **/
+   $('.book-a-demo').click(function (e) {
+      $('.hidden-form .hs_email input').val( $(this).val()).change();
+    });
+ /* $('.book-a-demo').click(function (e) {
+    var email = $('.workemail').val();
+    $('.hidden-form .hs_email input').val( $('.workemail').val()).change();
+    console.log("email"+email);
+    if($('.workemail').val() == '')
+    {
+      $('#workemail-errorr').show();
+    }
+    if((email.includes(".")) && (email.includes("@")))
+    {
+
+      // if (/^([\w-.]+@(?!gmail\.com)(?!yahoo\.com)(?!outlook\.com)(?!hotmail\.com)(?!mail\.ru)(?!yandex\.ru)(?!mail\.com)([\w-]+.)+[\w-]{2,4})?$/.test(email)) 
+      // {
+      $('.hidden-form .hs_email input').val( $(this).val()).change();
+      setTimeout(function() {
+        if($('.hs_email input').hasClass('error'))
+        {
+          console.log("errorr");
+          $('#workemail-errorr').text($('.hs_email input').parent().next().find('.hs-error-msg').text());
+          $('#workemail-errorr').show();
+        }
+        else
+        {
+          console.log("eeee"+email);
+          var emaill = $('.workemail').val();
+          // if (/^([\w-.]+@(?!gmail\.com)(?!yahoo\.com)(?!outlook\.com)(?!hotmail\.com)(?!mail\.ru)(?!yandex\.ru)(?!mail\.com)([\w-]+.)+[\w-]{2,4})?$/.test(emaill)) 
+          //  {
+          console.log("correct");
+          $('.book-a-demo').hide();
+          $('#register-form-outer').slideDown();  
+          $('#workemail-errorr').hide();
+        }
+      }, 1000);
+    }
+  });*/
+
+  /** Form Submission **/
+  $("#register-form").validate({
+    rules: {
+      //firstname: "required",
+      //  lastname: "required",    
+      firstname:{               //email is corresponding input name
+        required: true,
+        alpha: true
+      }, 
+      lastname:{               //email is corresponding input name
+        required: true,
+        alpha: true
+      },
+      phone: {               //email is corresponding input name
+        required: true,
+      },   
+      how_many_leads:
+      {
+        required: true,
+      },
+      select_state:
+      {
+        required: true,
+      },
+      workemail: {               //email is corresponding input name
+       required: true,
+          email: true,
+          noemail: true,
+      },   
+      area_of_practice_aop_:
+      {
+        required: true,
+      }
+      /* companyname: "required",  
+        LEGAL_CONSENTT: "required",*/
+    },
+    messages: {
+      firstname: {               //email is corresponding input name
+        required: "Please complete this required field.",
+        alpha: "Please enter alphabetic characters only."
+      },  
+      lastname: {               //email is corresponding input name
+        required: "Please complete this required field.",
+        alpha: "Please enter alphabetic characters only."
+      },  
+      phone: {               //email is corresponding input name
+        required: "Please complete this required field.",
+      },  
+      select_state:
+      {
+        required: "Please complete this required field.",
+      },
+      how_many_leads:
+      {
+        required: "Please complete this required field.",
+      },
+      /*  teamsizee:
+        {
+          required: "Please complete this required field.",
+        },
+        companyname: "Please complete this required field.", */
+      workemail: {
+        required: "Please complete this required field.",
+        email: "Email must be formatted correctly.",
+        noemail: "Free email addresses are not allowed.",
+      },  
+      area_of_practice_aop_: "Please select at least one option.", 
+
+    },
+    errorPlacement: function(error, element) 
+    {
+      if ( element.is(":radio") ) 
+      {
+        error.appendTo( element.parents('.form-group') );
+      }
+      if ( element.is(":checkbox") ) 
+      {
+        error.appendTo( element.parents('.form-group')  );
+      }
+      else 
+      { // This is the default behavior 
+        error.insertAfter( element );
+      }
+    },
+    submitHandler: function(form) {
+      // form.submit();
+      var firstname = $('.firstname').val();
+      var lastname = $('.lastname').val();
+      var phone = $('.phone').val();
+      phone = phone.replace("(,)","");
+      var workemail = $('.workemail').val();
+      var companyname = $('.companyname').val();
+      console.log("ffffffff    "+$('.how_many_leads').val() + "dwew"+ $('.select_state').val());
+
+      console.log("fffffffffggggggg.  "+firstname+  lastname+  phone+   workemail +  companyname);
+      $('.hidden-form .hs_firstname input').addClass("ok");
+      $('.hidden-form .hs_firstname input').val(firstname).change();
+      $('.hidden-form .hs_lastname input').val(lastname).change();
+      $('.hidden-form .hs_email input').val(workemail).change();
+      $('.hidden-form .hs_phone input').val(phone).change();
+      console.log("workemail"+workemail);
+      if(workemail == '')
+      {
+        $('#workemail-errorr').show();
+      }
+      else
+      {
+        setTimeout(function() {
+
+          if ($('#workemail-errorr').is(':visible'))
+          {
+          //  $('#workemail-errorr').show();
+          }
+          else
+          {
+            console.log("ookk");
+            setTimeout(function(){
+             // $('.hidden-form .hs_submit input').trigger('click');
+              if($('.growthl-meeting-form').hasClass('show_metting_popup'))
+              {
+                $('.growthl-meeting-form #register-form').css('display','none');
+              //  $('.growthl-meeting-form .thanks-msg').css('display','block');
+                $('.growthl-meeting-form .meeting-form-inner').css('display','block');
+                $('body').addClass('open-metting-popup');
+                console.log("without-submission");
+                $('.hidden-form .hs_submit input').trigger('click');
+              }
+              else
+              {
+                console.log("with-submission");
+               $('.hidden-form .hs_submit input').trigger('click');
+              }
+              /*if($('.team_size').hasClass('redirect-link'))
+              {
+                setTimeout(function() {
+                  if(($('#register-form-outer .how_many_leads').val() == "1-500") )
+                  {
+                    window.location.href = 'https://growth.legal/meeting-page?hs_preview=JHfZhqlI-101825878955';
+                  }
+                  else
+                  {
+                  }
+                }, 1000);    
+              }*/
+            }, 1000);
+          }
+        }, 1000);
+      }
+    }
+
+  });
+});
+
+window.addEventListener("message", function(event) {
+  if(event.data.type === 'hsFormCallback' && event.data.eventName === 'onFormSubmit') {
+    var emailField = event.data.data.find(function (field) {
+        console.log("emaill");
+        return field.name === "email";
+      });
+      var submittedEmail = emailField.value;
+      window.dataLayer.push({
+        'event': 'hubspot-form-submit',
+        'hs-form-guid': event.data.id,
+        'hs-form-email': submittedEmail,
+      });
+    }
+  
+    if(event.data.type === 'hsFormCallback' && event.data.eventName === 'onFormReady') {
+    var $form = $('form[data-form-id="' + event.data.id + '"]');
+    var $email = $form.find('input[name="email"]');
+    $email.on('change', function(){
+      console.log("val"+$(this).val());
+      setTimeout(function() {
+        if($('.hs_email input').hasClass('error'))
+        {
+          console.log("okk");
+          console.log("error "+$('.hs_email .hs-error-msg').html());
+         $('#workemail-errorr').text($('.hs_email .hs-error-msg').html());
+          if($('#email-error').text()== '')
+          {
+            $('#workemail-errorr').show();
+            
+          }
+          else
+          {
+          $('#workemail-errorr').hide();
+          }
+        }
+        else
+        {
+          $('#workemail-errorr').hide();
+          $('.book-a-demo').hide();
+          $('#register-form-outer').slideDown();  
+        }
+      }, 1500);
+    })
+      
+     /* $email.on('keyup', function(){
+         console.log("valllll"+$(this).val());
+      setTimeout(function() {
+        if($('.hs_email input').hasClass('error'))
+        {
+          console.log("okkkkkkk");
+          console.log("error "+$('.hs_email .hs-error-msg').html());
+         $('#workemail-errorr').text($('.hs_email .hs-error-msg').html());
+          $('#workemail-errorr').show();
+        }
+        else
+        {
+          $('#workemail-errorr').hide();
+          $('.book-a-demo').hide();
+          $('#register-form-outer').slideDown();  
+        }
+      }, 1500);
+         })*/
+  }
+});
+#}
+<script>
+
+    /*! jQuery Validation Plugin - v1.14.0 - 6/30/2015
+ * http://jqueryvalidation.org/
+ * Copyright (c) 2015 JÃ¶rn Zaefferer; Licensed MIT */
+{#!function(a){"function"==typeof define&&define.amd?define(["jquery"],a):a(jQuery)}(function(a){a.extend(a.fn,{validate:function(b){if(!this.length)return void(b&&b.debug&&window.console&&console.warn("Nothing selected, can't validate, returning nothing."));var c=a.data(this[0],"validator");return c?c:(this.attr("novalidate","novalidate"),c=new a.validator(b,this[0]),a.data(this[0],"validator",c),c.settings.onsubmit&&(this.on("click.validate",":submit",function(b){c.settings.submitHandler&&(c.submitButton=b.target),a(this).hasClass("cancel")&&(c.cancelSubmit=!0),void 0!==a(this).attr("formnovalidate")&&(c.cancelSubmit=!0)}),this.on("submit.validate",function(b){function d(){var d,e;return c.settings.submitHandler?(c.submitButton&&(d=a("<input type='hidden'/>").attr("name",c.submitButton.name).val(a(c.submitButton).val()).appendTo(c.currentForm)),e=c.settings.submitHandler.call(c,c.currentForm,b),c.submitButton&&d.remove(),void 0!==e?e:!1):!0}return c.settings.debug&&b.preventDefault(),c.cancelSubmit?(c.cancelSubmit=!1,d()):c.form()?c.pendingRequest?(c.formSubmitted=!0,!1):d():(c.focusInvalid(),!1)})),c)},valid:function(){var b,c,d;return a(this[0]).is("form")?b=this.validate().form():(d=[],b=!0,c=a(this[0].form).validate(),this.each(function(){b=c.element(this)&&b,d=d.concat(c.errorList)}),c.errorList=d),b},rules:function(b,c){var d,e,f,g,h,i,j=this[0];if(b)switch(d=a.data(j.form,"validator").settings,e=d.rules,f=a.validator.staticRules(j),b){case"add":a.extend(f,a.validator.normalizeRule(c)),delete f.messages,e[j.name]=f,c.messages&&(d.messages[j.name]=a.extend(d.messages[j.name],c.messages));break;case"remove":return c?(i={},a.each(c.split(/\s/),function(b,c){i[c]=f[c],delete f[c],"required"===c&&a(j).removeAttr("aria-required")}),i):(delete e[j.name],f)}return g=a.validator.normalizeRules(a.extend({},a.validator.classRules(j),a.validator.attributeRules(j),a.validator.dataRules(j),a.validator.staticRules(j)),j),g.required&&(h=g.required,delete g.required,g=a.extend({required:h},g),a(j).attr("aria-required","true")),g.remote&&(h=g.remote,delete g.remote,g=a.extend(g,{remote:h})),g}}),a.extend(a.expr[":"],{blank:function(b){return!a.trim(""+a(b).val())},filled:function(b){return!!a.trim(""+a(b).val())},unchecked:function(b){return!a(b).prop("checked")}}),a.validator=function(b,c){this.settings=a.extend(!0,{},a.validator.defaults,b),this.currentForm=c,this.init()},a.validator.format=function(b,c){return 1===arguments.length?function(){var c=a.makeArray(arguments);return c.unshift(b),a.validator.format.apply(this,c)}:(arguments.length>2&&c.constructor!==Array&&(c=a.makeArray(arguments).slice(1)),c.constructor!==Array&&(c=[c]),a.each(c,function(a,c){b=b.replace(new RegExp("\\{"+a+"\\}","g"),function(){return c})}),b)},a.extend(a.validator,{defaults:{messages:{},groups:{},rules:{},errorClass:"error",validClass:"valid",errorElement:"label",focusCleanup:!1,focusInvalid:!0,errorContainer:a([]),errorLabelContainer:a([]),onsubmit:!0,ignore:":hidden",ignoreTitle:!1,onfocusin:function(a){this.lastActive=a,this.settings.focusCleanup&&(this.settings.unhighlight&&this.settings.unhighlight.call(this,a,this.settings.errorClass,this.settings.validClass),this.hideThese(this.errorsFor(a)))},onfocusout:function(a){this.checkable(a)||!(a.name in this.submitted)&&this.optional(a)||this.element(a)},onkeyup:function(b,c){var d=[16,17,18,20,35,36,37,38,39,40,45,144,225];9===c.which&&""===this.elementValue(b)||-1!==a.inArray(c.keyCode,d)||(b.name in this.submitted||b===this.lastElement)&&this.element(b)},onclick:function(a){a.name in this.submitted?this.element(a):a.parentNode.name in this.submitted&&this.element(a.parentNode)},highlight:function(b,c,d){"radio"===b.type?this.findByName(b.name).addClass(c).removeClass(d):a(b).addClass(c).removeClass(d)},unhighlight:function(b,c,d){"radio"===b.type?this.findByName(b.name).removeClass(c).addClass(d):a(b).removeClass(c).addClass(d)}},setDefaults:function(b){a.extend(a.validator.defaults,b)},messages:{required:"This field is required.",remote:"Please fix this field.",email:"Please enter a valid email address.",url:"Please enter a valid URL.",date:"Please enter a valid date.",dateISO:"Please enter a valid date ( ISO ).",number:"Please enter a valid number.",digits:"Please enter only digits.",creditcard:"Please enter a valid credit card number.",equalTo:"Please enter the same value again.",maxlength:a.validator.format("Please enter no more than {0} characters."),minlength:a.validator.format("Please enter at least {0} characters."),rangelength:a.validator.format("Please enter a value between {0} and {1} characters long."),range:a.validator.format("Please enter a value between {0} and {1}."),max:a.validator.format("Please enter a value less than or equal to {0}."),min:a.validator.format("Please enter a value greater than or equal to {0}.")},autoCreateRanges:!1,prototype:{init:function(){function b(b){var c=a.data(this.form,"validator"),d="on"+b.type.replace(/^validate/,""),e=c.settings;e[d]&&!a(this).is(e.ignore)&&e[d].call(c,this,b)}this.labelContainer=a(this.settings.errorLabelContainer),this.errorContext=this.labelContainer.length&&this.labelContainer||a(this.currentForm),this.containers=a(this.settings.errorContainer).add(this.settings.errorLabelContainer),this.submitted={},this.valueCache={},this.pendingRequest=0,this.pending={},this.invalid={},this.reset();var c,d=this.groups={};a.each(this.settings.groups,function(b,c){"string"==typeof c&&(c=c.split(/\s/)),a.each(c,function(a,c){d[c]=b})}),c=this.settings.rules,a.each(c,function(b,d){c[b]=a.validator.normalizeRule(d)}),a(this.currentForm).on("focusin.validate focusout.validate keyup.validate",":text, [type='password'], [type='file'], select, textarea, [type='number'], [type='search'], [type='tel'], [type='url'], [type='email'], [type='datetime'], [type='date'], [type='month'], [type='week'], [type='time'], [type='datetime-local'], [type='range'], [type='color'], [type='radio'], [type='checkbox']",b).on("click.validate","select, option, [type='radio'], [type='checkbox']",b),this.settings.invalidHandler&&a(this.currentForm).on("invalid-form.validate",this.settings.invalidHandler),a(this.currentForm).find("[required], [data-rule-required], .required").attr("aria-required","true")},form:function(){return this.checkForm(),a.extend(this.submitted,this.errorMap),this.invalid=a.extend({},this.errorMap),this.valid()||a(this.currentForm).triggerHandler("invalid-form",[this]),this.showErrors(),this.valid()},checkForm:function(){this.prepareForm();for(var a=0,b=this.currentElements=this.elements();b[a];a++)this.check(b[a]);return this.valid()},element:function(b){var c=this.clean(b),d=this.validationTargetFor(c),e=!0;return this.lastElement=d,void 0===d?delete this.invalid[c.name]:(this.prepareElement(d),this.currentElements=a(d),e=this.check(d)!==!1,e?delete this.invalid[d.name]:this.invalid[d.name]=!0),a(b).attr("aria-invalid",!e),this.numberOfInvalids()||(this.toHide=this.toHide.add(this.containers)),this.showErrors(),e},showErrors:function(b){if(b){a.extend(this.errorMap,b),this.errorList=[];for(var c in b)this.errorList.push({message:b[c],element:this.findByName(c)[0]});this.successList=a.grep(this.successList,function(a){return!(a.name in b)})}this.settings.showErrors?this.settings.showErrors.call(this,this.errorMap,this.errorList):this.defaultShowErrors()},resetForm:function(){a.fn.resetForm&&a(this.currentForm).resetForm(),this.submitted={},this.lastElement=null,this.prepareForm(),this.hideErrors();var b,c=this.elements().removeData("previousValue").removeAttr("aria-invalid");if(this.settings.unhighlight)for(b=0;c[b];b++)this.settings.unhighlight.call(this,c[b],this.settings.errorClass,"");else c.removeClass(this.settings.errorClass)},numberOfInvalids:function(){return this.objectLength(this.invalid)},objectLength:function(a){var b,c=0;for(b in a)c++;return c},hideErrors:function(){this.hideThese(this.toHide)},hideThese:function(a){a.not(this.containers).text(""),this.addWrapper(a).hide()},valid:function(){return 0===this.size()},size:function(){return this.errorList.length},focusInvalid:function(){if(this.settings.focusInvalid)try{a(this.findLastActive()||this.errorList.length&&this.errorList[0].element||[]).filter(":visible").focus().trigger("focusin")}catch(b){}},findLastActive:function(){var b=this.lastActive;return b&&1===a.grep(this.errorList,function(a){return a.element.name===b.name}).length&&b},elements:function(){var b=this,c={};return a(this.currentForm).find("input, select, textarea").not(":submit, :reset, :image, :disabled").not(this.settings.ignore).filter(function(){return!this.name&&b.settings.debug&&window.console&&console.error("%o has no name assigned",this),this.name in c||!b.objectLength(a(this).rules())?!1:(c[this.name]=!0,!0)})},clean:function(b){return a(b)[0]},errors:function(){var b=this.settings.errorClass.split(" ").join(".");return a(this.settings.errorElement+"."+b,this.errorContext)},reset:function(){this.successList=[],this.errorList=[],this.errorMap={},this.toShow=a([]),this.toHide=a([]),this.currentElements=a([])},prepareForm:function(){this.reset(),this.toHide=this.errors().add(this.containers)},prepareElement:function(a){this.reset(),this.toHide=this.errorsFor(a)},elementValue:function(b){var c,d=a(b),e=b.type;return"radio"===e||"checkbox"===e?this.findByName(b.name).filter(":checked").val():"number"===e&&"undefined"!=typeof b.validity?b.validity.badInput?!1:d.val():(c=d.val(),"string"==typeof c?c.replace(/\r/g,""):c)},check:function(b){b=this.validationTargetFor(this.clean(b));var c,d,e,f=a(b).rules(),g=a.map(f,function(a,b){return b}).length,h=!1,i=this.elementValue(b);for(d in f){e={method:d,parameters:f[d]};try{if(c=a.validator.methods[d].call(this,i,b,e.parameters),"dependency-mismatch"===c&&1===g){h=!0;continue}if(h=!1,"pending"===c)return void(this.toHide=this.toHide.not(this.errorsFor(b)));if(!c)return this.formatAndAdd(b,e),!1}catch(j){throw this.settings.debug&&window.console&&console.log("Exception occurred when checking element "+b.id+", check the '"+e.method+"' method.",j),j instanceof TypeError&&(j.message+=".  Exception occurred when checking element "+b.id+", check the '"+e.method+"' method."),j}}if(!h)return this.objectLength(f)&&this.successList.push(b),!0},customDataMessage:function(b,c){return a(b).data("msg"+c.charAt(0).toUpperCase()+c.substring(1).toLowerCase())||a(b).data("msg")},customMessage:function(a,b){var c=this.settings.messages[a];return c&&(c.constructor===String?c:c[b])},findDefined:function(){for(var a=0;a<arguments.length;a++)if(void 0!==arguments[a])return arguments[a];return void 0},defaultMessage:function(b,c){return this.findDefined(this.customMessage(b.name,c),this.customDataMessage(b,c),!this.settings.ignoreTitle&&b.title||void 0,a.validator.messages[c],"<strong>Warning: No message defined for "+b.name+"</strong>")},formatAndAdd:function(b,c){var d=this.defaultMessage(b,c.method),e=/\$?\{(\d+)\}/g;"function"==typeof d?d=d.call(this,c.parameters,b):e.test(d)&&(d=a.validator.format(d.replace(e,"{$1}"),c.parameters)),this.errorList.push({message:d,element:b,method:c.method}),this.errorMap[b.name]=d,this.submitted[b.name]=d},addWrapper:function(a){return this.settings.wrapper&&(a=a.add(a.parent(this.settings.wrapper))),a},defaultShowErrors:function(){var a,b,c;for(a=0;this.errorList[a];a++)c=this.errorList[a],this.settings.highlight&&this.settings.highlight.call(this,c.element,this.settings.errorClass,this.settings.validClass),this.showLabel(c.element,c.message);if(this.errorList.length&&(this.toShow=this.toShow.add(this.containers)),this.settings.success)for(a=0;this.successList[a];a++)this.showLabel(this.successList[a]);if(this.settings.unhighlight)for(a=0,b=this.validElements();b[a];a++)this.settings.unhighlight.call(this,b[a],this.settings.errorClass,this.settings.validClass);this.toHide=this.toHide.not(this.toShow),this.hideErrors(),this.addWrapper(this.toShow).show()},validElements:function(){return this.currentElements.not(this.invalidElements())},invalidElements:function(){return a(this.errorList).map(function(){return this.element})},showLabel:function(b,c){var d,e,f,g=this.errorsFor(b),h=this.idOrName(b),i=a(b).attr("aria-describedby");g.length?(g.removeClass(this.settings.validClass).addClass(this.settings.errorClass),g.html(c)):(g=a("<"+this.settings.errorElement+">").attr("id",h+"-error").addClass(this.settings.errorClass).html(c||""),d=g,this.settings.wrapper&&(d=g.hide().show().wrap("<"+this.settings.wrapper+"/>").parent()),this.labelContainer.length?this.labelContainer.append(d):this.settings.errorPlacement?this.settings.errorPlacement(d,a(b)):d.insertAfter(b),g.is("label")?g.attr("for",h):0===g.parents("label[for='"+h+"']").length&&(f=g.attr("id").replace(/(:|\.|\[|\]|\$)/g,"\\$1"),i?i.match(new RegExp("\\b"+f+"\\b"))||(i+=" "+f):i=f,a(b).attr("aria-describedby",i),e=this.groups[b.name],e&&a.each(this.groups,function(b,c){c===e&&a("[name='"+b+"']",this.currentForm).attr("aria-describedby",g.attr("id"))}))),!c&&this.settings.success&&(g.text(""),"string"==typeof this.settings.success?g.addClass(this.settings.success):this.settings.success(g,b)),this.toShow=this.toShow.add(g)},errorsFor:function(b){var c=this.idOrName(b),d=a(b).attr("aria-describedby"),e="label[for='"+c+"'], label[for='"+c+"'] *";return d&&(e=e+", #"+d.replace(/\s+/g,", #")),this.errors().filter(e)},idOrName:function(a){return this.groups[a.name]||(this.checkable(a)?a.name:a.id||a.name)},validationTargetFor:function(b){return this.checkable(b)&&(b=this.findByName(b.name)),a(b).not(this.settings.ignore)[0]},checkable:function(a){return/radio|checkbox/i.test(a.type)},findByName:function(b){return a(this.currentForm).find("[name='"+b+"']")},getLength:function(b,c){switch(c.nodeName.toLowerCase()){case"select":return a("option:selected",c).length;case"input":if(this.checkable(c))return this.findByName(c.name).filter(":checked").length}return b.length},depend:function(a,b){return this.dependTypes[typeof a]?this.dependTypes[typeof a](a,b):!0},dependTypes:{"boolean":function(a){return a},string:function(b,c){return!!a(b,c.form).length},"function":function(a,b){return a(b)}},optional:function(b){var c=this.elementValue(b);return!a.validator.methods.required.call(this,c,b)&&"dependency-mismatch"},startRequest:function(a){this.pending[a.name]||(this.pendingRequest++,this.pending[a.name]=!0)},stopRequest:function(b,c){this.pendingRequest--,this.pendingRequest<0&&(this.pendingRequest=0),delete this.pending[b.name],c&&0===this.pendingRequest&&this.formSubmitted&&this.form()?(a(this.currentForm).submit(),this.formSubmitted=!1):!c&&0===this.pendingRequest&&this.formSubmitted&&(a(this.currentForm).triggerHandler("invalid-form",[this]),this.formSubmitted=!1)},previousValue:function(b){return a.data(b,"previousValue")||a.data(b,"previousValue",{old:null,valid:!0,message:this.defaultMessage(b,"remote")})},destroy:function(){this.resetForm(),a(this.currentForm).off(".validate").removeData("validator")}},classRuleSettings:{required:{required:!0},email:{email:!0},url:{url:!0},date:{date:!0},dateISO:{dateISO:!0},number:{number:!0},digits:{digits:!0},creditcard:{creditcard:!0}},addClassRules:function(b,c){b.constructor===String?this.classRuleSettings[b]=c:a.extend(this.classRuleSettings,b)},classRules:function(b){var c={},d=a(b).attr("class");return d&&a.each(d.split(" "),function(){this in a.validator.classRuleSettings&&a.extend(c,a.validator.classRuleSettings[this])}),c},normalizeAttributeRule:function(a,b,c,d){/min|max/.test(c)&&(null===b||/number|range|text/.test(b))&&(d=Number(d),isNaN(d)&&(d=void 0)),d||0===d?a[c]=d:b===c&&"range"!==b&&(a[c]=!0)},attributeRules:function(b){var c,d,e={},f=a(b),g=b.getAttribute("type");for(c in a.validator.methods)"required"===c?(d=b.getAttribute(c),""===d&&(d=!0),d=!!d):d=f.attr(c),this.normalizeAttributeRule(e,g,c,d);return e.maxlength&&/-1|2147483647|524288/.test(e.maxlength)&&delete e.maxlength,e},dataRules:function(b){var c,d,e={},f=a(b),g=b.getAttribute("type");for(c in a.validator.methods)d=f.data("rule"+c.charAt(0).toUpperCase()+c.substring(1).toLowerCase()),this.normalizeAttributeRule(e,g,c,d);return e},staticRules:function(b){var c={},d=a.data(b.form,"validator");return d.settings.rules&&(c=a.validator.normalizeRule(d.settings.rules[b.name])||{}),c},normalizeRules:function(b,c){return a.each(b,function(d,e){if(e===!1)return void delete b[d];if(e.param||e.depends){var f=!0;switch(typeof e.depends){case"string":f=!!a(e.depends,c.form).length;break;case"function":f=e.depends.call(c,c)}f?b[d]=void 0!==e.param?e.param:!0:delete b[d]}}),a.each(b,function(d,e){b[d]=a.isFunction(e)?e(c):e}),a.each(["minlength","maxlength"],function(){b[this]&&(b[this]=Number(b[this]))}),a.each(["rangelength","range"],function(){var c;b[this]&&(a.isArray(b[this])?b[this]=[Number(b[this][0]),Number(b[this][1])]:"string"==typeof b[this]&&(c=b[this].replace(/[\[\]]/g,"").split(/[\s,]+/),b[this]=[Number(c[0]),Number(c[1])]))}),a.validator.autoCreateRanges&&(null!=b.min&&null!=b.max&&(b.range=[b.min,b.max],delete b.min,delete b.max),null!=b.minlength&&null!=b.maxlength&&(b.rangelength=[b.minlength,b.maxlength],delete b.minlength,delete b.maxlength)),b},normalizeRule:function(b){if("string"==typeof b){var c={};a.each(b.split(/\s/),function(){c[this]=!0}),b=c}return b},addMethod:function(b,c,d){a.validator.methods[b]=c,a.validator.messages[b]=void 0!==d?d:a.validator.messages[b],c.length<3&&a.validator.addClassRules(b,a.validator.normalizeRule(b))},methods:{required:function(b,c,d){if(!this.depend(d,c))return"dependency-mismatch";if("select"===c.nodeName.toLowerCase()){var e=a(c).val();return e&&e.length>0}return this.checkable(c)?this.getLength(b,c)>0:b.length>0},email:function(a,b){return this.optional(b)||/^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/.test(a)},url:function(a,b){return this.optional(b)||/^(?:(?:(?:https?|ftp):)?\/\/)(?:\S+(?::\S*)?@)?(?:(?!(?:10|127)(?:\.\d{1,3}){3})(?!(?:169\.254|192\.168)(?:\.\d{1,3}){2})(?!172\.(?:1[6-9]|2\d|3[0-1])(?:\.\d{1,3}){2})(?:[1-9]\d?|1\d\d|2[01]\d|22[0-3])(?:\.(?:1?\d{1,2}|2[0-4]\d|25[0-5])){2}(?:\.(?:[1-9]\d?|1\d\d|2[0-4]\d|25[0-4]))|(?:(?:[a-z\u00a1-\uffff0-9]-*)*[a-z\u00a1-\uffff0-9]+)(?:\.(?:[a-z\u00a1-\uffff0-9]-*)*[a-z\u00a1-\uffff0-9]+)*(?:\.(?:[a-z\u00a1-\uffff]{2,})).?)(?::\d{2,5})?(?:[/?#]\S*)?$/i.test(a)},date:function(a,b){return this.optional(b)||!/Invalid|NaN/.test(new Date(a).toString())},dateISO:function(a,b){return this.optional(b)||/^\d{4}[\/\-](0?[1-9]|1[012])[\/\-](0?[1-9]|[12][0-9]|3[01])$/.test(a)},number:function(a,b){return this.optional(b)||/^(?:-?\d+|-?\d{1,3}(?:,\d{3})+)?(?:\.\d+)?$/.test(a)},digits:function(a,b){return this.optional(b)||/^\d+$/.test(a)},creditcard:function(a,b){if(this.optional(b))return"dependency-mismatch";if(/[^0-9 \-]+/.test(a))return!1;var c,d,e=0,f=0,g=!1;if(a=a.replace(/\D/g,""),a.length<13||a.length>19)return!1;for(c=a.length-1;c>=0;c--)d=a.charAt(c),f=parseInt(d,10),g&&(f*=2)>9&&(f-=9),e+=f,g=!g;return e%10===0},minlength:function(b,c,d){var e=a.isArray(b)?b.length:this.getLength(b,c);return this.optional(c)||e>=d},maxlength:function(b,c,d){var e=a.isArray(b)?b.length:this.getLength(b,c);return this.optional(c)||d>=e},rangelength:function(b,c,d){var e=a.isArray(b)?b.length:this.getLength(b,c);return this.optional(c)||e>=d[0]&&e<=d[1]},min:function(a,b,c){return this.optional(b)||a>=c},max:function(a,b,c){return this.optional(b)||c>=a},range:function(a,b,c){return this.optional(b)||a>=c[0]&&a<=c[1]},equalTo:function(b,c,d){var e=a(d);return this.settings.onfocusout&&e.off(".validate-equalTo").on("blur.validate-equalTo",function(){a(c).valid()}),b===e.val()},remote:function(b,c,d){if(this.optional(c))return"dependency-mismatch";var e,f,g=this.previousValue(c);return this.settings.messages[c.name]||(this.settings.messages[c.name]={}),g.originalMessage=this.settings.messages[c.name].remote,this.settings.messages[c.name].remote=g.message,d="string"==typeof d&&{url:d}||d,g.old===b?g.valid:(g.old=b,e=this,this.startRequest(c),f={},f[c.name]=b,a.ajax(a.extend(!0,{mode:"abort",port:"validate"+c.name,dataType:"json",data:f,context:e.currentForm,success:function(d){var f,h,i,j=d===!0||"true"===d;e.settings.messages[c.name].remote=g.originalMessage,j?(i=e.formSubmitted,e.prepareElement(c),e.formSubmitted=i,e.successList.push(c),delete e.invalid[c.name],e.showErrors()):(f={},h=d||e.defaultMessage(c,"remote"),f[c.name]=g.message=a.isFunction(h)?h(b):h,e.invalid[c.name]=!0,e.showErrors(f)),g.valid=j,e.stopRequest(c,j)}},d)),"pending")}}});var b,c={};a.ajaxPrefilter?a.ajaxPrefilter(function(a,b,d){var e=a.port;"abort"===a.mode&&(c[e]&&c[e].abort(),c[e]=d)}):(b=a.ajax,a.ajax=function(d){var e=("mode"in d?d:a.ajaxSettings).mode,f=("port"in d?d:a.ajaxSettings).port;return"abort"===e?(c[f]&&c[f].abort(),c[f]=b.apply(this,arguments),c[f]):b.apply(this,arguments)})});
+
+{#$(document).ready(function(){
+
+
+  setTimeout(function(){
+    console.log("ok"+$('.hs_select_state input').html());
+    $('.select-state-outer').html($('.hs_select_state .input').html());
+    $('.select-state-outer option:first').prop('selected', true).change();
+    $('.area-of-practice').html($('.hs_area_of_practice_aop_ .input').html());
+
+
+    $(".area-of-practice input:checkbox").change(function() {
+      if($(this).is(':checked')) {
+        var a = $(this).val();
+    //    console.log("aaaa"+a);
+
+        $(".hidden-form .hs_area_of_practice_aop_ ").find('input').each(function()
+                                                                        {
+
+          var b =  $(this).val();
+          // console.log("bbbbb"+b);
+          if(a == b)
+          {
+            //  console.log("matched");
+            $(this).addClass('yy');
+            $(this).prop('checked', true).change();
+            $(this).attr('checked','checked').change();
+            $(this).attr("checked",true).change();
+          }
+        });
+      }
+      // });
+    });
+    $('.form-main-sec .select-state-outer select').change(function() {
+      var aa = $(this).val();
+     // console.log("select"+aa);
+      $('.hidden-form .hs_select_state  select').find('option').each(function()
+                                                                     {
+        //console.log("select2"+$(this).val());
+        if( $(this).text() == aa)
+        {
+          $(this).prop('selected', true).change();
+          $(this).attr('selected', 'selected').change();
+        }
+      });
+    });
+    $('.form-main-sec .how_many_leads').change(function() {
+      var aa = $(this).val();
+    //  console.log("select"+aa);
+      $('.hidden-form .hs_how_many_leads_do_you_currently_purchase_each_month_  select').find('option').each(function()
+                                                                                                             {
+         // console.log("select2"+$(this).val());
+        if( $(this).text() == aa)
+        {
+          $(this).prop('selected', true).change();
+          $(this).attr('selected', 'selected').change();
+        }
+      });
+    });
+
+  }, 1000);
+
+  const form = document.getElementById('register-form');
+  form.addEventListener('keypress', function(e) {
+    if (e.keyCode === 13) {
+      e.preventDefault();
+    }
+  });
+   $.validator.addMethod('noemail', function (value) {
+      return /^([\w-.]+@(?!gmail\.com)(?!yahoo\.com)(?!outlook\.com)(?!hotmail\.com)(?!mail\.ru)(?!yandex\.ru)(?!mail\.com)([\w-]+.)+[\w-]{2,4})?$/.test(value);
+    }, 'Free email addresses are not allowed.');
+
+  $.validator.addMethod('customphone', function (value, element) {
+    return this.optional(element) || /^[()\.\- ]{0,}[0-9]{3}[\(\)\.\- ]{0,}[0-9]{3}[\(\)\.\- ]{0,}[0-9]{4}[\(\)\.\- ]{0,}$/.test(value);
+  }, "Please enter a valid phone number");
+
+  $.validator.addMethod("alpha", function(value, element){
+    return this.optional(element) || value == value.match(/^[a-zA-Z\s]+$/);
+
+  }, "Alphabetic characters only");
+
+  /** Phone Pattern **/
+  $('#tel').keyup(function (e) {
+    var ph = this.value.replace(/\D/g, '').substring(0, 10);
+    var deleteKey = (e.keyCode == 8 || e.keyCode == 46);
+    var len = ph.length;
+    if (len == 0) {
+      ph = ph;
+    } else if (len < 3) {
+      ph = '(' + ph;
+    } else if (len == 3) {
+      ph = '(' + ph + (deleteKey ? '' : ') ');
+    } else if (len < 6) {
+      ph = '(' + ph.substring(0, 3) + ') ' + ph.substring(3, 6);
+    } else if (len == 6) {
+      ph ='(' + ph.substring(0, 3) + ') ' + ph.substring(3, 6) + (deleteKey ? '' : '-');
+    } else {
+      ph ='(' + ph.substring(0, 3) + ') ' + ph.substring(3, 6) + '-' + ph.substring(6, 10);
+    }
+    this.value = ph;
+  });
+
+  /** Keyup Validation **/
+  $('.workemail').keyup(function (e) {
+      $('.hidden-form .hs_email input').val( $(this).val()).change();
+    });
+  /*$('.workemail').keyup(function (e) {
+
+    var email = $('.workemail').val();
+    console.log("emaill"+email);
+    if(email== '')
+    {
+      console.log("okk");
+      //    $('#workemail-errorr').text($('.hs_email input').parent().next().find('.hs-error-msg').text());
+      $('#workemail-errorr').show();
+    }
+    $('.hidden-form .hs_email input').val( $(this).val()).change();
+    console.log("email"+email);
+
+    if((email.includes(".")) && (email.includes("@")))
+    {
+      $('#email-error').hide();
+      // if (/^([\w-.]+@(?!gmail\.com)(?!yahoo\.com)(?!outlook\.com)(?!hotmail\.com)(?!mail\.ru)(?!yandex\.ru)(?!mail\.com)([\w-]+.)+[\w-]{2,4})?$/.test(email)) 
+      //  {
+      $('.hidden-form .hs_email input').val( $(this).val()).change();
+      setTimeout(function() {
+        if($('.hs_email input').hasClass('error'))
+        {
+          console.log("errorr");
+          $('#workemail-errorr').text($('.hs_email input').parent().next().find('.hs-error-msg').text());
+          $('#workemail-errorr').show();
+        }
+        else
+        {
+          console.log("eeee"+email);
+          var emaill = $('.workemail').val();
+          //  if (/^([\w-.]+@(?!gmail\.com)(?!yahoo\.com)(?!outlook\.com)(?!hotmail\.com)(?!mail\.ru)(?!yandex\.ru)(?!mail\.com)([\w-]+.)+[\w-]{2,4})?$/.test(emaill)) 
+          //  {
+          console.log("correct");
+          $('.book-a-demo').hide();
+          $('#register-form-outer').slideDown();  
+          $('#workemail-errorr').hide();
+        }
+      }, 1000);
+    }
+  });*/
+
+  /** Button Validation **/
+   $('.book-a-demo').click(function (e) {
+      $('.hidden-form .hs_email input').val( $(this).val()).change();
+    });
+ /* $('.book-a-demo').click(function (e) {
+    var email = $('.workemail').val();
+    $('.hidden-form .hs_email input').val( $('.workemail').val()).change();
+    console.log("email"+email);
+    if($('.workemail').val() == '')
+    {
+      $('#workemail-errorr').show();
+    }
+    if((email.includes(".")) && (email.includes("@")))
+    {
+
+      // if (/^([\w-.]+@(?!gmail\.com)(?!yahoo\.com)(?!outlook\.com)(?!hotmail\.com)(?!mail\.ru)(?!yandex\.ru)(?!mail\.com)([\w-]+.)+[\w-]{2,4})?$/.test(email)) 
+      // {
+      $('.hidden-form .hs_email input').val( $(this).val()).change();
+      setTimeout(function() {
+        if($('.hs_email input').hasClass('error'))
+        {
+          console.log("errorr");
+          $('#workemail-errorr').text($('.hs_email input').parent().next().find('.hs-error-msg').text());
+          $('#workemail-errorr').show();
+        }
+        else
+        {
+          console.log("eeee"+email);
+          var emaill = $('.workemail').val();
+          // if (/^([\w-.]+@(?!gmail\.com)(?!yahoo\.com)(?!outlook\.com)(?!hotmail\.com)(?!mail\.ru)(?!yandex\.ru)(?!mail\.com)([\w-]+.)+[\w-]{2,4})?$/.test(emaill)) 
+          //  {
+          console.log("correct");
+          $('.book-a-demo').hide();
+          $('#register-form-outer').slideDown();  
+          $('#workemail-errorr').hide();
+        }
+      }, 1000);
+    }
+  });*/
+
+  /** Form Submission **/
+  $("#register-form").validate({
+    rules: {
+      //firstname: "required",
+      //  lastname: "required",    
+      firstname:{               //email is corresponding input name
+        required: true,
+        alpha: true
+      }, 
+      lastname:{               //email is corresponding input name
+        required: true,
+        alpha: true
+      },
+      phone: {               //email is corresponding input name
+        required: true,
+      },   
+      how_many_leads:
+      {
+        required: true,
+      },
+      select_state:
+      {
+        required: true,
+      },
+      workemail: {               //email is corresponding input name
+       required: true,
+          email: true,
+          noemail: true,
+      },   
+      area_of_practice_aop_:
+      {
+        required: true,
+      }
+      /* companyname: "required",  
+        LEGAL_CONSENTT: "required",*/
+    },
+    messages: {
+      firstname: {               //email is corresponding input name
+        required: "Please complete this required field.",
+        alpha: "Please enter alphabetic characters only."
+      },  
+      lastname: {               //email is corresponding input name
+        required: "Please complete this required field.",
+        alpha: "Please enter alphabetic characters only."
+      },  
+      phone: {               //email is corresponding input name
+        required: "Please complete this required field.",
+      },  
+      select_state:
+      {
+        required: "Please complete this required field.",
+      },
+      how_many_leads:
+      {
+        required: "Please complete this required field.",
+      },
+      /*  teamsizee:
+        {
+          required: "Please complete this required field.",
+        },
+        companyname: "Please complete this required field.", */
+      workemail: {
+        required: "Please complete this required field.",
+        email: "Email must be formatted correctly.",
+        noemail: "Free email addresses are not allowed.",
+      },  
+      area_of_practice_aop_: "Please select at least one option.", 
+
+    },
+    errorPlacement: function(error, element) 
+    {
+      if ( element.is(":radio") ) 
+      {
+        error.appendTo( element.parents('.form-group') );
+      }
+      if ( element.is(":checkbox") ) 
+      {
+        error.appendTo( element.parents('.form-group')  );
+      }
+      else 
+      { // This is the default behavior 
+        error.insertAfter( element );
+      }
+    },
+    submitHandler: function(form) {
+      // form.submit();
+      var firstname = $('.firstname').val();
+      var lastname = $('.lastname').val();
+      var phone = $('.phone').val();
+      phone = phone.replace("(,)","");
+      var workemail = $('.workemail').val();
+      var companyname = $('.companyname').val();
+      console.log("ffffffff    "+$('.how_many_leads').val() + "dwew"+ $('.select_state').val());
+
+      console.log("fffffffffggggggg.  "+firstname+  lastname+  phone+   workemail +  companyname);
+      $('.hidden-form .hs_firstname input').addClass("ok");
+      $('.hidden-form .hs_firstname input').val(firstname).change();
+      $('.hidden-form .hs_lastname input').val(lastname).change();
+      $('.hidden-form .hs_email input').val(workemail).change();
+      $('.hidden-form .hs_phone input').val(phone).change();
+      console.log("workemail"+workemail);
+      if(workemail == '')
+      {
+        $('#workemail-errorr').show();
+      }
+      else
+      {
+        setTimeout(function() {
+
+          if ($('#workemail-errorr').is(':visible'))
+          {
+          //  $('#workemail-errorr').show();
+          }
+          else
+          {
+            console.log("ookk");
+            setTimeout(function(){
+             // $('.hidden-form .hs_submit input').trigger('click');
+              if($('.growthl-meeting-form').hasClass('show_metting_popup'))
+              {
+                $('.growthl-meeting-form #register-form').css('display','none');
+              //  $('.growthl-meeting-form .thanks-msg').css('display','block');
+                $('.growthl-meeting-form .meeting-form-inner').css('display','block');
+                $('body').addClass('open-metting-popup');
+                console.log("without-submission");
+                $('.hidden-form .hs_submit input').trigger('click');
+              }
+              else
+              {
+                console.log("with-submission");
+               $('.hidden-form .hs_submit input').trigger('click');
+              }
+              /*if($('.team_size').hasClass('redirect-link'))
+              {
+                setTimeout(function() {
+                  if(($('#register-form-outer .how_many_leads').val() == "1-500") )
+                  {
+                    window.location.href = 'https://growth.legal/meeting-page?hs_preview=JHfZhqlI-101825878955';
+                  }
+                  else
+                  {
+                  }
+                }, 1000);    
+              }*/
+            }, 1000);
+          }
+        }, 1000);
+      }
+    }
+
+  });
+});
+
+window.addEventListener("message", function(event) {
+  if(event.data.type === 'hsFormCallback' && event.data.eventName === 'onFormSubmit') {
+    var emailField = event.data.data.find(function (field) {
+        console.log("emaill");
+        return field.name === "email";
+      });
+      var submittedEmail = emailField.value;
+      window.dataLayer.push({
+        'event': 'hubspot-form-submit',
+        'hs-form-guid': event.data.id,
+        'hs-form-email': submittedEmail,
+      });
+    }
+  
+    if(event.data.type === 'hsFormCallback' && event.data.eventName === 'onFormReady') {
+    var $form = $('form[data-form-id="' + event.data.id + '"]');
+    var $email = $form.find('input[name="email"]');
+    $email.on('change', function(){
+      console.log("val"+$(this).val());
+      setTimeout(function() {
+        if($('.hs_email input').hasClass('error'))
+        {
+          console.log("okk");
+          console.log("error "+$('.hs_email .hs-error-msg').html());
+         $('#workemail-errorr').text($('.hs_email .hs-error-msg').html());
+          if($('#email-error').text()== '')
+          {
+            $('#workemail-errorr').show();
+            
+          }
+          else
+          {
+          $('#workemail-errorr').hide();
+          }
+        }
+        else
+        {
+          $('#workemail-errorr').hide();
+          $('.book-a-demo').hide();
+          $('#register-form-outer').slideDown();  
+        }
+      }, 1500);
+    })
+      
+     /* $email.on('keyup', function(){
+         console.log("valllll"+$(this).val());
+      setTimeout(function() {
+        if($('.hs_email input').hasClass('error'))
+        {
+          console.log("okkkkkkk");
+          console.log("error "+$('.hs_email .hs-error-msg').html());
+         $('#workemail-errorr').text($('.hs_email .hs-error-msg').html());
+          $('#workemail-errorr').show();
+        }
+        else
+        {
+          $('#workemail-errorr').hide();
+          $('.book-a-demo').hide();
+          $('#register-form-outer').slideDown();  
+        }
+      }, 1500);
+         })*/
+  }
+});
+#}
+</script>
