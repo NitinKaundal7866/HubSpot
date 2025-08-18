@@ -2124,19 +2124,6 @@ window.addEventListener('scroll', function () {
   if (scrollPos === 0) {
     document.body.classList.remove('scroll-up');
   }
-
-  // Handle scroll threshold classes
-  if (scrollPos >= 10) {
-    document.body.classList.add('scrolled-80');
-  } else {
-    document.body.classList.remove('scrolled-80');
-  }
-
-  if (scrollPos >= 150) {
-    document.body.classList.add('scrolled-150');
-  } else {
-    document.body.classList.remove('scrolled-150');
-  }
 });
 
 //=============================================================================
@@ -2255,6 +2242,10 @@ $(document).ready(function () {
 
 
 
+
+========================================================================
+{% if loop.index == 2 %}next-slide{% endif %}{% if loop.last %}prev-slide{% endif %}
+{% if loop.index == 2 %}next-slide{% endif %}{% if loop.last %}next-slide{% endif %}">
 ============================================================================
 
 //           Read More Read Less module           //
@@ -2307,3 +2298,327 @@ $(document).ready(function () {
     })();
   </script>
 </div>
+
+
+\\\\\===========================================================
+
+// ======         Faq withot script            ===========           //
+
+
+<section class="faq">
+    <div class="content-wrapper">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <details>
+          <summary>What is your pricing model?</summary>
+          <p>We offer monthly and annual subscriptions based on your needs.</p>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary>Can I cancel anytime?</summary>
+          <p>Yes, there are no long-term commitments required.</p>
+        </details>
+      </div>
+    </div>
+	
+	
+	
+	===============================================================================
+	scroll dots lines /////////////////////
+	
+	<section class="timeline-sssection" style="padding:500px">
+</section>
+<section class="timeline-section">
+  <div class="timeline" id="timeline-inner">
+
+    <div class="timeline-item">
+      <div class="timeline-time">10:00 - 10:15</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h5>Introduction to the Day</h5>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-time">10:15 - 10:45</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h5>Managing People, Your Most Valuable Asset</h5>
+        <p>Extending Planning Analytics outside the Office of Finance...</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-time">10:45 - 11:15</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h5>Predictive AI Forecasting</h5>
+        <p>IBM Business Partner Budgeting Solutions will guide you...</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  let ticking = false;
+
+  $(window).on('scroll resize', function () {
+    if (!ticking) {
+      window.requestAnimationFrame(function () {
+        updateTimelineProgress();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+
+  function updateTimelineProgress() {
+    const $items = $('.timeline-item');
+    const scrollTop = $(window).scrollTop();
+    const windowHeight = $(window).height();
+
+    $items.each(function () {
+      const $item = $(this);
+      const itemTop = $item.offset().top;
+
+      if (scrollTop + windowHeight / 2 >= itemTop) {
+        $item.addClass('active');
+      } else {
+        $item.removeClass('active');
+      }
+    });
+  }
+</script>
+<style>
+.timeline {
+  position: relative;
+  padding-left: 60px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 80px;
+  min-height: 60px;
+}
+
+.timeline-time {
+  position: absolute;
+  left: -85px;
+  top: 0;
+  width: 70px;
+  text-align: right;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 23px;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  background-color: #eee;
+  border-radius: 50%;
+  z-index: 3;
+  transition: background-color 0.3s ease;
+}
+
+.timeline-dot::after {
+  content: "";
+  position: absolute;
+  top: 14px; /* start just below the dot */
+  left: 6px;  /* centered under dot */
+  width: 2px;
+  height: 0;
+  background-color: #c3002f;
+  transition: height 0.3s ease;
+  z-index: 1;
+}
+
+.timeline-item.active .timeline-dot {
+  background-color: #c3002f;
+}
+
+.timeline-item.active .timeline-dot::after {
+  height: 80px; /* matches space to next item */
+}
+
+.timeline-content {
+  margin-left: 40px;
+}
+
+.timeline-content h5 {
+  margin: 0 0 5px;
+  color: #c3002f;
+  font-size: 1.1rem;
+}
+</style>
+
+==============================================================================================
+
+loop data banner link to show
+https://242766839.hs-sites-na2.com/landing-page2?video=trust2
+
+{% set query = request.query_dict.video %}
+
+{% for item in module.video_content_group %}
+{% if query == item.video_key %}
+<div class='{{ item.video_key }}'>
+  <div class="banner-section">
+    <div class="content-wrapper">
+      <div class="banner-inner">
+        <div class="banner-content">
+          <h1>{{ item.video_title }}</h1>
+          <p>{{ item.video_desc }}</p>
+        </div>
+        <div class="banner-video">
+          <video width="360" height="auto" playsinline loop controls>
+            <source src="{{ item.add_video_url }}" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </div>
+  </div> 
+</div>
+{% endif %}
+{% endfor %}
+===================================================================================
+
+Global Header footer setup
+
+<!--
+  templateType: global_partial
+  label: Footer
+-->
+<footer class="footer">
+  {% dnd_area "footer"
+    label="Footer",
+    class="footer__container content-wrapper"
+  %}
+
+  {# Top section #}
+  {% dnd_section full_width=true %}
+  {% dnd_column offset=0, width=3 %}
+  {% dnd_row %}
+  {% dnd_module
+            path="@hubspot/rich_text",
+            html='<p><strong>Head office</strong></p>
+            <p>
+40 Floodgate Street 
+Birmingham 
+B5 5SL</p>'
+          %}
+  {% end_dnd_module %}
+  {% end_dnd_row %}
+
+  {% end_dnd_column %}
+  {% dnd_column offset=3, width=3 %}
+  {% dnd_row %}
+  {% dnd_module
+            path="@hubspot/rich_text",
+            html='<p><strong>Manchester office</strong></p>
+            <p>
+Bonded Warehouse
+18 Lower Byrom Street
+Manchester
+M3 4A</p>'
+          %}
+  {% end_dnd_module %}
+  {% end_dnd_row %}
+  {% end_dnd_column %}
+  {% dnd_column offset=6, width=3 %}
+  {% dnd_row %}
+  {% dnd_module
+            path="@hubspot/rich_text",
+            html='<p><strong>London office</strong></p>
+            <p>
+Co-Work Borough
+109 Borough High St
+SE1 1NL</p>'
+          %}
+  {% end_dnd_module %}
+  {% end_dnd_row %}
+  {% end_dnd_column %}
+  {% dnd_column offset=9, width=3 %}
+  {% dnd_row %}
+  {% dnd_module path="@hubspot/follow_me_lp", label="follow_me_lp.module"
+  social=[ { "network": "facebook" },
+  { "network": "instagram" },
+  { "network": "linkedin" }
+  ]
+  %}
+  {% end_dnd_module %}
+  {% end_dnd_row %}
+  {% end_dnd_column %}
+  {% end_dnd_section %}
+
+  {# Bottum section #}
+  {% dnd_section full_width=true %}
+
+  {# copy right text #}
+  {% dnd_column offset=0,
+        width=6 %}
+  {% dnd_row %}
+  {% dnd_module
+            path="@hubspot/rich_text",
+            html='<p>© {{year}} Lunar Agency. All rights reserved</p>'
+          %}
+  {% end_dnd_module %}
+  {% end_dnd_row %}
+
+  {% end_dnd_column %}
+
+
+  {% dnd_column offset=6,
+        width=6 %}
+  {% dnd_row %}
+  {% dnd_module "site_logo" path="@hubspot/logo"
+        img={
+          "loading": "eager"
+        }
+      %}
+  {% end_dnd_module %}
+  {% end_dnd_row %}
+
+  {% end_dnd_column %}
+  {% end_dnd_section %}
+  {% end_dnd_area %}
+</footer>
+============================================================================================
+
+
+==================================
+svg play icon:
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="#ffffff">
+  <circle cx="32" cy="32" r="32" fill="rgba(0,0,0,0.5)"/>
+  <polygon points="25,18 50,32 25,46" fill="#ffffff"/>
+</svg>
+
+
+===============================================================================
+file link and video in posts
+
+ {% text "simple_text_field" label="Add Video Link", value="" , no_wrapper=True, export_to_template_context=True %}
+ 
+ {% if topic_post.widgets.simple_text_field.body.value %}
+              <div class="video">
+                <video autoplay muted loop playsinline>
+                  <source src="{{ topic_post.widgets.simple_text_field.body.value }}" type="video/webm">
+                </video>
+              </div>
+              {% endif %}
+			  
+=====================================================
+post read time
+
+{% set initialPostWords = content.post_body|striptags|wordcount %}
+{% set calculatedPostWords = (initialPostWords/100) * 100 %}
+{% set finishedPostWords = calculatedPostWords|divide(300)|round(2) %}
+{% set number = finishedPostWords|round %}
+{% if number < 1 %}
+ 
+{% else %}
+  {{ finishedPostWords|round }} minute read
+{% endif %}
