@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="A modern, fully styled, responsive website template with dark mode, animations, gallery lightbox, pricing, FAQ, and contact form." />
+  <meta name="theme-color" content="#0ea5e9" id="theme-color" />
+
+  <!-- Open Graph / Twitter (for sharing) -->
+  <meta property="og:title" content="Nova — Modern Starter Site" />
+  <meta property="og:description" content="A sleek, responsive, accessible, dark-mode ready website template." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com" />
+  <meta property="og:image" content="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'><rect width='100%' height='100%' fill='%230ea5e9'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,Segoe UI,Roboto' font-size='64'>Nova Template</text></svg>" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <title>Nova — Modern Starter Site</title>
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml;utf8,
+    <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>
+      <defs>
+        <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+          <stop offset='0' stop-color='%230ea5e9'/>
+          <stop offset='1' stop-color='%237c3aed'/>
+        </linearGradient>
+      </defs>
+      <rect rx='12' width='64' height='64' fill='url(%23g)'/>
+      <path d='M16 40 L32 16 L48 40 Z' fill='white'/>
+    </svg>">
+
+  <style>
+    /* -----------------------------------------
+       CSS: Nova – crisp, accessible, responsive
+       ----------------------------------------- */
+
+    /* 1) Modern CSS reset */
+    *,*::before,*::after{box-sizing:border-box}
+    *{margin:0}
+    html:focus-within{scroll-behavior:smooth}
+    body{min-height:100dvh;text-rendering:optimizeLegibility;line-height:1.6}
+    img,svg,video,canvas{display:block;max-width:100%;height:auto}
+    input,button,textarea,select{font:inherit}
+    :target{scroll-margin-top:8rem}
+
+    /* 2) Theme tokens */
+    :root{
+      --bg: #0b1020;
+      --panel: #0f1428;
+      --text: #e6e9ef;
+      --muted: #b4b9c3;
+      --brand: #0ea5e9;
+      --brand-2: #7c3aed;
+      --accent: #22c55e;
+      --danger: #ef4444;
+      --ring: 0 0 0 .14rem color-mix(in oklab, var(--brand) 35%, transparent);
+      --shadow-1: 0 10px 30px rgba(0,0,0,.25);
+      --radius: 14px;
+      --code: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+      --font: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol";
+      --container: clamp(320px, 92vw, 1120px);
+    }
+    /* Auto-respect user preference; we default to dark, but support light */
+    :root[data-theme="light"]{
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --brand: #0ea5e9;
+      --brand-2: #7c3aed;
+      --accent: #16a34a;
+      --danger: #dc2626;
+      --shadow-1: 0 10px 30px rgba(2,6,23,.08);
+    }
+
+    body{
+      background: radial-gradient(1200px 600px at 10% -10%, color-mix(in oklab, var(--brand) 12%, transparent), transparent 60%),
+                  radial-gradient(1200px 600px at 110% 10%, color-mix(in oklab, var(--brand-2) 12%, transparent), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+    }
+
+    /* 3) Layout helpers */
+    .container{width:min(100%,var(--container));margin-inline:auto;padding-inline:20px}
+    .section{padding: clamp(56px, 8vw, 96px) 0}
+    .grid{display:grid;gap:24px}
+    .grid-2{grid-template-columns: repeat(2, minmax(0,1fr))}
+    .grid-3{grid-template-columns: repeat(3, minmax(0,1fr))}
+    @media (max-width: 900px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+    /* 4) Header / nav */
+    header{
+      position:sticky; top:0; z-index: 50;
+      backdrop-filter: saturate(180%) blur(10px);
+      background: color-mix(in oklab, var(--bg) 86%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--text) 12%, transparent);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      height:72px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+    .brand svg{width:28px;height:28px}
+    .nav a{color:inherit;text-decoration:none}
+    .nav-links{
+      display:flex; align-items:center; gap:14px;
+    }
+    .nav-links a{
+      padding:10px 14px; border-radius:10px; font-weight:600;
+      opacity:.85;
+    }
+    .nav-links a:hover,.nav-links a:focus-visible{
+      outline:none; box-shadow: var(--ring);
+      background: color-mix(in oklab, var(--text) 8%, transparent);
+      opacity:1;
+    }
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .btn, button, .chip{
+      --bgc: linear-gradient(135deg, var(--brand), var(--brand-2));
+      border:0; color:white; font-weight:800; letter-spacing:.2px;
+      padding:12px 16px; border-radius:12px; cursor:pointer;
+      background: var(--bgc); position:relative; transition: transform .06s ease, filter .2s ease;
+    }
+    .btn:hover{transform: translateY(-1px); filter:saturate(110%) brightness(1.1)}
+    .btn:active{transform: translateY(1px)}
+    .btn.outline{
+      background: transparent; color: var(--text); border:1px solid color-mix(in oklab, var(--text) 22%, transparent);
+    }
+    .menu-btn{display:none}
+    @media (max-width: 960px){
+      .menu-btn{display:inline-flex}
+      .nav-links{display:none}
+      .nav-links.open{
+        display:grid; grid-template-columns:1fr; gap:10px; padding:12px;
+        position:absolute; top:72px; right:20px; width:min(92vw,380px);
+        background: var(--panel); border:1px solid color-mix(in oklab, var(--text) 10%, transparent);
+        border-radius:14px; box-shadow: var(--shadow-1)
+      }
+    }
+
+    /* 5) Hero */
+    .hero{
+      display:grid; gap:30px; align-items:center;
+      grid-template-columns: 1.2fr 1fr;
+    }
+    .hero h1{font-size: clamp(28px, 5vw, 54px); line-height:1.1; letter-spacing:-.02em}
+    .sub{font-size: clamp(16px, 2.4vw, 20px); color:var(--muted)}
+    .hero-card{
+      background: color-mix(in oklab, var(--panel) 92%, transparent);
+      border:1px solid color-mix(in oklab, var(--text) 12%, transparent);
+      border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow-1);
+    }
+    .kpis{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+    .kpi{
+      flex:1 1 140px; padding:14px; border-radius:12px;
+      background: color-mix(in oklab, var(--text) 6%, transparent);
+      border:1px dashed color-mix(in oklab, var(--text) 16%, transparent);
+      text-align:center
+    }
+    .kpi b{font-size: clamp(22px,3.6vw,28px)}
+    .hero-visual{
+      aspect-ratio: 1.15/1; border-radius: var(--radius); overflow:hidden; position:relative;
+      background:
+        radial-gradient(60% 40% at 30% 20%, color-mix(in oklab,var(--brand) 32%, transparent), transparent 60%),
+        radial-gradient(60% 40% at 70% 80%, color-mix(in oklab,var(--brand-2) 32%, transparent), transparent 60%),
+        linear-gradient(180deg, color-mix(in oklab,var(--panel) 88%, transparent), transparent);
+      border:1px solid color-mix(in oklab, var(--text) 12%, transparent);
+      box-shadow: var(--shadow-1);
+    }
+    .hero-visual .orb{
+      position:absolute; width:180px; height:180px; border-radius:50%;
+      filter: blur(16px) saturate(140%); opacity:.8;
+      background: radial-gradient(circle at 30% 30%, white, color-mix(in oklab,var(--brand) 20%, white) 50%, var(--brand));
+      animation: float 8s ease-in-out infinite;
+    }
+    .orb.o2{right:10%; bottom:6%; background: radial-gradient(circle at 30% 30%, white, color-mix(in oklab,var(--brand-2) 20%, white) 50%, var(--brand-2)); animation-duration: 10s}
+    @keyframes float{0%,100%{transform: translateY(0)}50%{transform: translateY(-18px)}}
+
+    /* 6) Cards / features */
+    .card{
+      background: var(--panel); border:1px solid color-mix(in oklab, var(--text) 12%, transparent);
+      border-radius:14px; padding:18px; box-shadow:var(--shadow-1)
+    }
+    .chip{background: color-mix(in oklab, var(--text) 10%, transparent); color: var(--text)}
+    .feature h3{font-size:22px}
+    .muted{color:var(--muted)}
+
+    /* 7) Gallery & lightbox */
+    .gallery{grid-template-columns: repeat(12, 1fr)}
+    .gallery .item{
+      grid-column: span 4; aspect-ratio: 4/3; border-radius:14px; overflow:hidden; position:relative; cursor: zoom-in;
+      border:1px solid color-mix(in oklab, var(--text) 10%, transparent);
+    }
+    .gallery .item.large{grid-column: span 8; aspect-ratio: 16/9}
+    .gallery img{width:100%; height:100%; object-fit:cover}
+    .lightbox{
+      position:fixed; inset:0; display:none; place-items:center; background: color-mix(in oklab, black 60%, transparent); z-index:60;
+    }
+    .lightbox.open{display:grid}
+    .lightbox img{max-width:min(94vw,1100px); max-height:86vh; border-radius:14px; box-shadow:var(--shadow-1)}
+    .lightbox button{
+      position:absolute; top:18px; right:18px; background:rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.2)
+    }
+
+    /* 8) Pricing */
+    .pricing .card{padding:22px}
+    .price{font-size: clamp(28px,4.2vw,36px); font-weight:900}
+    .features li{display:flex; gap:10px; align-items:flex-start}
+
+    /* 9) FAQ accordion */
+    details{
+      background: var(--panel); border:1px solid color-mix(in oklab, var(--text) 12%, transparent);
+      padding:16px 18px; border-radius:12px
+    }
+    details + details{margin-top:12px}
+    summary{cursor:pointer; font-weight:700}
+    summary::-webkit-details-marker{display:none}
+    details[open]{box-shadow: var(--shadow-1)}
+
+    /* 10) Blog cards */
+    .post{
+      display:grid; grid-template-columns: 1fr 2fr; gap:16px; align-items:center
+    }
+    .post img{border-radius:12px; border:1px solid color-mix(in oklab, var(--text) 10%, transparent)}
+    @media (max-width: 760px){.post{grid-template-columns:1fr}}
+
+    /* 11) Forms */
+    form{display:grid; gap:12px}
+    .row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    @media (max-width: 760px){.row{grid-template-columns:1fr}}
+    label{display:grid; gap:6px; font-weight:600}
+    input, textarea, select{
+      padding:12px 14px; background: color-mix(in oklab, var(--text) 6%, transparent);
+      border:1px solid color-mix(in oklab, var(--text) 16%, transparent);
+      color: var(--text); border-radius:12px; outline: none;
+    }
+    input:focus, textarea:focus, select:focus{box-shadow: var(--ring)}
+    .hint{font-size:.92rem; color:var(--muted)}
+
+    /* 12) Footer */
+    footer{
+      border-top:1px solid color-mix(in oklab, var(--text) 12%, transparent);
+      background: color-mix(in oklab, var(--bg) 92%, transparent);
+      color: var(--muted)
+    }
+    .footgrid{display:grid; gap:16px; grid-template-columns: 2fr 1fr 1fr 1fr}
+    @media (max-width: 960px){.footgrid{grid-template-columns:1fr 1fr}}
+    @media (max-width: 600px){.footgrid{grid-template-columns:1fr}}
+
+    /* 13) Reveal on scroll */
+    .reveal{opacity:0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease}
+    .reveal.in{opacity:1; transform: none}
+    .divider{height:1px;background:linear-gradient(90deg, transparent, color-mix(in oklab, var(--text) 18%, transparent), transparent); margin: 24px 0}
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  </style>
+</head>
+<body>
+  <!-- ===================== Header / Nav ===================== -->
+  <header role="banner">
+    <div class="container nav" aria-label="Primary">
+      <a class="brand" href="#" aria-label="Nova Home">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="28" height="28">
+          <defs>
+            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#0ea5e9"/>
+              <stop offset="1" stop-color="#7c3aed"/>
+            </linearGradient>
+          </defs>
+          <rect rx="12" width="64" height="64" fill="url(#g2)"/>
+          <path d="M16 40 L32 16 L48 40 Z" fill="white"/>
+        </svg>
+        <span>Nova</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#features">Features</a>
+        <a href="#work">Work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+        <a href="#faq" class="chip">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn outline" id="themeToggle" aria-pressed="false" title="Toggle dark mode">🌙</button>
+        <button class="btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu ☰</button>
+        <a class="btn" href="#contact">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== Hero ===================== -->
+  <main id="content">
+    <section class="section container hero" aria-labelledby="hero-title">
+      <div class="hero-copy reveal in">
+        <div class="chip" aria-hidden="true">New</div>
+        <h1 id="hero-title">Build faster with a beautiful, accessible starter.</h1>
+        <p class="sub">A production-ready template with dark mode, animations, a gallery lightbox, pricing, blog, FAQs, and a validated contact form—no dependencies, pure HTML+CSS+JS. ✔️</p>
+
+        <div style="display:flex; gap:10px; margin-top:14px">
+          <a class="btn" href="#features">Explore Features</a>
+          <a class="btn outline" href="#work">See Work</a>
+        </div>
+
+        <div class="kpis" role="list" aria-label="Key highlights">
+          <div class="kpi" role="listitem"><b>100%</b><div class="muted">Responsive</div></div>
+          <div class="kpi" role="listitem"><b>A11y</b><div class="muted">Accessible</div></div>
+          <div class="kpi" role="listitem"><b>0 deps</b><div class="muted">Vanilla JS</div></div>
+          <div class="kpi" role="listitem"><b>Dark</b><div class="muted">Auto & Toggle</div></div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="orb" style="left:8%; top:10%"></div>
+        <div class="orb o2"></div>
+      </div>
+    </section>
+
+    <!-- ===================== Features ===================== -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="grid grid-3">
+          <article class="card feature reveal">
+            <h3>Accessible by default</h3>
+            <p class="muted">Semantic HTML, visible focus, high contrast, reduced motion support, and ARIA where it counts.</p>
+            <div class="divider"></div>
+            <ul class="features muted" aria-label="Accessibility features">
+              <li>✅ Keyboard-navigable</li>
+              <li>✅ Descriptive labels</li>
+              <li>✅ Prefers-color-scheme aware</li>
+            </ul>
+          </article>
+
+          <article class="card feature reveal">
+            <h3>Design-system tokens</h3>
+            <p class="muted">CSS variables for color, spacing, radius, and shadows—tweak once, update everywhere.</p>
+            <div class="divider"></div>
+            <code style="font-family: var(--code);font-size:.95rem;color:var(--muted)">:root{ --brand:#0ea5e9; --radius:14px }</code>
+          </article>
+
+          <article class="card feature reveal">
+            <h3>Zero dependencies</h3>
+            <p class="muted">No build step required. Drop this file on any static host and you’re live in seconds.</p>
+            <div class="divider"></div>
+            <p class="muted">Works offline if you add a PWA service worker later. 💡</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Work / Gallery ===================== -->
+    <section id="work" class="section">
+      <div class="container">
+        <header style="display:flex;justify-content:space-between;align-items:end;gap:12px" class="reveal">
+          <div>
+            <h2>Selected Work</h2>
+            <p class="muted">A lightweight gallery with a built-in lightbox. Click any image to zoom.</p>
+          </div>
+          <div class="chip">Portfolio</div>
+        </header>
+
+        <div class="grid gallery" style="margin-top:18px">
+          <!-- Images as embedded SVG placeholders to keep this file self-contained -->
+          <figure class="item large reveal">
+            <img alt="Dashboard concept with bright gradients" src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%230ea5e9'/><stop offset='1' stop-color='%237c3aed'/></linearGradient></defs><rect width='100%' height='100%' fill='url(%23g)'/><circle cx='300' cy='260' r='120' fill='white' fill-opacity='.2'/><rect x='200' y='420' width='1200' height='320' rx='24' fill='white' fill-opacity='.15'/><text x='50%' y='50%' fill='white' font-size='72' font-family='system-ui' text-anchor='middle' dominant-baseline='middle'>Project A — Analytics</text></svg>">
+            <figcaption class="sr-only">Project A — Analytics dashboard concept</figcaption>
+          </figure>
+          <figure class="item reveal">
+            <img alt="Landing page mock" src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900'><rect width='100%' height='100%' fill='%231a1f35'/><rect x='120' y='120' width='960' height='660' rx='24' fill='%23263050'/><rect x='180' y='180' width='360' height='48' rx='12' fill='%230ea5e9'/><rect x='180' y='260' width='720' height='24' rx='8' fill='%235a6b94'/><rect x='180' y='300' width='620' height='24' rx='8' fill='%235a6b94'/><rect x='180' y='380' width='840' height='260' rx='18' fill='%23314162'/></svg>">
+            <figcaption class="sr-only">Landing page mock</figcaption>
+          </figure>
+          <figure class="item reveal">
+            <img alt="Mobile app UI concept" src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900'><rect width='100%' height='100%' fill='%2301111c'/><rect x='420' y='120' width='360' height='660' rx='42' fill='%2317253a'/><rect x='460' y='180' width='280' height='36' rx='10' fill='%230ea5e9'/><rect x='460' y='240' width='220' height='24' rx='8' fill='%235a6b94'/><rect x='460' y='300' width='280' height='220' rx='18' fill='%2321334e'/></svg>">
+            <figcaption class="sr-only">Mobile app UI concept</figcaption>
+          </figure>
+          <figure class="item reveal">
+            <img alt="Ecommerce grid concept" src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900'><rect width='100%' height='100%' fill='%230f172a'/><g transform='translate(120,120)'><rect width='300' height='240' rx='18' fill='%23233457'/><rect x='340' width='300' height='240' rx='18' fill='%23233457'/><rect x='680' width='300' height='240' rx='18' fill='%23233457'/><rect y='280' width='300' height='240' rx='18' fill='%23233457'/><rect x='340' y='280' width='300' height='240' rx='18' fill='%23233457'/><rect x='680' y='280' width='300' height='240' rx='18' fill='%23233457'/></g></svg>">
+            <figcaption class="sr-only">Ecommerce grid concept</figcaption>
+          </figure>
+          <figure class="item large reveal">
+            <img alt="Charts on gradient background" src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'><defs><linearGradient id='g3' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%237c3aed'/><stop offset='1' stop-color='%230ea5e9'/></linearGradient></defs><rect width='100%' height='100%' fill='url(%23g3)'/><polyline points='100,700 300,620 500,640 700,520 900,540 1100,400 1300,420 1500,300' stroke='white' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round' opacity='.85'/></svg>">
+            <figcaption class="sr-only">Chart on gradient</figcaption>
+          </figure>
+          <figure class="item reveal">
+            <img alt="Brand system tiles" src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900'><rect width='100%' height='100%' fill='%230e1528'/><g transform='translate(140,140)'><rect width='280' height='160' rx='16' fill='%230ea5e9'/><rect x='320' width='280' height='160' rx='16' fill='%237c3aed'/><rect x='640' width='280' height='160' rx='16' fill='%2322c55e'/><rect y='200' width='280' height='160' rx='16' fill='%23f59e0b'/><rect x='320' y='200' width='280' height='160' rx='16' fill='%23ef4444'/><rect x='640' y='200' width='280' height='160' rx='16' fill='%2338bdf8'/></g></svg>">
+            <figcaption class="sr-only">Brand system tiles</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Lightbox -->
+      <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Image preview">
+        <button class="btn outline" id="closeLightbox" aria-label="Close preview">Close ✕</button>
+        <img alt="" id="lightboxImg">
+      </div>
+    </section>
+
+    <!-- ===================== Testimonials ===================== -->
+    <section class="section" aria-labelledby="testimonials-title">
+      <div class="container">
+        <h2 id="testimonials-title" class="reveal">People are saying…</h2>
+        <div class="grid grid-3" style="margin-top:16px">
+          <blockquote class="card reveal">
+            <p>“This template saved our sprint. Accessible, clean, and fast to customize.”</p>
+            <footer class="muted">— Aria L., Product Lead</footer>
+          </blockquote>
+          <blockquote class="card reveal">
+            <p>“Dark mode that just works and a lovely design system. Chef’s kiss.”</p>
+            <footer class="muted">— Karthik R., Frontend Eng</footer>
+          </blockquote>
+          <blockquote class="card reveal">
+            <p>“No build step? Sold. Deployed to static hosting in minutes.”</p>
+            <footer class="muted">— Mei C., Indie Hacker</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Pricing ===================== -->
+    <section id="pricing" class="section" aria-labelledby="pricing-title">
+      <div class="container">
+        <header class="reveal">
+          <h2 id="pricing-title">Simple, flexible pricing</h2>
+          <p class="muted">Start free. Upgrade when you ship.</p>
+        </header>
+
+        <div class="grid grid-3" style="margin-top:16px">
+          <article class="card pricing reveal">
+            <h3>Starter</h3>
+            <p class="muted">For personal projects</p>
+            <p class="price">$0<span class="muted">/forever</span></p>
+            <ul class="features muted">
+              <li>✅ 1 project</li>
+              <li>✅ Basic components</li>
+              <li>✅ Community support</li>
+            </ul>
+            <div style="margin-top:14px"><button class="btn outline">Get Starter</button></div>
+          </article>
+
+          <article class="card pricing reveal" aria-label="Pro plan">
+            <div class="chip" aria-hidden="true">Popular</div>
+            <h3>Pro</h3>
+            <p class="muted">For indie devs & teams</p>
+            <p class="price">$19<span class="muted">/mo</span></p>
+            <ul class="features muted">
+              <li>✅ Unlimited projects</li>
+              <li>✅ Gallery & Lightbox</li>
+              <li>✅ Priority support</li>
+            </ul>
+            <div style="margin-top:14px"><button class="btn">Go Pro</button></div>
+          </article>
+
+          <article class="card pricing reveal">
+            <h3>Business</h3>
+            <p class="muted">For companies at scale</p>
+            <p class="price">$79<span class="muted">/mo</span></p>
+            <ul class="features muted">
+              <li>✅ SSO & audit logs</li>
+              <li>✅ SLA & onboarding</li>
+              <li>✅ Dedicated manager</li>
+            </ul>
+            <div style="margin-top:14px"><button class="btn outline">Contact Sales</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Blog ===================== -->
+    <section id="blog" class="section" aria-labelledby="blog-title">
+      <div class="container">
+        <h2 id="blog-title" class="reveal">From the blog</h2>
+
+        <div class="grid" style="margin-top:16px">
+          <article class="post card reveal">
+            <img width="420" height="260" alt="Dark mode UX article cover" src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 740'><rect width='100%' height='100%' fill='%230f172a'/><text x='50%' y='50%' fill='%23e5e7eb' font-size='72' font-family='system-ui' text-anchor='middle' dominant-baseline='middle'>Designing Dark Mode</text></svg>">
+            <div>
+              <h3>Designing Dark Mode that Actually Helps Users</h3>
+              <p class="muted">Tips to choose palettes, contrast, and semantic tokens without eye strain.</p>
+              <p class="hint">8 min read</p>
+            </div>
+          </article>
+
+          <article class="post card reveal">
+            <img width="420" height="260" alt="Performance budget article cover" src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 740'><rect width='100%' height='100%' fill='%230ea5e9'/><text x='50%' y='50%' fill='white' font-size='72' font-family='system-ui' text-anchor='middle' dominant-baseline='middle'>100/100 Lighthouse</text></svg>">
+            <div>
+              <h3>Ship Fast: Performance Budgets with No Build Tools</h3>
+              <p class="muted">Static hosting, image strategy, and modern CSS to nail Core Web Vitals.</p>
+              <p class="hint">6 min read</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 id="faq-title" class="reveal">Frequently Asked Questions</h2>
+        <details class="reveal">
+          <summary>How do I customize colors and radius?</summary>
+          <p class="muted">Edit the CSS variables under <code>:root</code>. For example, change <code>--brand</code> or <code>--radius</code> and you’re done.</p>
+        </details>
+        <details class="reveal">
+          <summary>Does it support light & dark mode?</summary>
+          <p class="muted">Yes. It respects <code>prefers-color-scheme</code> and includes a toggle that persists your choice in <code>localStorage</code>.</p>
+        </details>
+        <details class="reveal">
+          <summary>Is JavaScript required?</summary>
+          <p class="muted">Only for enhancements (menu, theme toggle, lightbox, animations). The core content remains accessible without JS.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== Contact ===================== -->
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title" class="reveal">Tell us about your project</h2>
+        <form class="card reveal" id="contactForm" novalidate>
+          <div class="row">
+            <label>First name
+              <input name="first" autocomplete="given-name" required placeholder="Ada" />
+            </label>
+            <label>Last name
+              <input name="last" autocomplete="family-name" required placeholder="Lovelace" />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>Email
+              <input type="email" name="email" autocomplete="email" required placeholder="you@domain.com" />
+            </label>
+            <label>Budget
+              <select name="budget" required>
+                <option value="">Select…</option>
+                <option value="under-5k">Under $5k</option>
+                <option value="5-20k">$5k–$20k</option>
+                <option value="20k-plus">$20k+</option>
+              </select>
+            </label>
+          </div>
+
+          <label>Project details
+            <textarea name="details" rows="5" minlength="20" maxlength="1000" required placeholder="What are you building and why now?"></textarea>
+          </label>
+
+          <div class="hint">We’ll reply within 1–2 business days.</div>
+          <div style="display:flex; gap:10px; align-items:center">
+            <button class="btn" type="submit">Send message</button>
+            <span id="formStatus" class="muted" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== Footer ===================== -->
+  <footer role="contentinfo">
+    <div class="container section" style="padding-top:24px; padding-bottom:24px">
+      <div class="footgrid">
+        <div>
+          <div class="brand" style="margin-bottom:8px">
+            <svg aria-hidden="true" viewBox="0 0 64 64" width="24" height="24">
+              <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+              <rect rx="12" width="64" height="64" fill="url(#g4)"/><path d="M16 40 L32 16 L48 40 Z" fill="white"/>
+            </svg>
+            <strong>Nova</strong>
+          </div>
+          <p class="muted">© <span id="year"></span> Nova, Inc. All rights reserved.</p>
+        </div>
+        <nav aria-label="Footer">
+          <strong>Product</strong>
+          <ul class="muted" style="list-style:none; padding:0">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#blog">Blog</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company">
+          <strong>Company</strong>
+          <ul class="muted" style="list-style:none; padding:0">
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#" aria-disabled="true" onclick="return false;">Careers (coming soon)</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <strong>Legal</strong>
+          <ul class="muted" style="list-style:none; padding:0">
+            <li><a href="#" aria-disabled="true" onclick="return false;">Terms</a></li>
+            <li><a href="#" aria-disabled="true" onclick="return false;">Privacy</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =======================================================
+       JS: Enhancements (menu, theme, reveal, lightbox, form)
+       ======================================================= */
+
+    // 1) Helpers
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+    // 2) Theme: respects prefers-color-scheme, remembers choice
+    (function initTheme(){
+      const stored = localStorage.getItem('theme');
+      const prefersLight = matchMedia('(prefers-color-scheme: light)').matches;
+      const theme = stored || (prefersLight ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+      $('#themeToggle').setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+      // update meta theme-color to keep browser UI nice
+      const themeMeta = document.querySelector('#theme-color');
+      themeMeta.setAttribute('content', theme === 'light' ? '#0ea5e9' : '#0ea5e9');
+    })();
+
+    $('#themeToggle').addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      localStorage.setItem('theme', next);
+      $('#themeToggle').setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+    });
+
+    // 3) Mobile menu
+    $('#menuBtn').addEventListener('click', () => {
+      const list = $('#navLinks');
+      const open = list.classList.toggle('open');
+      $('#menuBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(open) list.querySelector('a')?.focus();
+    });
+
+    // Close mobile nav on link click
+    $$('#navLinks a').forEach(a => a.addEventListener('click', () => {
+      $('#navLinks').classList.remove('open');
+      $('#menuBtn').setAttribute('aria-expanded','false');
+    }));
+
+    // 4) Reveal on scroll via IntersectionObserver
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      }
+    }, {threshold: 0.12});
+    $$('.reveal').forEach(el => io.observe(el));
+
+    // 5) Lightbox
+    const lb = $('#lightbox');
+    const lbImg = $('#lightboxImg');
+    const closeLb = () => { lb.classList.remove('open'); lbImg.src=''; lbImg.alt=''; };
+    $('#closeLightbox').addEventListener('click', closeLb);
+    lb.addEventListener('click', e => { if(e.target === lb) closeLb(); });
+    document.addEventListener('keydown', e => { if(e.key==='Escape' && lb.classList.contains('open')) closeLb(); });
+    $$('.gallery .item img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lb.classList.add('open');
+      });
+    });
+
+    // 6) Contact form validation (client-side)
+    const form = $('#contactForm');
+    const status = $('#formStatus');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      status.textContent = '';
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      const errors = [];
+
+      if(!data.first?.trim()) errors.push('First name is required.');
+      if(!data.last?.trim()) errors.push('Last name is required.');
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email || '')) errors.push('Please enter a valid email.');
+      if(!data.budget) errors.push('Choose a budget.');
+      if(!data.details || data.details.trim().length < 20) errors.push('Tell us more (min 20 chars).');
+
+      if(errors.length){
+        status.textContent = errors.join(' ');
+        status.style.color = getComputedStyle(document.documentElement).getPropertyValue('--danger');
+        form.querySelector('[name="'+ (data.first?.trim()? (!data.last?.trim()?'last':'email') : 'first') +'"]').focus();
+        return;
+      }
+
+      // Simulate successful submission
+      status.textContent = 'Thanks! Your message has been sent.';
+      status.style.color = getComputedStyle(document.documentElement).getPropertyValue('--accent');
+      form.reset();
+    });
+
+    // 7) Year in footer
+    $('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
