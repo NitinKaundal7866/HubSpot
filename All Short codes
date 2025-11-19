@@ -2161,7 +2161,7 @@ animated Typing text
 
 add boolean field to template to add class
 for base file
-{% boolean "nav_toggle" label='Hide Footer Form', value='False', no_wrapper=True, export_to_template_context=True %}
+{% boolean "nav_toggle" label='Hide Footer Form', value='False', no_wrapper=True, export_to_template_context=True %}{% boolean "nav_toggle" label='Hide Footer Form', value='False', no_wrapper=True, export_to_template_context=True %}
 {% boolean "nav_toggles" label='Transparent Header', value='False', no_wrapper=True, export_to_template_context=True %}
 
 
@@ -2622,3 +2622,306 @@ post read time
 {% else %}
   {{ finishedPostWords|round }} minute read
 {% endif %}
+
+
+
+
+
+================================================================
+.//////////////add boolean to template class for header
+
+
+{% boolean "hide_footer" label='Hide Footer', value='False', no_wrapper=True, export_to_template_context=True %}
+
+{% if widget_data.hide_footer.value == true %} hide_footer {% endif %}
+
+
+======================================================================
+//// blog loadmore
+
+  <div class='blogs-loadmore'>
+            <button class='blogsshowmore' data-page = '2'> Show more </button>
+          </div>
+
+          <div class='blogtags-loadmore' style='display:none;'>
+            <button class='blogtagsshowmore' data-tagurl ='' data-page = '2'> Show more </button>
+          </div>
+          <div class='loaderimage' style='display:none;'>
+            <div class='loadmoreimage' >
+
+            </div>
+          </div>
+
+
+          <script>
+            $(document).ready(function(){
+               var allonload = parseInt($('.totalblogs p').text());
+              if (allonload == 1 ){
+              $('.blogs-loadmore').hide();
+                $('.blogtags-loadmore').hide();
+              }
+              
+              $('.all-blog a').click(function(e){
+                e.preventDefault();
+                $('.blogtags-loadmore').hide();
+                $('.blogs-loadmore').show();
+                $('#filter li a').removeClass('active');
+                $(this).addClass('active');
+                $('.blogsshowmore').attr('data-page', '2');
+
+                var currenturl =  $(location).attr('href');
+                $.get(currenturl, function(data){
+                  var page = $(data);
+
+                  var posts = page.find('.post-item');
+
+                  $('.post-listing').empty();
+                  posts.each(function(){
+                    var blogPost = $(this);
+                    $('.post-listing').append(blogPost);
+
+                  });
+
+
+                });
+
+              });
+
+
+              /**  Category Click **/
+              $('#filter li a.allmaintags').click(function(e){
+                e.preventDefault();
+                $('.blogs-loadmore').hide();
+                $('#filter li a').removeClass('active');
+                $(this).addClass('active');
+                var tagurl = $(this).attr('data-href');
+                $('.blogtags-loadmore .blogtagsshowmore').attr('data-tagurl', tagurl);
+                $.get(tagurl, function(data){
+
+                  var postsitems = $(data).find('.post-item');
+                  var tagnumpages = $(data).find('.totalblogs p');
+
+                  $('.totaltagblogs').empty();
+                  tagnumpages.each(function(){
+                    var bgPost = $(this);
+                    $('.totaltagblogs').append(bgPost);
+
+                    var againtagnum = parseInt($('.totaltagblogs p').text());
+                    if (againtagnum > 1 ){
+                      $('.blogtags-loadmore').show();
+                    }
+                    else{
+                      $('.blogtags-loadmore').hide();
+
+                    }
+                  });
+
+                  $('.post-listing').empty();
+                  postsitems.each(function(){
+                    var blogPost = $(this);
+                    $('.post-listing').append(blogPost);
+
+                  });
+                });
+
+
+
+              });
+
+
+
+              $('.blogs-loadmore .blogsshowmore').click(function(){
+                $('.loaderimage').show();
+                $('.blogs-loadmore').hide();
+                var nextpage = parseInt($(this).attr('data-page'));
+                var currenturl =  $(location).attr('href');
+                var totalpages = parseInt($('.totalblogs p').text());
+                var ajaxUrl = currenturl+"/page/"+nextpage;
+
+                $.get(ajaxUrl, function(data){
+                  var page = $(data);
+
+                  var posts = page.find('.post-item');
+
+
+                  posts.each(function(){
+                    var blogPost = $(this);
+                    $('.post-listing').append(blogPost);
+                    $('.loaderimage').hide();
+                    $('.blogs-loadmore').show();
+                  });
+
+                  nextpage = nextpage + 1 ;
+                  $('.blogs-loadmore .blogsshowmore').attr('data-page', nextpage);
+                  setTimeout(function(){
+                    if(nextpage > totalpages){
+                      $('.blogs-loadmore').hide();
+                      $('.blogs-loadmore .blogsshowmore').attr('data-page', '');
+                    }
+                  }, 100);
+                });
+
+              });
+
+
+
+              $('.blogtags-loadmore .blogtagsshowmore').click(function(){
+
+                $('.loaderimage').show();
+                $('.blogtags-loadmore').hide();
+                var nextpage = parseInt($(this).attr('data-page'));
+                var buttontagurl = $(this).attr('data-tagurl');
+                var currenturl =  $(location).attr('href');
+                var totalpages = parseInt($('.totaltagblogs p').text());
+                var ajaxUrl = buttontagurl+"/page/"+nextpage;
+
+
+                $.get(ajaxUrl, function(data){
+                  var page = $(data);
+                  var posts = page.find('.post-item');
+
+
+                  posts.each(function(){
+                    var blogPost = $(this);
+                    $('.post-listing').append(blogPost);
+                    $('.loaderimage').hide();
+                    $('.blogtags-loadmore').show();
+                  });
+
+                  nextpage = nextpage + 1 ;
+                  $('.blogtags-loadmore .blogtagsshowmore').attr('data-page', nextpage);
+                  setTimeout(function(){
+
+                    if(nextpage > totalpages){
+                      $('.blogtags-loadmore').hide();
+                      $('.blogtags-loadmore .blogtagsshowmore').attr('data-page', '');
+                    }
+                  }, 100);
+                });
+
+              });
+
+
+
+            });
+          </script>
+		  
+		  
+		  
+		  
+		  <script>
+
+
+  $(document).ready(function(){
+    {% if blog_author %}
+
+
+    $('.showmore').click(function(){
+      $('.load-more').hide();
+      $('.loaderimage').show();
+      var nextpage = parseInt($(this).attr('data-page'));
+      var currenturl =  $(location).attr('href');
+      var totalpages = parseInt($('.no-of-post p').text());
+
+      var ajaxUrl = currenturl+"/page/"+nextpage;
+
+
+      $.get(ajaxUrl, function(data){
+        var page = $(data);
+
+        var posts = page.find('.post-item');
+
+
+        posts.each(function(){
+          var blogPost = $(this);
+          $('.author-listing-inner').append(blogPost);
+          $('.load-more').show();
+          $('.loaderimage').hide();
+        });
+
+        nextpage = nextpage + 1 ;
+        $('.showmore').attr('data-page', nextpage);
+        setTimeout(function(){
+          if(nextpage > totalpages){
+            $('.load-more').hide();
+          }
+        }, 100);
+      });
+
+    });
+
+
+    {% endif %}
+
+    var j = $.trim($('.hs-author-listing-header').text());
+    //split a string into an array of substrings 
+    var geek = j.split(" ");
+
+    // count number of elements 
+    var firstWords = [];
+    for (var i=0;i<geek.length;i++)
+    {
+      var words = geek[i].split(" ");
+      firstWords.push(words[0]);
+    }
+    //$('.hs-author-listing-header').text(firstWords[0]+ "'s recent articles");
+    //classs add in body url based 
+    var pathname = window.location.pathname;
+    var l = pathname.split("/");
+    console.log(l[2]);
+    if( l[2] == "author" ){
+      $('body').addClass('author-page-hs');
+    }
+    else
+    {
+      $('body').removeClass('author-page-hs');
+    }
+  });
+
+</script>
+
+
+==========================================================================================
+Hubspot Posts picker by module Page Field Optional
+----------------------------------------------------
+{% set post = content_by_id(module.page_field) %}
+
+{% if post %}
+<div class="blog-card">
+  <a href="{{ post.absolute_url }}">
+    {% if module.override_feature_image %}
+    {% if module.add_image.src %}
+    {% set sizeAttrs = 'width="{{ module.add_image.width|escape_attr }}" height="{{ module.add_image.height|escape_attr }}"' %}
+    {% if module.add_image.size_type == 'auto' %}
+    {% set sizeAttrs = 'width="{{ module.add_image.width|escape_attr }}" height="{{ module.add_image.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+    {% elif module.add_image.size_type == 'auto_custom_max' %}
+    {% set sizeAttrs = 'width="{{ module.add_image.max_width|escape_attr }}" height="{{ module.add_image.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+    {% endif %}
+    {% set loadingAttr = module.add_image.loading != 'disabled' ? 'loading="{{ module.add_image.loading|escape_attr }}"' : '' %}
+    <img src="{{ module.add_image.src|escape_url }}" alt="{{ module.add_image.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+    {% endif %}
+    {% else %}
+    {% if post.featured_image %}
+    <img src="{{ post.featured_image }}" alt="{{ post.name }}">
+    {% endif %}
+    {% endif %}
+
+    <h3>{{ post.name }}</h3>
+  </a>
+
+  {% if post.meta_description %}
+  <p>{{ post.meta_description }}</p>
+  {% endif %}
+</div>
+{% endif %}
+
+=====================================================================================
+Blog Post Hide show Options HubL
+----------------------------------------------------
+choice field on blog post template
+{% choice "type_of_page" label="Hide The Post On Front/Listing Page", value="Show", choices="Hide, Show", no_wrapper=True, export_to_template_context=True %}
+ 
+ 
+ condition for listing module
+{% if content.widgets.type_of_page.body.value == "Hide" %}{%endif %
+}
