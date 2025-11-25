@@ -1,0 +1,98 @@
+<div class="resource-library">
+    <div class="resource-library-filter-wrapper">
+        <div class="content-wrapper">
+            <div class="resource-library-filter-inner">
+                <h4>
+                    Refine Your Search
+                </h4>
+                <div class="resource-library-filter-search">
+                    <div class="row">
+
+                        <div class="resource-category">
+                            <select class="form-control cat1">
+                                <option value="cat-all">Filter by Topic</option>
+                                {#{% for row in hubdb_table_rows(138547757) %}
+                                {% for item in row.topic %}
+                                <option value="cat-{{ item.name|lower }}">{{ item.label }}</option>
+                                {% endfor %}
+                                {% endfor %}#}
+                                {% set table_info = hubdb_table_rows(138547757, queryparam) %}
+                                {% set  array = [] %}
+                                {% for row in table_info %}
+                                {% for item in row["topic"] %}
+                                {% set array2 = array.append(item.label) %}
+                                {% endfor %}
+                                {% endfor %}
+                                {% set array = array | unique  %}
+                                {% for item  in array  %}  
+                                {% if item %}    
+                                <option value="cat-{{item| replace(' ','_')|lower}}">{{item|replace('&amp;','&')}}</option>
+                                {% endif %}
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="resource-type">
+                            <select class="form-control cat2">
+                                <option value="cat-all">Resource Type</option>
+                                {% set table_info = hubdb_table_rows(138547757, queryparam) %}
+                                {% set  array1 = [] %}
+                                {% for row in table_info %}
+                                {% for item1 in row["type"] %}
+                                {% set array21 = array1.append(item1.label) %}
+                                {% endfor %}
+                                {% endfor %}
+                                {% set array1 = array1 | unique  %}
+                                {% for item1  in array1  %}  
+                                {% if item1 %}
+                                <option value="cat-{{item1| replace(' ','_')|lower}}">{{item1}}</option>
+                                {% endif %}
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="search">
+                            <input type="text" placeholder="Search" data-search />
+                            <button type="submit">Search</button>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="content-wrapper">
+        <div class="resource-library-inner">
+            <div class="resource-library-card-wrapper">
+                {% for row in hubdb_table_rows(138547757) %}
+                <div class="resource-card f-cat" data-filter-item data-filter-name="{{ row.name }}" data-cat="{% for item in row["topic"] %}cat-{{item.name|replace(' ','_')|lower}} {% endfor %}" data-cat2="{% for item in row["type"] %}cat-{{item.name|replace(' ','_')|lower}} {% endfor %}">
+                    <div class="resource-card-inner">
+                        <div class="card-img">
+                            <img src="{{ row.resource_image.url }}">
+                        </div>
+                        <div class="card-text">
+                            <div class="card-text-inner">
+                                <span class="tag">{{ row["type"]|map("label")|join(", ") }}</span>
+                                <p>{{ row.name }}</p>
+                            </div>
+                            <a href="{{ row.resource_link }}">
+                                {{ row.link_text }} <img src="https://www.pulpstream.com/hubfs/pulpstream_2024/images/Resource%20Library/Arrow%204.svg">
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+live page link:  https://pulpstream.com/resource-library?resource-type=cat-news_article
