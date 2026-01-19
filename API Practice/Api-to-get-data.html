@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $(".Get-Api_Data").click(function () {
+                $.get("https://jsonplaceholder.typicode.com/users/1", function (data) {
+                    $(".user-info").html(
+                        "<p>Name: " + data.name + "</p>" +
+                        "<p>Email: " + data.email + "</p>" +
+                        "<p>Address: " + data.address.street + ',' + data.address.street + ',' + data.address.suite + ',' + data.address.zipcode + "</p>" +
+                        "<p>Geo: " + data.address.geo.lat + "</p>"
+                    );
+                });
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <button class="Get-Api_Data">Click To Get Data</button>
+    <div class="user-info"></div>
+</body>
+
+</html>

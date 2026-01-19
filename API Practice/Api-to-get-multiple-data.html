@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .single-box-wrap {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+    <button class="load-users">Load Users</button>
+    <div class="users-list"></div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            $(".load-users").click(function () {
+
+                $.get("https://jsonplaceholder.typicode.com/users", function (data) {
+
+                    // Clear the container before adding
+                    $(".users-list").empty();
+
+                    // Loop through each user
+                    $.each(data, function (index, user) {
+                        $(".users-list").append(
+                            "<div class='single-box-wrap'>" +
+                            "<p><b>Id:</b> " + user.id + "</p>" +
+                            "<p><b>Name:</b> " + user.name + "</p>" +
+                            "<p><b>Email:</b> " + user.email + "</p>" +
+                            "<p><b>Address:</b> " +
+                            user.address.street + ", " +
+                            user.address.suite + ", " +
+                            user.address.city + " (" +
+                            user.address.zipcode + ")" +
+                            "</p>" +
+                            "</div>"
+                        );
+                    });
+
+                });
+
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>
