@@ -390,7 +390,13 @@ document.addEventListener("DOMContentLoaded", hsOnReadyLoadFAQ);
 {% endif %}
 </div>
 </div>
+============================================================================================
+POst Narration Module
 
+     <div class="blog_post_audio">
+            {% module "blog_post_audio" path="@hubspot/blog_audio", overrideable=False %}
+            {% module "narration" path="@hubspot/blog_audio", overrideable=False, styles={ groupColors: { override: 'custom', background: { color: '#0091ae' }, text: { color: '#ffbcac' }, hover: { color: '#7fded2' }, }, } %}
+          </div>
 ===============================================================================
 
 {% dnd_section full_width="true" %}
