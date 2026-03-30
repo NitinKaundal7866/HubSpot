@@ -2123,6 +2123,7 @@ window.addEventListener('scroll', function () {
     document.body.classList.add('scroll-up');
     document.body.classList.remove('scroll-down');
   }
+  }
 
   lastScroll = scrollPos <= 0 ? 0 : scrollPos; // avoid negative values
 
@@ -2132,6 +2133,45 @@ window.addEventListener('scroll', function () {
   }
 });
 
+
+
+
+
+
+New Up down header script
+-=-=-=-=-=-=-===========
+document.addEventListener('DOMContentLoaded', function () {
+
+  let lastScroll = 0;
+
+  window.addEventListener('scroll', function () {
+
+    const scrollPos = window.scrollY || window.pageYOffset;
+
+    // Scroll Down
+    if (scrollPos > lastScroll && scrollPos > 50) {
+      document.body.classList.remove('scroll-up');
+      document.body.classList.add('scroll-down');
+    } 
+    // Scroll Up
+    else {
+      document.body.classList.remove('scroll-down');
+      document.body.classList.add('scroll-up');
+    }
+
+    // If at top of page
+    if (scrollPos <= 0) {
+      document.body.classList.remove('scroll-up');
+      document.body.classList.remove('scroll-down');
+    }
+
+    lastScroll = scrollPos <= 0 ? 0 : scrollPos;
+
+  });
+
+});
+
+=-=-=-=-=-==-=-=-=-==
 //=============================================================================
 animated Typing text
 
@@ -2931,3 +2971,510 @@ choice field on blog post template
  condition for listing module
 {% if content.widgets.type_of_page.body.value == "Hide" %}{%endif %
 }
+
+
+==============================================================================
+Blog Tag pages redirect and listing page 
+
+<div class='blog-tag-listing'>
+  <div class='content-wrapper'>
+    <div class='blog-tag-listing-inner'>
+      <ul>
+        <li class="{% if '/tag/' not in request.path %}active{% endif %}"> {% set href = module.link_field.url.href %}
+          {% if module.link_field.url.type is equalto "EMAIL_ADDRESS" %}
+          {% set href = "mailto:" + href %}
+          {% elif module.link_field.url.type is equalto "PHONE_NUMBER" %}
+          {% set href = "tel:" + href %}
+          {% endif %}
+          <a
+             {% if module.link_field.url.type is equalto "CALL_TO_ACTION"  %}
+             href="{{ href }}" {# The href here is not escaped as it is not editable and functions as a JavaScript call to the associated CTA #}
+             {% else %}
+             href="{{ href|escape_url }}"
+             {% endif %}
+             {% if module.link_field.open_in_new_tab %}
+             target="_blank"
+             {% endif %}
+             {% if module.link_field.rel %}
+             rel="{{ module.link_field.rel|escape_attr }}"
+             {% endif %}
+             >
+            {{ module.all_link_text }}
+          </a></li>
+
+        {% set my_tags = blog_tags(module.blog_field , 250) %}
+
+        {% for item in my_tags %}
+        <li class="{% if '/tag/' ~ item.slug in request.path %}active{% endif %}">
+          <a href="{{ blog_tag_url(group.id, item.slug) }}">
+            {{ item }}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<style>
+  .blog-tag-listing{
+    {{ module.style.desktop_spacing.css }};
+  }
+  .blog-tag-listing-inner ul {
+    list-style: none;
+    padding: 7px 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    justify-content: center;
+    background-color: var(--secondary_color);
+    border-radius: 40px;
+    width: max-content;
+  }
+  .blog-tag-listing-inner ul li a {
+    display: inline-block;
+    text-align: center;
+    padding: 11px 22px;
+    text-decoration: none;
+    line-height: 1;
+    border-radius: 40px;
+    color: var(--primary_color);
+  }
+  .blog-tag-listing-inner {
+    text-align: center;
+    max-width: 1000px;
+    overflow-x: auto;
+    margin: 0 auto;
+  }
+  .blog-tag-listing-inner ul li.active a,
+  .blog-tag-listing-inner ul li:hover a,
+  .blog-tag-listing-inner ul li:focus a{
+    background-color: var(--primary_color);
+    color: var(--secondary_color);
+  }
+
+  /*---- responsive ----*/
+
+  @media(max-width: 767px){
+    .blog-tag-listing{
+      {{ module.style.mobile_spacing.css }};
+    }
+    .blog-tag-listing-inner {
+      max-width: 600px;
+    }
+    .blog-tag-listing-inner ul {
+      width: max-content;
+      gap: 12px;
+    }
+    .blog-tag-listing-inner ul li a {
+      padding: 10px 16px;
+    }
+  }
+</style>  
+=========================================================================
+=========================================================================
+=========================================================================
+Blog Load More Code
+=============================
+<div class="insights-section {{ module.dark_light_mode_style }}">
+  <div class="content-wrapper">
+    <div class="insights-section-inner">
+      <div class="insights-heading-cta-wrap">
+        <div class="heading">
+          <h2>{{ module.title_text }}</h2>
+        </div>
+        <div class="blog-sort-bar">
+          <div class="sort-label">
+            SORT BY <span class="arrow">→</span>
+          </div>
+          <div class="sort-select">
+            <select id="blogSort">
+              <option value="newest">Newest To Oldest</option>
+              <option value="oldest">Oldest To Newest</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      {% if blog_author %}
+      <div class="author-sec">
+        <div class="hs-author-profile">
+          {% if blog_author.avatar %}
+          <div class="hs-author-avatar">
+            <img src="{{ blog_author.avatar }}" alt="{{ blog_author.display_name }}">
+          </div>
+          {% endif %}
+          <div class="hs-author-info">
+            <h3>{{ blog_author.display_name }}</h3>
+            <p>{{ blog_author.bio }}</p>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+
+
+      <div class="insights-slider author-listing-inner">
+        {% for content in contents %}
+        <div class="insight-card post-item">
+          {% if content.post_list_summary_featured_image %}
+          <div class="insight-image">
+            <a href="{{content.absolute_url}}">
+              <img src="{{ content.post_list_summary_featured_image }}" alt="{{ content.featured_image_alt_text }}">
+            </a>
+          </div>
+          {% endif %}
+          {% if content.topic_list %}
+          <div class="tag">
+            {% for topic in content.topic_list %}
+            {% if topic != "App Features" %}
+            <a href="{{ blog_tag_url(group.id, topic.slug) }}" class="tag-link">
+              {{ topic.name }}
+            </a>
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <div class="insight-title-desc-wrap">
+            <h3>
+              <a href="{{content.absolute_url}}">
+                {{ content.name }}
+              </a>
+            </h3>
+            <p>
+              {{ content.post_body|truncatehtml(120)|striptags }}
+            </p>
+          </div>
+          <div class="read-more-btn">
+            <a href="{{ content.absolute_url }}" class="read-more">
+              Read More <span>→</span>
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% if contents.total_page_count > 1 %}
+      <div class="load-more">
+        <button class="showmore" data-page="2">Load More
+          {% if module.add_load_more_btn_arrow.src %}
+          <span>
+            {% set sizeAttrs = 'width="{{ module.add_load_more_btn_arrow.width|escape_attr }}" height="{{ module.add_load_more_btn_arrow.height|escape_attr }}"' %}
+            {% if module.add_load_more_btn_arrow.size_type == 'auto' %}
+            {% set sizeAttrs = 'width="{{ module.add_load_more_btn_arrow.width|escape_attr }}" height="{{ module.add_load_more_btn_arrow.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+            {% elif module.add_load_more_btn_arrow.size_type == 'auto_custom_max' %}
+            {% set sizeAttrs = 'width="{{ module.add_load_more_btn_arrow.max_width|escape_attr }}" height="{{ module.add_load_more_btn_arrow.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+            {% endif %}
+            {% set loadingAttr = module.add_load_more_btn_arrow.loading != 'disabled' ? 'loading="{{ module.add_load_more_btn_arrow.loading|escape_attr }}"' : '' %}
+            <img src="{{ module.add_load_more_btn_arrow.src|escape_url }}" alt="{{ module.add_load_more_btn_arrow.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+          </span>
+          {% endif %}
+        </button>
+      </div>
+      {% endif %}
+      <div class="loaderimage" style="display:none;">
+        <div class="loadmoreimage"></div>
+      </div>
+      <div class="no-of-post" style="display:none;">
+        <p>{{ contents.total_page_count }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .blog-sort-bar{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:20px 0;
+    border-bottom:1px solid #ddd;
+    font-weight:600;
+  }
+
+  .sort-label{
+    letter-spacing:1px;
+  }
+
+  .sort-select select{
+    border:none;
+    font-weight:600;
+    background:transparent;
+    cursor:pointer;
+  }
+  .loadmoreimage{
+
+    width:50px;
+    padding:8px;
+    aspect-ratio:1;
+    border-radius:50%;
+    background:#25b09b;
+
+    --_m:
+      conic-gradient(#0000 10%,#000),
+      linear-gradient(#000 0 0) content-box;
+
+    -webkit-mask:var(--_m);
+    mask:var(--_m);
+
+    -webkit-mask-composite:source-out;
+    mask-composite:subtract;
+
+    animation:l3 1s infinite linear;
+
+  }
+
+  @keyframes l3{
+
+    to{
+      transform:rotate(1turn)
+    }
+
+  }
+</style>
+<script>
+  $(document).ready(function(){
+    $('.showmore').click(function(){
+      $('.load-more').hide();
+      $('.loaderimage').show();
+      var nextpage = parseInt($(this).attr('data-page'));
+      var currenturl = $(location).attr('href');
+      var totalpages = parseInt($('.no-of-post p').text());
+      var ajaxUrl = currenturl + "/page/" + nextpage;
+
+      $.get(ajaxUrl,function(data){
+        var page = $(data);
+        var posts = page.find('.post-item');
+
+        posts.each(function(){
+          var blogPost = $(this);
+          $('.author-listing-inner').append(blogPost);
+          $('.load-more').show();
+          $('.loaderimage').hide();
+        });
+
+        nextpage = nextpage + 1;
+        $('.showmore').attr('data-page',nextpage);
+        setTimeout(function(){
+          if(nextpage > totalpages){
+            $('.load-more').hide();
+          }
+        },100);
+      });
+    });
+
+    $('#blogSort').change(function(){
+
+      var sortValue = $(this).val();
+      var url = window.location.pathname;
+
+      if(sortValue == "oldest"){
+
+        window.location.href = url + "?orderBy=publish_date&order=asc";
+
+      }else{
+
+        window.location.href = url;
+
+      }
+
+    });
+  });
+
+</script>
+<style>
+  .insights-section {
+    {{ module.style.desktop_spacing.css }};
+    background-color: rgba({{ module.style.section_bg_color.color|convert_rgb }}, {{ module.style.section_bg_color.opacity / 100 }});
+    overflow: hidden;
+  }
+  .insights-heading-cta-wrap {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 0.75px solid #3E5151;
+    flex-wrap: wrap;
+  }
+  .insights-heading-cta-wrap .btn a {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 16px;
+    line-height: 20px;
+    font-family: var(--primary_font);
+  }
+  .insights-heading-cta-wrap .btn a span {
+    display: inline-block;
+    font-size: 34px;
+    line-height: 1;
+  }
+  .insights-section .heading h2 {
+    letter-spacing: -1px;
+    color: #EDE7DF;
+  }
+  .insights-slider {
+    margin-top: 98px;
+  }
+  .insights-slider .slick-list {
+    margin: 0 -34px;
+    padding-right: 200px;
+    overflow: unset;
+  }
+  .insights-slider .insight-card {
+    margin: 0 34px;
+  }
+  .insight-image {
+    overflow: hidden;
+    margin-bottom: 38px;
+    background-color: #272E30;
+    position: relative;
+    height: 286px;
+    width: 100%;
+  }
+  .insight-image img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    object-fit: cover;
+  }
+  .insight-card .tag > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 15px;
+    border-radius: 28px;
+    background-color: rgba(62, 81, 81, 26%);
+    font-size: 14px;
+    line-height: 19px;
+    color: #3E5151;
+    font-family: var(--secondary_font);
+    text-decoration: none;
+  }
+  .insight-title-desc-wrap {
+    margin-top: 32px;
+    color: #EDE7DF;
+  }
+  .insight-title-desc-wrap h3,
+  .insight-title-desc-wrap h2{
+    color: #EDE7DF;
+    line-height: 37px;
+    margin-bottom: 24px;
+    font-family: 'Helvetica Neue';
+    font-weight: 500;
+    min-height: 111px;
+  }
+  .insight-title-desc-wrap h2{
+    font-size: 30px;
+  }
+  .insight-title-desc-wrap p {
+    line-height: 18px;
+    max-width: 290px;
+    font-family: 'Helvetica Neue';
+  }
+  .read-more-btn {
+    margin-top: 25px;
+  }
+  .read-more-btn a {
+    line-height: 18px;
+    font-family: 'Helvetica Neue';
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .read-more-btn a span {
+    display: inline-flex;
+    font-size: 24px;
+    line-height: 1;
+  }
+  .insight-card a.tag-defence-color {
+    background-color: rgba(195, 67, 1, 0.26);
+    color: var(--accent);
+  }
+  .insight-card span.tag-icon img {
+    height: 12px;
+    width: auto;
+  }
+
+  /*---- light mode ---*/
+  .light_mode.insights-section .heading h2,
+  .light_mode .insights-section .heading,
+  .light_mode .insights-heading-cta-wrap .btn a,
+  .light_mode .insight-title-desc-wrap h3, 
+  .light_mode .insight-title-desc-wrap h2,
+  .light_mode .insight-title-desc-wrap,
+  .light_mode .read-more-btn a{
+    color: var(--primary_color);
+  }
+
+  /*---- responsive ----*/
+
+  @media(max-width: 1400px){
+    .insight-image {
+      height: 200px;
+    }
+    .insights-slider .slick-list {
+      padding-right: 100px;
+      margin: 0 -20px;
+    }
+    .insights-slider .insight-card {
+      margin: 0 20px;
+    }
+    .insight-title-desc-wrap h3, 
+    .insight-title-desc-wrap h2 {
+      font-size: 28px;
+      line-height: 1.2;
+    }
+  }
+  @media(max-width: 1199px){
+    .insights-section{
+      {{ module.style.tablet_spacing.css }};
+    }
+    .insight-title-desc-wrap h3, 
+    .insight-title-desc-wrap h2 {
+      font-size: 24px;
+      min-height: 88px;
+    }
+    .insights-slider {
+      margin-top: 60px;
+    }
+  }
+  @media(max-width: 991px){
+    .insights-slider .slick-list {
+      padding-right: 0;
+    }
+  }
+  @media(max-width: 767px){
+    .insights-section{
+      {{ module.style.mobile_spacing.css }};
+    }
+    .insights-slider {
+      margin-top: 40px;
+    }
+    .insight-image {
+      margin-bottom: 20px;
+    }
+    .insight-title-desc-wrap {
+      margin-top: 20px;
+    }
+    .insight-title-desc-wrap h3, 
+    .insight-title-desc-wrap h2 {
+      font-size: 20px;
+      min-height: 48px;
+    }
+  }
+  @media(max-width: 479px){
+    .insight-title-desc-wrap h3, .insight-title-desc-wrap h2 {
+      min-height: unset;
+    }
+  }
+</style>
+==================================================================================================
+==================================================================================================
+===================================================================================================
