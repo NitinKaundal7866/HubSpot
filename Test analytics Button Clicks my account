@@ -1,0 +1,138 @@
+Analytics Track Create Link: 
+https://analytics.google.com/analytics/web/provision/#/provision/create
+
+
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NMS6RR3D');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NMS6RR3D"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+My account link:
+https://app-na2.hubspot.com/design-manager/242970414/code/262930344672?utm_source=sprocket-menu
+
+
+Tag Manager Link: https://tagmanager.google.com/#/container/accounts/6352705123/containers/250992372/workspaces/14
+
+Analytics Link: https://analytics.google.com/analytics/web/#/a393183429p535266818/admin/events/hub
+
+
+Table data set up
+form link: https://analytics.google.com/analytics/web/#/analysis/a393183429p535266818/edit/Cm-8g98FTkSynkEbCvC4Zg
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+We will complete the frontend setup for tracking the “Summarize” button clicks across all blog posts.
+Each button will include dynamic attributes (using “HubL”) so both the blog and the clicked AI button can be identified automatically.
+
+Before we proceed with the frontend implementation, we’ll need you to set up the following in Google Tag Manager:
+1. Ensure GA4 is connected in GTM (Required)
+Go to "Tags → New"
+Select Tag Type: "Google Analytics: GA4 Configuration"
+Enter your "Measurement ID" (e.g., `G-XXXXXXX`)
+Trigger: "All Pages"
+Save
+
+2. Enable Built-in Click Variables
+Go to "Variables → Configure"
+Enable: Click Classes, Click Element, Click ID
+
+3. Create Click Trigger
+Go to "Triggers → New"
+Type: "Click – All Elements"
+This trigger fires on: "Some Clicks"
+Condition: `Click Element matches CSS selector a.summarize-btn.icon`
+
+4. Create Variables
+4.A). Capture Blog Slug
+Type: "DOM Element"
+Selection Method: "CSS Selector"
+Selector: `.summarize-btn`
+Attribute Name: `data-post`
+Variable Name: `post_slug`
+
+4.B). Capture Clicked Button (AI Name)
+Type: "Auto-Event Variable"
+Variable Type: "Element Attribute"
+Attribute Name: `data-ai`
+Variable Name: `ai_name`
+
+5. Create GA4 Event Tag
+Go to "Tags → New"
+Select Tag Type: "Google Analytics: GA4 Event"
+Select your "GA4 Configuration Tag"
+Event Name: `summarize_click`
+Event Parameters:
+`post_slug = {{post_slug}}`
+`ai_name = {{ai_name}}`
+
+Trigger: Use the click trigger created above
+Save
+
+6. Test & Publish
+Use Preview mode in GTM
+Click the “Summarize” button on any blog
+Confirm event fires correctly
+Publish the container
+
+7. Setup in "Google Analytics"
+Go to "Admin → Custom Definitions"
+Create Custom Dimensions:
+`post_slug` (Event scope)
+`ai_name` (Event scope)
+
+8. View & Analyze Data
+Go to "Explore → Free Form"
+Add:
+Dimensions: `post_slug`, `ai_name`
+Metric: Event count
+Filter: Event name = `summarize_click`
+
+9. Optional (Recommended Dashboard)
+You can also visualize this data in "Looker Studio":
+Create a table or pivot table using:
+`post_slug` (Blog)
+`ai_name` (AI Tool)
+Event count
+
+----- This will give a clear dashboard showing:
+- Which blog was clicked
+- Which AI button was used
+- Total clicks per combination
+
+Once this setup is completed, please let us know so we can proceed with the frontend implementation.
