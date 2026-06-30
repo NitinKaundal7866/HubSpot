@@ -3478,3 +3478,332 @@ Blog Load More Code
 ==================================================================================================
 ==================================================================================================
 ===================================================================================================
+
+
+
+
+
+Get content listing page from post
+
+  {#  <div class="case-study-number-section">
+  <div class="case-study-number-inner">
+
+    <div class="title-text">
+      <h2>{{ content.widgets.module_177426373150871.body.add_title_text }}</h2>
+    </div>
+
+    <div class="work-stats-repeater">
+      {% for item in content.widgets.module_177426373150871.body.stats_content_group %}
+        <div class="work-stats-single">
+          <h4>{{ item.add_number }}</h4>
+          <p>{{ item.add_text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</div>#}
+
+===========================================
+p0ost
+===========================================
+no need script this ese bhi get ho jata hai 
+{#
+{% require_js %}
+<script>
+window.caseStudyData = {
+    title: "{{ module.add_title_text|escapejs }}",
+    stats: [
+      {% for item in module.stats_content_group %}
+      {
+        number: "{{ item.add_number|escapejs }}",
+        text: "{{ item.add_text|escapejs }}"
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+};
+</script>
+{% end_require_js %}
+
+<div class="case-study-data"
+     data-title="{{ module.add_title_text }}"
+     data-stats='{{ module.stats_content_group|tojson }}'
+     style="display:none;">
+</div>#}
+
+
+{% module "module_177943468516712" path="/Clarity/modules/custom-modules/Inside you’ll find Module", label="Inside you’ll find Module" %}
+
+
+
+
+
+
+
+{% require_js %}
+<script>
+  window.caseStudyData = {
+    title: "{{ module.add_title_text|escapejs }}",
+    stats: [
+    {% for item in module.stats_content_group %}
+    {
+    number: "{{ item.add_number|escapejs }}",
+    text: "{{ item.add_text|escapejs }}"
+  }{% if not loop.last %},{% endif %}
+    {% endfor %}
+    ],
+      services: [
+        {% for item in module.services_list_group %}
+        {
+          text: "{{ item.add_text|escapejs }}" }{% if not loop.last %},{% endif %}
+          {% endfor %}
+          ],
+        industries: [
+          {% for item in module.industries_list_group %}
+          {
+            text: "{{ item.add_text|escapejs }}" }{% if not loop.last %},{% endif %}
+            {% endfor %}
+            ]
+  };
+</script>
+{% end_require_js %}
+========================================================
+
+
+
+$('.filter-tags button').on('click', function () {
+
+  if ($(this).hasClass('active')) return;
+
+  $('.filter-tags button').removeClass('active');
+  $(this).addClass('active');
+
+  activeFilter = $(this).data('filter');
+
+  applyFilters();
+
+});
+
+
+===========================================================================================
+Maquee Logo slider infinite (continuous scrolling logo bar)
+
+<section class="logo-carousel-module">
+  <div class="logo-marquee">
+
+    <div class="logo-track">
+
+      {% for item in module.logos %}
+        <div class="logo-item">
+          <img src="{{ item.logo.src }}" alt="{{ item.alt_text }}">
+        </div>
+      {% endfor %}
+
+      {# Duplicate logos for seamless loop #}
+
+      {% for item in module.logos %}
+        <div class="logo-item">
+          <img src="{{ item.logo.src }}" alt="{{ item.alt_text }}">
+        </div>
+      {% endfor %}
+
+    </div>
+
+  </div>
+</section>
+
+.logo-marquee {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.logo-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.logo-item {
+  flex-shrink: 0;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+}
+
+.logo-item img {
+  max-height: 60px;
+  width: auto;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.logo-marquee:hover .logo-track {
+  animation-play-state: paused;
+}
+
+
+
+
+
+=========================================================================
+
+Frame video play auto YouTube
+===============================================
+              <div class="video-button-wrap" tabindex="0" role="button" data-video-src="{{ item.add_youtuble_video_id }}">
+                <span class="play-icon"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="20" viewBox="0 0 17 20" fill="none">
+                  <path d="M16.5 9.52734L0 19.0536V0.0010643L16.5 9.52734Z" fill="black"/>
+                  </svg></span>
+                <span class="video-btn-text">
+                  {{ item.button_text }}
+                  <span class="video-duration"> {{ item.add_video_duration }}</span>
+                </span>
+              </div>
+              <div class="popup-video__wrap">
+                <span class="popup-close" tabindex="0" role="button">&times;</span>
+                <div class="popup-video-iframe__wrap">
+
+                  <iframe
+                          src=""
+                          allow="autoplay; encrypted-media"
+                          allowfullscreen>
+                  </iframe>
+                </div>
+                {#
+                <video controls="" preload="metadata">
+                  <source src="{{ item.video_group.mp4_video }}" type="video/mp4">
+                  <source src="{{ item.video_group.ogg_video }}" type="video/ogg">
+                </video>
+                #}
+              </div>
+			  
+			  
+			  
+			  function initVideoPopup($scope, popupSelector) {
+
+  // Open Popup
+  $scope.find('.video-button-wrap').on('click', function () {
+
+    const popup = $(this).next(popupSelector).length
+      ? $(this).next(popupSelector)
+      : $(this).siblings(popupSelector);
+
+    const video = popup.find('video')[0];
+    const iframe = popup.find('iframe');
+    const youtubeId = $(this).data('video-src');
+
+    popup.addClass('active').fadeIn();
+    $('body').addClass('video-popup-open');
+
+    // YouTube Video
+    if (youtubeId && iframe.length) {
+      iframe.attr(
+        'src',
+        'https://www.youtube.com/embed/' + youtubeId + '?autoplay=1&rel=0'
+      );
+    }
+
+    // Local Video
+    else if (video) {
+      video.currentTime = 0;
+      video.play();
+    }
+
+  });
+
+  // Close Popup
+  $scope.find(`${popupSelector}, ${popupSelector} .popup-close`).on('click', function (e) {
+
+    if ($(e.target).is(popupSelector + ', .popup-close')) {
+
+      const popup = $(this).closest(popupSelector).length
+        ? $(this).closest(popupSelector)
+        : $(this);
+
+      const video = popup.find('video')[0];
+      const iframe = popup.find('iframe');
+
+      // Stop Local Video
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+      }
+
+      // Stop YouTube Video
+      if (iframe.length) {
+        iframe.attr('src', '');
+      }
+
+      popup.removeClass('active').fadeOut();
+      $('body').removeClass('video-popup-open');
+
+    }
+
+  });
+
+}
+
+$('.faq-section').each(function () {
+
+  const $module = $(this);
+
+  $module.find('.faq-question').on('click', function () {
+
+    const $item = $(this).closest('.faq-item');
+    const answer = $(this).next('.faq-answer');
+
+    if (answer.is(':visible')) {
+
+      answer.stop().slideUp();
+      $(this).find('.arrow').removeClass('up').addClass('down');
+      $item.removeClass('active');
+
+    } else {
+
+      $module.find('.faq-answer').slideUp();
+      $module.find('.arrow').removeClass('up').addClass('down');
+      $module.find('.faq-item').removeClass('active');
+
+      answer.stop().slideDown();
+      $(this).find('.arrow').removeClass('down').addClass('up');
+      $item.addClass('active');
+
+    }
+
+  });
+
+  initVideoPopup($module, '.popup-video__wrap');
+
+});
+
+$('.fees-tabs').each(function () {
+
+  const $module = $(this);
+
+  $module.find('.tab-btn').on('click', function () {
+
+    const tab = $(this).data('tab');
+
+    $module.find('.tab-btn').removeClass('active');
+    $(this).addClass('active');
+
+    $module.find('.tab-content').removeClass('active').hide();
+    $module.find('#' + tab).addClass('active').show();
+
+  });
+
+  initVideoPopup($module, '.popup-video');
+
+});
+
+=========================================================================================
+
+
+
