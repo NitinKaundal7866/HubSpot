@@ -1461,6 +1461,7 @@ $("#seconds").text(Math.floor((distance % minute) / second));
 
 
 
+
 ===========================================================
 
 // Remove Hubspot form heading
@@ -3805,5 +3806,227 @@ $('.fees-tabs').each(function () {
 
 =========================================================================================
 
+// Skip to content Script
+document.querySelector('.header__skip').addEventListener('click', function () {
+  const main = document.getElementById('main-content');
+  main.setAttribute('tabindex', '-1');
+  main.focus();
+});
+
+ $(document).ready(function(){
+    $("a[href^='#']").on("click", function(e) {
+      // console.log("ok"+$(this).attr("href"));
+      $("html, body").animate({
+        scrollTop: $($(this).attr("href")).offset().top + 30
+      }, 1000);
+      return false;
+    });
+  });
 
 
+// Active Button -> Active Content
+$(document).on('keydown', '.fees-tabs .tab-btn.active', function (e) {
+
+    if (e.key !== 'Tab' || e.shiftKey) return;
+
+    const $btn = $(this);
+    const panelId = $btn.data('tab');
+    const $module = $btn.closest('.fees-tabs');
+    const $panel = $module.find('#' + panelId);
+
+    const $focusable = $panel.find(
+        '.video-button-wrap, button, a, input, select, textarea, [tabindex="0"]'
+    ).filter(':visible').first();
+
+    if ($focusable.length) {
+        e.preventDefault();
+        $focusable.focus();
+    }
+
+});
+======================================================================
+
+X default Tag language Swicher Set header auto pick english url
+hreflang set code HubL
+=================================
+
+{% set translations = content.translated_content %}
+{% set english_page = translations['en'] %}
+{% set has_other_language = translations|length > 0 %}
+
+{% if not english_page %}
+  {% set english_page = translations['en-us'] %}
+{% endif %}
+
+{% if english_page and has_other_language %}
+  <link rel="alternate"
+        hreflang="x-default"
+        href="{{ english_page.absolute_url|escape_attr }}">
+{% endif %}
+
+=====================================================================
+
+
+
+==================================================================
+======////// ========= console to get all svg icons reference site if not copy
+
+
+(() => {
+  const symbols = [
+    ...document.querySelectorAll("svg symbol")
+  ];
+
+  const sprite = `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+${symbols.map(s => s.outerHTML).join("\n")}
+</svg>`;
+
+  const textarea = document.createElement("textarea");
+
+  textarea.value = sprite;
+
+  textarea.style.cssText = `
+    position:fixed;
+    top:10px;
+    left:10px;
+    width:90%;
+    height:80%;
+    z-index:999999;
+    background:white;
+    color:black;
+    padding:15px;
+    border:3px solid red;
+  `;
+
+  document.body.appendChild(textarea);
+
+  textarea.focus();
+  textarea.select();
+
+  console.log("Total SVG symbols:", symbols.length);
+})();
+
+
+===============================================================
+===================================
+=======================
+XML File to get all list url nofollow ,canoical,http in powershall not cmd
+----------------------------------
+cd "$HOME\Downloads"
+
+py --version
+
+py -m pip install requests
+
+py .\meera_sitemap_audit.py .\meera_ai_all_urls.txt
+
+
+
+.py file code download me save ho file and .txt bhi save ho or code me change name according to urls
+
+
+#!/usr/bin/env python3
+"""
+Meera.ai sitemap URL audit
+Usage:
+  pip install requests
+  python meera_sitemap_audit.py meera_ai_all_urls.txt
+Outputs:
+  meera_seo_audit.csv
+"""
+import csv
+import re
+import sys
+from urllib.parse import urlparse, urljoin
+from html.parser import HTMLParser
+
+import requests
+
+class SEOParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.canonicals = []
+        self.robots = []
+    def handle_starttag(self, tag, attrs):
+        a = {k.lower(): (v or "") for k, v in attrs}
+        if tag.lower() == "link" and "canonical" in a.get("rel", "").lower().split():
+            if a.get("href"):
+                self.canonicals.append(a["href"].strip())
+        if tag.lower() == "meta" and a.get("name", "").lower() in ("robots", "googlebot", "bingbot"):
+            self.robots.append(a.get("content", "").strip())
+
+def norm_expected(url):
+    p = urlparse(url)
+    path = p.path.rstrip("/")
+    return f"https://www.meera.ai{path}" + (("?" + p.query) if p.query else "")
+
+def audit(url, session):
+    row = {
+        "sitemap_url": url, "http_status": "", "final_url": "",
+        "redirect_count": "", "redirect_chain": "", "canonical": "",
+        "robots_meta": "", "x_robots_tag": "", "link_status": "",
+        "redirect_status": "", "canonical_status": "", "noindex_status": "",
+        "error": ""
+    }
+    try:
+        r = session.get(url, timeout=25, allow_redirects=True,
+                        headers={"User-Agent": "Mozilla/5.0 (compatible; SitemapSEOAudit/1.0)"})
+        row["http_status"] = r.status_code
+        row["final_url"] = r.url
+        row["redirect_count"] = len(r.history)
+        row["redirect_chain"] = " -> ".join([x.url for x in r.history] + [r.url])
+        row["link_status"] = "PASS" if r.status_code == 200 else "FAIL"
+        row["redirect_status"] = "PASS" if len(r.history) == 0 else "FAIL"
+
+        xrt = r.headers.get("X-Robots-Tag", "")
+        row["x_robots_tag"] = xrt
+        parser = SEOParser()
+        ctype = r.headers.get("Content-Type", "").lower()
+        if "html" in ctype or r.text.lstrip().lower().startswith(("<!doctype html", "<html")):
+            parser.feed(r.text)
+        row["canonical"] = "; ".join(urljoin(r.url, c) for c in parser.canonicals)
+        row["robots_meta"] = "; ".join(parser.robots)
+
+        expected = norm_expected(url)
+        canonicals = [urljoin(r.url, c) for c in parser.canonicals]
+        canonical_ok = len(canonicals) == 1 and canonicals[0] == expected
+        row["canonical_status"] = "PASS" if canonical_ok else "FAIL"
+
+        directives = " ".join(parser.robots + [xrt]).lower()
+        noindex = bool(re.search(r"(^|[\s,])noindex([\s,]|$)", directives))
+        row["noindex_status"] = "FAIL" if noindex else "PASS"
+    except Exception as e:
+        row["link_status"] = "FAIL"
+        row["redirect_status"] = "UNKNOWN"
+        row["canonical_status"] = "UNKNOWN"
+        row["noindex_status"] = "UNKNOWN"
+        row["error"] = f"{type(e).__name__}: {e}"
+    return row
+
+def main():
+    if len(sys.argv) < 2:
+        print("Usage: python meera_sitemap_audit.py meera_ai_all_urls.txt")
+        raise SystemExit(2)
+    urls = [x.strip() for x in open(sys.argv[1], encoding="utf-8") if x.strip()]
+    session = requests.Session()
+    fields = ["sitemap_url", "http_status", "final_url", "redirect_count",
+              "redirect_chain", "canonical", "robots_meta", "x_robots_tag",
+              "link_status", "redirect_status", "canonical_status",
+              "noindex_status", "error"]
+    out = "meera_seo_audit.csv"
+    with open(out, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        for i, url in enumerate(urls, 1):
+            row = audit(url, session)
+            w.writerow(row)
+            print(f"[{i}/{len(urls)}] {url} | HTTP {row['http_status']} | "
+                  f"redirects {row['redirect_count']} | canonical {row['canonical_status']} | "
+                  f"noindex {row['noindex_status']}")
+    print(f"\nSaved {len(urls)} rows to {out}")
+
+if __name__ == "__main__":
+    main()
+
+
+===================================================================
